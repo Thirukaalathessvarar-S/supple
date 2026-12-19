@@ -11,6 +11,7 @@ import {Pagination} from '../../components/common/Pagination.tsx'
 import usePagination from '../../hooks/UsePagination.ts'
 import {Input} from '../../components/common/Input.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {Select} from '../../components/common/Select.tsx'
 
 const pageSize = 8;
 
@@ -111,13 +112,7 @@ export function AdminOrders(){
                         <Input type="search" name="search" placeholder="search by customer or order id" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[26%] max-md:w-[100%]">
-                        <select name="status" defaultValue="" onChange={(event)=>handleStatusFilter(event.target.value)} title="Status" className="input select">
-                            <option value="">All statuses</option>
-                            <option value="placed">Placed</option>
-                            <option value="shipped">Shipped</option>
-                            <option value="delivered">Delivered</option>
-                            <option value="cancelled">Cancelled</option>
-                        </select>
+                        <Select name="status" defaultValue="" onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'' , label:'All statuses'} , {value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select>
                     </div>
                 </div>
 
@@ -154,12 +149,7 @@ export function AdminOrders(){
                                     <span className="label w-[14%] max-sm:w-[24%]">₹ {wholeRupees(order.total)}</span>
                                     {/* the status select stays on this row , so its clicks do not open the details */}
                                     <div onClick={(event)=>event.stopPropagation()} className="w-[20%] max-md:w-[26%] max-sm:w-[34%]">
-                                        <select name="status" value={order.status} onChange={(event)=>handleStatus(order , event.target.value as OrderStatus)} disabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="input select disabled:opacity-40">
-                                            {canMove(order.status , 'placed') && <option value="placed">Placed</option>}
-                                            {canMove(order.status , 'shipped') && <option value="shipped">Shipped</option>}
-                                            {canMove(order.status , 'delivered') && <option value="delivered">Delivered</option>}
-                                            {canMove(order.status , 'cancelled') && <option value="cancelled">Cancelled</option>}
-                                        </select>
+                                        <Select name="status" id={`status-${order._id}`} value={order.status} onChange={(value)=>handleStatus(order , value as OrderStatus)} isDisabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="disabled:opacity-40" options={[{value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}].filter((option)=>canMove(order.status , option.value as OrderStatus))}></Select>
                                     </div>
                                 </div>
 

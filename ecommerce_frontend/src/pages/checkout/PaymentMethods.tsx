@@ -5,6 +5,7 @@ import creditCard from '../../assets/images/credit-card.png'
 import {Input} from '../../components/common/Input.tsx'
 import {DateInput} from '../../components/common/DateInput.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {ChoiceInput} from '../../components/button/ChoiceInput.tsx'
 
 // the method radios , then the boxes of the picked method
 export function PaymentMethods({useMethod , onMethod , cardErrors , onCardChange , upiError , onUpiChange , total} : PaymentMethodsProps){
@@ -15,7 +16,7 @@ export function PaymentMethods({useMethod , onMethod , cardErrors , onCardChange
             <div onChange={(event)=>onMethod((event.target as HTMLInputElement).value)} className="flex flex-col gap-[12px] mb-[24px]">
                 {paymentOptions.map((option)=>(
                     <label key={option.value} className="group cursor-pointer flex items-center gap-[16px] max-sm:gap-[12px] bg-(color:--surface) border-solid border-[1px] border-(color:--line) has-[:checked]:border-(color:--ink) py-[14px] px-[20px] max-sm:py-[12px] max-sm:px-[16px] rounded-[24px]">
-                        <input type="radio" name="paymentMethod" value={option.value} defaultChecked={option.value===useMethod} className="sr-only"></input>
+                        <ChoiceInput type="radio" name="paymentMethod" value={option.value} defaultChecked={option.value===useMethod} className="sr-only"></ChoiceInput>
                         <div className="min-w-[20px] shrink-0 aspect-square rounded-full border-solid border-[1px] border-(color:--ink) flex justify-center items-center">
                             <div className="hidden group-has-[:checked]:block min-w-[10px] aspect-square bg-(color:--ink) rounded-full"></div>
                         </div>

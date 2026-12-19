@@ -9,6 +9,7 @@ import usePagination from '../../hooks/UsePagination.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {Input} from '../../components/common/Input.tsx'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
+import {Select} from '../../components/common/Select.tsx'
 
 const pageSize = 8;
 
@@ -74,12 +75,7 @@ export function AdminTestimonials(){
                         <Input type="search" name="search" placeholder="search by name , place or comment" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[26%] max-md:w-[100%]">
-                        <select name="status" defaultValue="pending" onChange={(event)=>handleStatusFilter(event.target.value)} title="Status" className="input select">
-                            <option value="pending">Pending</option>
-                            <option value="approved">Approved</option>
-                            <option value="rejected">Rejected</option>
-                            <option value="">All statuses</option>
-                        </select>
+                        <Select name="status" defaultValue="pending" onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'pending' , label:'Pending'} , {value:'approved' , label:'Approved'} , {value:'rejected' , label:'Rejected'} , {value:'' , label:'All statuses'}]}></Select>
                     </div>
                 </div>
 

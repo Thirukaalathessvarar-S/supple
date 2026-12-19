@@ -21,7 +21,7 @@ function formatDate(date:string | undefined){
 export function AdminBanner(){
     const dispatch = useDispatch<AppDispatch>();
     const {items , loading , error} = useSelector((state:RootState)=>state.banner);
-    const [search , setSearch] = useState<string>('');
+    const [search] = useState<string>('');
     const [useView , setView] = useState<Banner | null>(null);
     const [isOpen , setOpen] = useState<boolean>(false);
     const [useEdit , setEdit] = useState<Banner | null>(null);

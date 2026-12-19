@@ -11,6 +11,8 @@ import type {RootState , AppDispatch} from '../../../store/store.ts'
 import type {PromoBody , PromoErrors , PromoField , PromoType , PromoFormProps} from '../../../interfaces/types.ts'
 import {Button} from '../../../components/common/Button.tsx'
 import {ConfirmModal} from '../../../components/modal/ConfirmModal.tsx'
+import {ChoiceInput} from '../../../components/button/ChoiceInput.tsx'
+import {Select} from '../../../components/common/Select.tsx'
 
 // the value a date box holds , in local time
 function dateInput(date:string | null | undefined){
@@ -135,10 +137,7 @@ export function PromoForm({promo , onCancel} : PromoFormProps){
                     <div className="flex gap-[12px] max-sm:flex-col max-sm:gap-[20px]">
                         <div className="flex-1 min-w-0">
                             <label htmlFor="type" className="block eyebrow">Type <span className="red-text">*</span></label>
-                            <select name="type" id="type" value={useType} onChange={(event)=>handleType(event.target.value)} className="input select mt-[8px]">
-                                <option value="percent">Percent off</option>
-                                <option value="flat">Flat amount off</option>
-                            </select>
+                            <Select name="type" id="type" value={useType} onChange={(value)=>handleType(value)} className="mt-[8px]" options={[{value:'percent' , label:'Percent off'} , {value:'flat' , label:'Flat amount off'}]}></Select>
                             {errors.type && <p className="red-text">{errors.type}</p>}
                         </div>
 
@@ -193,7 +192,7 @@ export function PromoForm({promo , onCancel} : PromoFormProps){
                     </div>
 
                     <label className="flex items-center gap-[8px] cursor-pointer">
-                        <input type="checkbox" name="isActive" defaultChecked={promo ? promo.isActive : true} className="cursor-pointer"></input>
+                        <ChoiceInput type="checkbox" name="isActive" defaultChecked={promo ? promo.isActive : true} className="cursor-pointer"></ChoiceInput>
                         <span className="label">Active</span>
                         <span className="text-muted-sm">Shoppers can only use an active code</span>
                     </label>

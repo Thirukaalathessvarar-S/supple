@@ -6,10 +6,8 @@ import {fetchOrders , cancelOrder} from '../../store/asyncThunk/orderThunk.ts'
 import {reorderItems} from '../../store/asyncThunk/cartThunk.ts'
 import {fetchShippingExperiences} from '../../store/asyncThunk/shippingExperienceThunk.ts'
 import {fetchMyReturns , cancelReturnRequest} from '../../store/asyncThunk/returnRequestThunk.ts'
-import type {Order as OrderType , OrderStatus , ReturnRequest} from '../../interfaces/types.ts'
-import {paymentOptions} from '../../constants/paymentOptions.ts'
+import type {Order as OrderType , ReturnRequest} from '../../interfaces/types.ts'
 import {deliveryOptions} from '../../constants/deliveryOptions.ts'
-import {orderSteps} from '../../constants/orderSteps.ts'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
 import {Button} from '../../components/common/Button.tsx'
 import {EmptyState} from '../../components/common/EmptyState.tsx'
@@ -20,25 +18,7 @@ import {ShippingExperienceCard} from '../../components/card/ShippingExperienceCa
 import {ReturnRequestCard} from '../../components/card/ReturnRequestCard.tsx'
 import {ReturnModal} from '../../components/modal/ReturnModal.tsx'
 import {OrderItemCard} from '../../components/card/OrderItemCard.tsx'
-import {wholeRupees} from '../../utils/rupees.ts'
 import {isReturnOpen} from '../../utils/returnWindow.ts'
-
-// done steps are filled , the current one is a ring , a delivered order is all done
-function trackDot(status:OrderStatus , step:number){
-    const reached = orderSteps.indexOf(status);
-    if(step < reached || status==='delivered'){
-        return 'track-dot-done';
-    }
-    if(step===reached){
-        return 'track-dot-current';
-    }
-    return 'track-dot';
-}
-
-// the line into a step turns solid once the order reaches it
-function trackLine(status:OrderStatus , step:number){
-    return step <= orderSteps.indexOf(status) ? 'track-line-done' : 'track-line';
-}
 
 export function Order(){
     const dispatch = useDispatch<AppDispatch>();

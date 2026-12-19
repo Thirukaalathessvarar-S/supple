@@ -13,6 +13,7 @@ import {DeleteProductModal} from './DeleteProductModal.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {Input} from '../../../components/common/Input.tsx'
 import {wholeRupees , exactRupees} from '../../../utils/rupees.ts'
+import {Select} from '../../../components/common/Select.tsx'
 
 function stockBadge(stock:number){
     if(stock===0){
@@ -119,20 +120,10 @@ export function AdminProducts(){
                         <Input type="search" name="search" placeholder="search by name" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[22%] max-[900px]:w-[48%] max-[400px]:w-[65%]">
-                        <select name="category" defaultValue="" onChange={(event)=>handleCategory(event.target.value)} title="Category" className="input select capitalize">
-                            <option value="">All categories</option>
-                            {categories.map((category)=>(
-                                <option key={category._id} value={category._id}>{category.name}</option>
-                            ))}
-                        </select>
+                        <Select name="category" defaultValue="" onChange={(value)=>handleCategory(value)} title="Category" className="capitalize" options={[{value:'' , label:'All categories'} , ...categories.map((category)=>({value:category._id , label:category.name}))]}></Select>
                     </div>
                     <div className="w-[22%] max-[900px]:w-[48%] max-[400px]:w-[65%]">
-                        <select name="status" defaultValue="" onChange={(event)=>handleStatus(event.target.value)} title="Stock status" className="input select">
-                            <option value="">Any status</option>
-                            <option value="in">In stock</option>
-                            <option value="low">Low stock</option>
-                            <option value="out">No stock</option>
-                        </select>
+                        <Select name="status" defaultValue="" onChange={(value)=>handleStatus(value)} title="Stock status" options={[{value:'' , label:'Any status'} , {value:'in' , label:'In stock'} , {value:'low' , label:'Low stock'} , {value:'out' , label:'No stock'}]}></Select>
                     </div>
                 </div>
 
