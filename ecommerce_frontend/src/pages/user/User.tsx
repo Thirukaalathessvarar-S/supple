@@ -3,6 +3,7 @@ import {useSelector , useDispatch} from 'react-redux'
 import {useNavigate , useSearchParams} from 'react-router'
 import toast from 'react-hot-toast'
 import {clearUser} from '../../store/slice/auth/authSlice.ts'
+import {clearAdmin} from '../../store/slice/adminAuth/adminAuthSlice.ts'
 import {logoutUser} from '../../store/asyncThunk/authThunk.ts'
 import {fetchAddresses} from '../../store/asyncThunk/addressThunk.ts'
 import {fetchOrders , fetchPoints} from '../../store/asyncThunk/orderThunk.ts'
@@ -20,6 +21,7 @@ import {UserProfile} from './UserProfile.tsx'
 
 export function User(){
     const user = useSelector((state:RootState)=>state.auth);
+    const admin = useSelector((state:RootState)=>state.adminAuth);
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const [searchParams , setSearchParams] = useSearchParams();
@@ -60,6 +62,11 @@ export function User(){
         if(user.refreshToken){
             dispatch(logoutUser(user.refreshToken));
         }
+        // the admin panel keeps its own session in this browser , it ends here too
+        if(admin.refreshToken){
+            dispatch(logoutUser(admin.refreshToken));
+        }
+        dispatch(clearAdmin());
         setLeaving(true);
         navigate('/');
     }
