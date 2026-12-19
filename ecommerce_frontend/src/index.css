@@ -3337,6 +3337,60 @@ h3 {
     leading-[calc(var(--category-label-size)+4px)];
 }
 
+/* the search icon in the header bar , it opens the search box under the header on tablets and phones */
+.header-search-toggle{
+    @apply
+    hidden
+    max-lg:flex
+    items-center
+    justify-center
+    py-[8px]
+    px-[10px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    text-[color:var(--primary)]
+    transition-opacity
+    hover:opacity-70
+    max-md:absolute
+    max-md:right-[84px]
+    max-md:top-[50%]
+    max-md:-translate-y-1/2
+    max-md:z-51;
+}
+
+/* the cart icon in the header bar on phones , the pill with the other icons is in the menu there */
+.header-cart-link{
+    @apply
+    hidden
+    max-md:flex
+    max-md:absolute
+    max-md:right-[40px]
+    max-md:top-[50%]
+    max-md:-translate-y-1/2
+    max-md:z-51
+    items-center
+    justify-center
+    py-[8px]
+    px-[10px]
+    cursor-pointer
+    text-[color:var(--primary)]
+    transition-opacity
+    hover:opacity-70;
+}
+
+/* the search box that drops under the header bar */
+.header-search-panel{
+    @apply
+    hidden
+    max-lg:block
+    absolute
+    top-full
+    left-[0px]
+    w-[100%]
+    py-[12px]
+    bg-[#000000];
+}
+
 /* the header icon pill moves into the menu modal on tablets and phones */
 .header-pill{
     @apply
