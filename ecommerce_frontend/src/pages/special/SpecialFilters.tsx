@@ -3,6 +3,7 @@ import {finalPrice , readFilters , isMatch , activeFilterCount} from '../../util
 import type {BrandCount , PriceRange , SpecialFiltersProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {Input} from '../../components/common/Input.tsx'
+import {ChoiceInput} from '../../components/button/ChoiceInput.tsx'
 
 // the nearest tidy chip boundary : 14.39 becomes 15 , 35.99 becomes 40 , 640 becomes 600
 function tidyPrice(price:number){
@@ -132,7 +133,7 @@ export function SpecialFilters({products , isFilterOpen} : SpecialFiltersProps){
                         {ranges.map((range)=>(
                             <li key={range.label}>
                                 <label className="chip-check text-nowrap">
-                                    <input type="checkbox" checked={filters.minPrice===range.min && filters.maxPrice===range.max} onChange={()=>handlePriceRange(range)}></input>
+                                    <ChoiceInput type="checkbox" checked={filters.minPrice===range.min && filters.maxPrice===range.max} onChange={()=>handlePriceRange(range)}></ChoiceInput>
                                     <span><i className="text-[var(--tertiary)] fa-solid fa-tag"></i> {range.label}</span>
                                 </label>
                             </li>
@@ -157,7 +158,7 @@ export function SpecialFilters({products , isFilterOpen} : SpecialFiltersProps){
                         {brandRows.map((row)=>(
                             <li key={row.brand}>
                                 <label className="chip-check text-nowrap">
-                                    <input type="checkbox" checked={filters.brands.includes(row.brand)} disabled={row.count===0 && !filters.brands.includes(row.brand)} onChange={()=>handleBrand(row.brand)}></input>
+                                    <ChoiceInput type="checkbox" checked={filters.brands.includes(row.brand)} isDisabled={row.count===0 && !filters.brands.includes(row.brand)} onChange={()=>handleBrand(row.brand)}></ChoiceInput>
                                     <span>{row.brand} ({row.count})</span>
                                 </label>
                             </li>
@@ -172,7 +173,7 @@ export function SpecialFilters({products , isFilterOpen} : SpecialFiltersProps){
                     {[4 , 3].map((rating)=>(
                         <li key={rating}>
                             <label className="chip-check text-nowrap">
-                                <input type="checkbox" checked={filters.minRating===rating} onChange={()=>handleChoice('rating' , String(rating))}></input>
+                                <ChoiceInput type="checkbox" checked={filters.minRating===rating} onChange={()=>handleChoice('rating' , String(rating))}></ChoiceInput>
                                 <span><i className="text-[var(--tertiary)] fa-solid fa-star"></i> {rating}+</span>
                             </label>
                         </li>
@@ -185,13 +186,13 @@ export function SpecialFilters({products , isFilterOpen} : SpecialFiltersProps){
                 <ul className="flex flex-wrap gap-[8px]">
                     <li>
                         <label className="chip-check text-nowrap">
-                            <input type="checkbox" checked={filters.half==='first'} onChange={()=>handleChoice('half' , 'first')}></input>
+                            <ChoiceInput type="checkbox" checked={filters.half==='first'} onChange={()=>handleChoice('half' , 'first')}></ChoiceInput>
                             <span><i className="text-[var(--tertiary)] fa-solid fa-fire"></i> Best selling</span>
                         </label>
                     </li>
                     <li>
                         <label className="chip-check text-nowrap">
-                            <input type="checkbox" checked={filters.half==='second'} onChange={()=>handleChoice('half' , 'second')}></input>
+                            <ChoiceInput type="checkbox" checked={filters.half==='second'} onChange={()=>handleChoice('half' , 'second')}></ChoiceInput>
                             <span><i className="text-[var(--tertiary)] fa-solid fa-wand-magic-sparkles"></i> New arrival</span>
                         </label>
                     </li>

@@ -10,6 +10,7 @@ import {AddressFields} from '../common/AddressFields.tsx'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {AddressModalProps , AddressErrors , AddressField , AddressLabel , SavedAddressBody} from '../../interfaces/types.ts'
 import {Button} from '../common/Button.tsx'
+import {Select} from '../../components/common/Select.tsx'
 
 export function AddressModal({address , onClose} : AddressModalProps){
     useScrollLock();
@@ -86,11 +87,7 @@ export function AddressModal({address , onClose} : AddressModalProps){
                     <div className="flex flex-wrap gap-[20px] p-[24px] max-sm:p-[16px]">
                         <div className="w-[100%]">
                             <label htmlFor="label" className="block eyebrow">Label</label>
-                            <select onChange={()=>clearError('label')} name="label" id="label" defaultValue={address?.label ?? 'home'} className="input select mt-[8px]">
-                                <option value="home">Home</option>
-                                <option value="work">Work</option>
-                                <option value="other">Other</option>
-                            </select>
+                            <Select onChange={()=>clearError('label')} name="label" id="label" defaultValue={address?.label ?? 'home'} className="mt-[8px]" options={[{value:'home' , label:'Home'} , {value:'work' , label:'Work'} , {value:'other' , label:'Other'}]}></Select>
                             {errors.label && <p className="red-text">{errors.label}</p>}
                         </div>
 

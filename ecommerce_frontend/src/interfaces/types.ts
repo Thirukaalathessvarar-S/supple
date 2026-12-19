@@ -1404,6 +1404,17 @@ export type CheckboxProps = {
     onChange:()=>void;
 }
 
+export type ChoiceInputProps = {
+    type:'radio' | 'checkbox';
+    name?:string;
+    value?:string;
+    checked?:boolean;
+    defaultChecked?:boolean;
+    isDisabled?:boolean;
+    className?:string;
+    onChange?:()=>void;
+}
+
 export type SelectOption = {
     value:string;
     label:string;

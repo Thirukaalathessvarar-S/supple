@@ -7,6 +7,7 @@ import usePagination from '../../hooks/UsePagination.ts'
 import {Button} from '../common/Button.tsx'
 import {Input} from '../common/Input.tsx'
 import {exactRupees} from '../../utils/rupees.ts'
+import {Select} from '../../components/common/Select.tsx'
 
 const pageSize = 10;
 
@@ -110,12 +111,7 @@ export function CategoryView({category , products , loading , error , onClose , 
                             <Input type="search" name="search" placeholder="search by name or sku" onChange={(field)=>handleSearch(field.value)}></Input>
                         </div>
                         <div className="w-[36%] max-sm:w-[100%]">
-                            <select name="status" defaultValue="" onChange={(event)=>handleStatus(event.target.value)} title="Stock status" className="input select">
-                                <option value="">Any status</option>
-                                <option value="In stock">In stock</option>
-                                <option value="Low stock">Low stock</option>
-                                <option value="No stock">No stock</option>
-                            </select>
+                            <Select name="status" defaultValue="" onChange={(value)=>handleStatus(value)} title="Stock status" options={[{value:'' , label:'Any status'} , {value:'In stock' , label:'In stock'} , {value:'Low stock' , label:'Low stock'} , {value:'No stock' , label:'No stock'}]}></Select>
                         </div>
                     </div>
 

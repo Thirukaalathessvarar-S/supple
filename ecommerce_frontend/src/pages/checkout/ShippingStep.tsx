@@ -10,6 +10,7 @@ import type {RootState , AppDispatch} from '../../store/store.ts'
 import {fetchDeliveryEstimate} from '../../store/asyncThunk/deliveryEstimateThunk.ts'
 import {estimateRange} from '../../utils/deliveryDate.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {ChoiceInput} from '../../components/button/ChoiceInput.tsx'
 
 export function ShippingStep({setPage , address , delivery , setDelivery , orderItems} : ShippingStepProps){
     const dispatch = useDispatch<AppDispatch>();
@@ -37,7 +38,7 @@ export function ShippingStep({setPage , address , delivery , setDelivery , order
             <div className="flex flex-col gap-[16px] mb-[24px]">
                 {deliveryOptions.filter((option)=>option.isOffered).map((option)=>(
                     <label key={option.value} className="group cursor-pointer opacity-[50%] has-[:checked]:opacity-[100%] flex gap-[16px] max-sm:gap-[12px] items-center max-sm:items-start bg-[var(--bg-soft)] py-[10px] px-[20px] max-sm:py-[12px] max-sm:px-[16px] rounded-[24px]">
-                        <input type="radio" name="shipping" value={option.value} checked={delivery===option.value} onChange={()=>setDelivery(option.value)} className="sr-only"></input>
+                        <ChoiceInput type="radio" name="shipping" value={option.value} checked={delivery===option.value} onChange={()=>setDelivery(option.value)} className="sr-only"></ChoiceInput>
                         {/* round */}
                         <div className="shrink-0 w-[20px] h-[20px] rounded-full border-solid border-[1px] border-[var(--ink)] flex justify-center items-center">
                             <div className="hidden group-has-[:checked]:block w-[10px] h-[10px] bg-[var(--ink)] rounded-full"></div>

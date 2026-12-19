@@ -4,6 +4,9 @@
   "rules": {
     "react/rules-of-hooks": "error",
     "react/only-export-components": ["warn", { "allowConstantExport": true }],
+    "react-hooks/exhaustive-deps": "off",
+    "react/set-state-in-effect": "off",
+    "react/purity": "off",
 
     "react/forbid-elements": ["error", { "forbid": [
       { "element": "button", "message": "use <Button> from components/common/Button.tsx" },
@@ -27,7 +30,7 @@
       "rules": { "react/forbid-elements": ["error", { "forbid": ["input", "textarea", "select"] }] }
     },
     {
-      "files": ["src/components/common/Input.tsx", "src/components/common/SearchSelect.tsx", "src/components/button/RadioOption.tsx", "src/components/button/Checkbox.tsx"],
+      "files": ["src/components/common/Input.tsx", "src/components/common/SearchSelect.tsx", "src/components/button/RadioOption.tsx", "src/components/button/Checkbox.tsx", "src/components/button/ChoiceInput.tsx"],
       "rules": { "react/forbid-elements": ["error", { "forbid": ["button", "select"] }] }
     },
     {

@@ -9,7 +9,6 @@ import {fetchUserCount , fetchTodayStats} from '../../store/asyncThunk/dashboard
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {StatCardProps} from '../../interfaces/types.ts'
 import banner from '../../assets/images/new-banner.png'
-import { Footer } from '../../components/navigation/Footer'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {exactRupees} from '../../utils/rupees.ts'
 

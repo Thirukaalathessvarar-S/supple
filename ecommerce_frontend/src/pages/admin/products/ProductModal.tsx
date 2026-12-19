@@ -16,6 +16,7 @@ import {splitTags} from '../../../utils/splitTags.ts'
 import {collectErrors} from '../../../utils/collectErrors.ts'
 import {Input} from '../../../components/common/Input.tsx'
 import {Button} from '../../../components/common/Button.tsx'
+import {Select} from '../../../components/common/Select.tsx'
 
 // the server takes width , height and depth together , so one or two alone is not enough
 function missingSizeErrors(data:{[key:string]:FormDataEntryValue}){
@@ -219,12 +220,7 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
                             <div className="w-[48%] max-sm:w-[100%]">
                                 <label htmlFor="category" className="block eyebrow">Category <span className="red-text">*</span></label>
                                 {/* key remounts the select when categories arrive , so defaultValue can pick the saved one */}
-                                <select key={categories.length} name="category" id="category" defaultValue={detail?.category?._id ?? ''} onChange={()=>clearError('category')} className="input select mt-[8px]">
-                                    <option value="">select category</option>
-                                    {categories.map((category)=>(
-                                        <option key={category._id} value={category._id}>{category.name}</option>
-                                    ))}
-                                </select>
+                                <Select key={categories.length} name="category" id="category" defaultValue={detail?.category?._id ?? ''} onChange={()=>clearError('category')} className="mt-[8px]" options={[{value:'' , label:'select category'} , ...categories.map((category)=>({value:category._id , label:category.name}))]}></Select>
                                 {errors.category && <p className="red-text">{errors.category}</p>}
                             </div>
 
