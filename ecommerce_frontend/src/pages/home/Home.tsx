@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import useScroll from '../../hooks/UseScroll.ts'
 import {HeroBanner} from './HeroBanner.tsx'
+import {TrustStrip} from './TrustStrip.tsx'
 import {ProductListing} from './ProductListing.tsx'
 import {Showcase} from './Showcase.tsx'
 import {Trending} from './Trending.tsx'
@@ -15,6 +16,7 @@ export function Home(){
     return(
         <>
             <HeroBanner homeRef={homeRef}></HeroBanner>
+            <TrustStrip></TrustStrip>
             <ProductListing exploreRef={exploreRef} onLoaded={()=>setHasLoaded(true)}></ProductListing>
             <Showcase></Showcase>
             <Trending trendingRef={trendingRef}></Trending>

@@ -24,6 +24,8 @@ export function Header(){
     // on home the link of the section on screen is active , other pages have none
     const activeSection = useActiveSection(isHome);
     const [isOpen,setOpen] = useState<boolean>(false);
+    // the search box under the header , opened by the search icon on tablets and phones
+    const [isSearchOpen,setSearchOpen] = useState<boolean>(false);
     const userName = useSelector((state:RootState)=>state.auth.username);
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
@@ -55,8 +57,21 @@ export function Header(){
         };
     },[auth.email])
 
+    // the search box takes the focus as it opens , so typing starts at once
+    useEffect(()=>{
+        if(isSearchOpen){
+            document.getElementById('search-panel')?.focus();
+        }
+    },[isSearchOpen])
+
     function handleBar(){
         setOpen(prev=>!prev);
+        setSearchOpen(false);
+    }
+
+    function handleSearchToggle(){
+        setOpen(false);
+        setSearchOpen(prev=>!prev);
     }
 
     return(
@@ -67,8 +82,8 @@ export function Header(){
                 <div className="container relative w-[min(1100px,calc(100vw-96px))] flex gap-[20px] justify-between items-center max-md:justify-start max-md:gap-[30px] max-md:h-[10vh]">
                     <Logo variant="logo-header" isAdmin={false}></Logo>
 
-                    {/* search */}
-                    <SearchBar id="search" variant={`w-[20%] max-md:hidden ${isHome ? 'block' : 'hidden'}`} errorVariant="search-error-float"></SearchBar>
+                    {/* search , on every page */}
+                    <SearchBar id="search" variant="w-[20%] max-lg:hidden" errorVariant="search-error-float"></SearchBar>
 
                     <ul data-aos="fade-down" data-aos-once={true} className="flex gap-[32px] max-md:hidden items-center">
                         <Link to='/' className={`nav-link text-nowrap ${isHome && activeSection==='banner' ? 'nav-link-active' : ''}`}>Home</Link>
@@ -76,10 +91,12 @@ export function Header(){
                         <Link to="/#special-category" className={`nav-link ${isHome && activeSection==='special-category' ? 'nav-link-active' : ''}`}>Trending</Link>
                     </ul>
 
+                    <Button onClick={handleSearchToggle} title="Search" icon="fa-solid fa-magnifying-glass text-[length:18px]" variant="header-search-toggle"></Button>
+
                     {/* outline menu */}
                     <div className="outline flex gap-[15px] items-center search-pill header-pill">
                         { userName==='' ? 
-                            <Link to='/login' onClick={()=>setOpen(false)} className="flex items-center justify-center w-[40px] h-[40px] rounded-full text-black transition-colors hover:bg-black/10 group"><i className="fa-regular fa-user"></i></Link> :
+                            <Link to='/login' onClick={()=>setOpen(false)} title="Login" className="flex items-center justify-center w-[40px] h-[40px] rounded-full text-black transition-colors hover:bg-black/10 group"><i className="fa-regular fa-user"></i></Link> :
                             <Link to='/user' onClick={()=>setOpen(false)} title="User" className="flex items-center justify-center w-[40px] h-[40px] rounded-full text-black transition-colors hover:bg-black/10"><i className="fa-regular fa-user"></i></Link>
                         }
                         <Link to='/user?tab=notification' onClick={()=>setOpen(false)} title="Notifications" className="relative flex items-center justify-center w-[40px] h-[40px] rounded-full text-black transition-colors hover:bg-black/10">
@@ -96,16 +113,27 @@ export function Header(){
                         </Link>
                     </div>
 
+                    {/* the cart stays in the bar on phones , the rest of the icons are in the menu */}
+                    <Link to='/cart' onClick={()=>{setOpen(false);setSearchOpen(false)}} title="Cart" className="header-cart-link">
+                        <i className="fa-solid fa-cart-shopping text-[length:18px]"></i>{cartCount > 0 &&
+                        <span className="absolute top-[0px] right-[0px] py-[1px] px-[5px] rounded-full bg-[var(--primary)] text-[color:var(--ink)] text-[length:12px] font-bold">{cartCount}</span>}
+                    </Link>
+
                     <Button aos="fade-left" onClick={handleBar} title="Menu" icon={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'} text-[length:20px] text-[var(--primary)]`} variant="menu-toggle"></Button>
                 </div>
+
+                {isSearchOpen &&
+                    <div className="header-search-panel">
+                        <div className="container">
+                            <SearchBar id="search-panel" variant="w-[100%]" errorVariant="mt-[4px]" onSearch={()=>setSearchOpen(false)}></SearchBar>
+                        </div>
+                    </div>
+                }
             
 
              {/* menu modal */}
             <div id="menu" data-open={isOpen} className={`absolute top-0 left-0 transition-[opacity,visibility] duration-300 ease-in-out ${isOpen ? 'opacity-100 visible' : 'opacity-0 invisible pointer-events-none'} w-full h-[100dvh] flex justify-center items-center bg-[#000000] min-md:hidden z-50`}>
                 <div className="w-[50%]">
-                    {/* search */}
-                    <SearchBar id="menu-search" variant={`${isHome ? 'block' : 'hidden'} mb-[15px]`} errorVariant="mt-[4px]" onSearch={()=>setOpen(false)}></SearchBar>
-                    
                     <ul className="flex flex-col gap-[32px] items-center justify-center mb-[20px]">
                         <Link to='/' onClick={()=>setOpen(false)} className={`nav-link text-nowrap ${isHome && activeSection==='banner' ? 'nav-link-active' : ''}`}>Home</Link>
                         <Link to="/#product-listing" onClick={()=>setOpen(false)} className={`nav-link text-nowrap ${isHome && activeSection==='product-listing' ? 'nav-link-active' : ''}`}>Explore</Link>
