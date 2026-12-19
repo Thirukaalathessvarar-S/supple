@@ -34,3 +34,4 @@ skills-lock.json
 # not for GitHub
 ecommerce_backend/backups/
 docs/
+ecommerce_frontend/src/.ua/
