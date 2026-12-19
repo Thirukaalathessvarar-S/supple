@@ -1,0 +1,132 @@
+import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
+import mongoose from 'mongoose';
+import { Product } from '../../product/schema/product.schema.js';
+import { indianStates } from '../../common/utils/indianStates.js';
+import { deliveryOptionValues } from '../../common/utils/deliveryOptions.js';
+
+// title , image and price are copied at order time , so an old order keeps what was paid
+@Schema({ _id: false })
+export class OrderItem {
+    @Prop({ type: mongoose.Schema.Types.ObjectId, ref: Product.name, required: true })
+    product: mongoose.Types.ObjectId;
+
+    @Prop({ required: true })
+    title: string;
+
+    @Prop()
+    image: string;
+
+    @Prop({ required: true })
+    price: number;
+
+    @Prop({ required: true, min: 1 })
+    quantity: number;
+}
+
+export const OrderItemSchema = SchemaFactory.createForClass(OrderItem);
+
+// a copy of where the order goes , editing a saved address later never changes a placed order
+@Schema({ _id: false })
+export class OrderAddress {
+    @Prop({ required: true })
+    name: string;
+
+    @Prop({ required: true })
+    phone: string;
+
+    // house or flat number , building , street and area
+    @Prop({ required: true })
+    address: string;
+
+    @Prop({ default: '' })
+    landmark: string;
+
+    @Prop({ required: true })
+    city: string;
+
+    // orders placed before states were asked have none
+    @Prop({ enum: indianStates, required: true })
+    state: string;
+
+    @Prop({ required: true })
+    pincode: string;
+}
+
+export const OrderAddressSchema = SchemaFactory.createForClass(OrderAddress);
+
+@Schema({ timestamps: true })
+export class Order {
+    @Prop({ type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true })
+    user: mongoose.Types.ObjectId;
+
+    @Prop({ type: [OrderItemSchema], required: true })
+    items: OrderItem[];
+
+    @Prop({ type: OrderAddressSchema, required: true })
+    address: OrderAddress;
+
+    // orders placed before delivery options read as free delivery with no fee
+    @Prop({ enum: deliveryOptionValues, default: 'standard' })
+    deliveryOption: string;
+
+    @Prop({ min: 0, default: 0 })
+    deliveryFee: number;
+
+    // card and upi are paid when the order is placed , cod is paid on delivery
+    @Prop({ enum: ['card', 'upi', 'cod'], required: true })
+    paymentMethod: string;
+
+    // the items only , after their discount
+    @Prop()
+    subtotal: number;
+
+    // the promo code used , empty means none
+    @Prop({ default: '' })
+    promoCode: string;
+
+    // what the code took off the subtotal
+    @Prop({ min: 0, default: 0 })
+    discount: number;
+
+    // subtotal - discount + deliveryFee
+    @Prop({ required: true })
+    total: number;
+
+    @Prop()
+    expectedDelivery: Date;
+
+    // reward points spent on this order , each one takes rupeesPerPointSpent off the items
+    @Prop({ min: 0, default: 0 })
+    pointsUsed: number;
+
+    // the rupees the points took off
+    @Prop({ min: 0, default: 0 })
+    pointsDiscount: number;
+
+    // the batches the points came from , a cancelled order gives them back to the same ones
+    @Prop({ type: [{ _id: false, batch: { type: mongoose.Schema.Types.ObjectId }, points: { type: Number } }], default: [] })
+    pointsSources: { batch: any; points: number }[];
+
+    // reward points this order earns , orders placed before points have none
+    @Prop({ min: 0, default: 0 })
+    pointsEarned: number;
+
+    // set once the points are added to the user , so marking delivered twice can not pay them twice
+    @Prop({ default: false })
+    pointsCredited: boolean;
+
+    @Prop({ enum: ['placed', 'shipped', 'delivered', 'cancelled'], default: 'placed' })
+    status: string;
+
+    // when the order was marked delivered , the return window counts from here , orders delivered before this existed fall back to updatedAt
+    @Prop()
+    deliveredAt: Date;
+}
+
+export const OrderSchema = SchemaFactory.createForClass(Order);
+
+// keeps the bought together lookup fast as orders grow
+OrderSchema.index({ 'items.product': 1 });
+
+// keeps the today's revenue date range fast
+OrderSchema.index({ createdAt: -1 });

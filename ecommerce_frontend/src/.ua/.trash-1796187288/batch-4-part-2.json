@@ -1,0 +1,474 @@
+{
+ "nodes": [
+  {
+   "id": "file:pages/Order.tsx",
+   "type": "file",
+   "name": "Order.tsx",
+   "filePath": "pages/Order.tsx",
+   "summary": "User order history page that fetches orders through Redux, shows status badges and payment method, and lets the user cancel an order.",
+   "tags": [
+    "page",
+    "component",
+    "order",
+    "redux"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:pages/Order.tsx:statusBadge",
+   "type": "function",
+   "name": "statusBadge",
+   "filePath": "pages/Order.tsx",
+   "lineRange": [
+    12,
+    23
+   ],
+   "summary": "Maps an order status to the CSS class used for its colored badge.",
+   "tags": [
+    "utility",
+    "ui",
+    "order-status"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:pages/Order.tsx:Order",
+   "type": "function",
+   "name": "Order",
+   "filePath": "pages/Order.tsx",
+   "lineRange": [
+    25,
+    116
+   ],
+   "summary": "Renders the list of the user orders with abortable fetching, a cancel action that calls the API and refetches, and an empty state.",
+   "tags": [
+    "component",
+    "page",
+    "order",
+    "api-call"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:pages/admin/AdminOrders.tsx",
+   "type": "file",
+   "name": "AdminOrders.tsx",
+   "filePath": "pages/admin/AdminOrders.tsx",
+   "summary": "Admin orders management page listing all orders and allowing status transitions (placed to shipped to delivered, or cancelled) via the backend.",
+   "tags": [
+    "page",
+    "admin",
+    "component",
+    "order"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:pages/admin/AdminOrders.tsx:canMove",
+   "type": "function",
+   "name": "canMove",
+   "filePath": "pages/admin/AdminOrders.tsx",
+   "lineRange": [
+    14,
+    25
+   ],
+   "summary": "Encodes the allowed order status transitions: placed to shipped/cancelled and shipped to delivered/cancelled.",
+   "tags": [
+    "validation",
+    "state-machine",
+    "order-status"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "type": "function",
+   "name": "AdminOrders",
+   "filePath": "pages/admin/AdminOrders.tsx",
+   "lineRange": [
+    27,
+    198
+   ],
+   "summary": "Admin table of all orders that fetches them via Redux, counts orders to ship and updates status through the API with transition guarding.",
+   "tags": [
+    "component",
+    "admin",
+    "order",
+    "api-call"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "file:store/asyncThunk/adminOrderThunk.ts",
+   "type": "file",
+   "name": "adminOrderThunk.ts",
+   "filePath": "store/asyncThunk/adminOrderThunk.ts",
+   "summary": "Redux Toolkit async thunk that fetches every order for the admin panel.",
+   "tags": [
+    "redux",
+    "async-thunk",
+    "admin",
+    "order"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "type": "function",
+   "name": "fetchAdminOrders",
+   "filePath": "store/asyncThunk/adminOrderThunk.ts",
+   "lineRange": [
+    5,
+    8
+   ],
+   "summary": "createAsyncThunk that calls getAllOrders with the admin token and returns the AdminOrder array.",
+   "tags": [
+    "redux",
+    "async-thunk",
+    "api-call"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:store/asyncThunk/orderThunk.ts",
+   "type": "file",
+   "name": "orderThunk.ts",
+   "filePath": "store/asyncThunk/orderThunk.ts",
+   "summary": "Redux Toolkit async thunk that fetches the logged-in user orders.",
+   "tags": [
+    "redux",
+    "async-thunk",
+    "order",
+    "service"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "type": "function",
+   "name": "fetchOrders",
+   "filePath": "store/asyncThunk/orderThunk.ts",
+   "lineRange": [
+    5,
+    8
+   ],
+   "summary": "createAsyncThunk that calls getOrders with the user token and returns the Order array.",
+   "tags": [
+    "redux",
+    "async-thunk",
+    "api-call"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:store/slice/adminOrder/adminOrderSlice.ts",
+   "type": "file",
+   "name": "adminOrderSlice.ts",
+   "filePath": "store/slice/adminOrder/adminOrderSlice.ts",
+   "summary": "Redux slice holding the admin order list, loading and error state, driven by fetchAdminOrders lifecycle actions and ignoring aborted requests.",
+   "tags": [
+    "redux",
+    "slice",
+    "state-management",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:store/slice/order/orderSlice.ts",
+   "type": "file",
+   "name": "orderSlice.ts",
+   "filePath": "store/slice/order/orderSlice.ts",
+   "summary": "Redux slice for the user orders with a clearOrders reset reducer and extra reducers for the fetchOrders thunk lifecycle.",
+   "tags": [
+    "redux",
+    "slice",
+    "state-management",
+    "order"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "function:pages/Order.tsx:statusBadge",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "function:pages/Order.tsx:Order",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "function:pages/Order.tsx:Order",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/Order.tsx:Order",
+   "target": "function:pages/Order.tsx:statusBadge",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/Order.tsx:Order",
+   "target": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/Order.tsx:Order",
+   "target": "function:helpers/backend_helper.ts:putOrderCancel",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "function:pages/admin/AdminOrders.tsx:canMove",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "target": "function:pages/admin/AdminOrders.tsx:canMove",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "target": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "target": "function:helpers/backend_helper.ts:putOrderStatus",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminOrders.tsx:AdminOrders",
+   "target": "function:components/admin/AdminPageHeader.tsx:AdminPageHeader",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:store/asyncThunk/adminOrderThunk.ts",
+   "target": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:store/asyncThunk/adminOrderThunk.ts",
+   "target": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "target": "function:helpers/backend_helper.ts:getAllOrders",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:store/asyncThunk/orderThunk.ts",
+   "target": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:store/asyncThunk/orderThunk.ts",
+   "target": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "target": "function:helpers/backend_helper.ts:getOrders",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:store/slice/adminOrder/adminOrderSlice.ts",
+   "target": "function:store/asyncThunk/adminOrderThunk.ts:fetchAdminOrders",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:store/slice/order/orderSlice.ts",
+   "target": "function:store/asyncThunk/orderThunk.ts:fetchOrders",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "file:constants/paymentOptions.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "file:store/asyncThunk/orderThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/Order.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:components/admin/AdminPageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:constants/paymentOptions.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:store/asyncThunk/adminOrderThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminOrders.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/asyncThunk/adminOrderThunk.ts",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/asyncThunk/adminOrderThunk.ts",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/asyncThunk/orderThunk.ts",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/asyncThunk/orderThunk.ts",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/slice/adminOrder/adminOrderSlice.ts",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/slice/adminOrder/adminOrderSlice.ts",
+   "target": "file:store/asyncThunk/adminOrderThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/slice/order/orderSlice.ts",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:store/slice/order/orderSlice.ts",
+   "target": "file:store/asyncThunk/orderThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  }
+ ]
+}

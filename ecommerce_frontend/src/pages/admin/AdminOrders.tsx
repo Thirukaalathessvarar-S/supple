@@ -1,0 +1,203 @@
+import {useState , useEffect , useRef} from 'react'
+import {useSelector , useDispatch} from 'react-redux'
+import {fetchAdminOrders , setOrderStatus} from '../../store/asyncThunk/adminOrderThunk.ts'
+import type {RootState , AppDispatch} from '../../store/store.ts'
+import type {AdminOrder , OrderStatus , OrderStatusChange} from '../../interfaces/types.ts'
+import {paymentOptions} from '../../constants/paymentOptions.ts'
+import {deliveryOptions} from '../../constants/deliveryOptions.ts'
+import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
+import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
+import {Pagination} from '../../components/common/Pagination.tsx'
+import usePagination from '../../hooks/UsePagination.ts'
+import {Input} from '../../components/common/Input.tsx'
+import {wholeRupees} from '../../utils/rupees.ts'
+
+const pageSize = 8;
+
+// an order only moves forward , delivered and cancelled are final , the select lists only the statuses it allows
+function canMove(from:OrderStatus , to:OrderStatus){
+    if(from===to){
+        return true;
+    }
+    if(from==='placed'){
+        return to==='shipped' || to==='cancelled';
+    }
+    if(from==='shipped'){
+        return to==='delivered' || to==='cancelled';
+    }
+    return false;
+}
+
+export function AdminOrders(){
+    const dispatch = useDispatch<AppDispatch>();
+    const auth = useSelector((state:RootState)=>state.adminAuth);
+    const arrivals = useSelector((state:RootState)=>state.notification.arrivals);
+    const openedArrivals = useRef<number>(arrivals);
+    const {items:orders , loading , error , savingId} = useSelector((state:RootState)=>state.adminOrder);
+    const [search , setSearch] = useState<string>('');
+    const [useStatus , setStatus] = useState<string>('');
+    const [useOrder , setOrder] = useState<string>('');
+    const [useCancel , setCancel] = useState<AdminOrder | null>(null);
+    const [useMove , setMove] = useState<OrderStatusChange | null>(null);
+
+    const placedCount = orders.filter((order)=>order.status==='placed').length;
+
+    const filteredOrders = orders.filter((order)=>{
+        const text = search.trim().toLowerCase();
+        const name = order.user?.name.toLowerCase() ?? '';
+        const email = order.user?.email.toLowerCase() ?? '';
+        const isSearchMatch = name.includes(text) || email.includes(text) || order._id.toLowerCase().includes(text);
+        const isStatusMatch = useStatus==='' || order.status===useStatus;
+        return isSearchMatch && isStatusMatch;
+    });
+    const {currentPage , totalPages , start , setPage} = usePagination(filteredOrders.length , pageSize);      // a status change can empty the last page
+    const visibleOrders = filteredOrders.slice(start , start + pageSize);
+
+    useEffect(()=>{
+        dispatch(fetchAdminOrders(auth.accessToken ?? ''));
+    },[])
+
+    // the admin stream brought a new order , so the list loads again without a reload
+    useEffect(()=>{
+        if(arrivals===openedArrivals.current){
+            return;
+        }
+        dispatch(fetchAdminOrders(auth.accessToken ?? ''));
+    },[arrivals])
+
+    // every filter change goes back to page 1 , the old page may not exist anymore
+    function handleSearch(value:string){
+        setSearch(value);
+        setPage(1);
+    }
+
+    function handleStatusFilter(value:string){
+        setStatus(value);
+        setPage(1);
+    }
+
+    function handleRow(order:AdminOrder){
+        setOrder(useOrder===order._id ? '' : order._id);
+    }
+
+    // the select shows the saved status , so a failed change goes back on its own
+    function handleStatus(order:AdminOrder , status:OrderStatus){
+        // a cancelled order puts its stock back and can not be opened again , so the modal asks first
+        if(status==='cancelled'){
+            setCancel(order);
+            return;
+        }
+        // shipped and delivered ask too , the same modal as the cancel
+        setMove({order , status});
+    }
+
+    function moveOrder(change:OrderStatusChange){
+        dispatch(setOrderStatus({id:change.order._id , status:change.status , token:auth.accessToken ?? ''}));
+    }
+
+    function cancelOrder(order:AdminOrder){
+        dispatch(setOrderStatus({id:order._id , status:'cancelled' , token:auth.accessToken ?? ''}));
+    }
+
+    return(
+        <>
+            <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<span data-aos="fade-left" data-aos-once={true} data-aos-duration={1300} className="tag">{placedCount} to ship</span>}></AdminPageHeader>
+
+            {error!=='' && <p className="red-text mb-[16px]">orders could not load , try again later</p>}
+
+            <section data-aos="fade-up" data-aos-once={true} data-aos-duration={1300} id="admin-orders" className="card min-w-0 overflow-hidden mb-[120px] max-lg:mb-[90px] max-sm:mb-[60px]">
+                <div className="flex flex-wrap gap-[12px] py-[20px] px-[24px] max-sm:px-[16px] border-solid border-[0px_0px_1px_0px] border-[var(--line)]">
+                    <div className="flex-1 min-w-0 max-md:flex-none max-md:w-[100%]">
+                        <Input type="search" name="search" placeholder="search by customer or order id" onChange={(field)=>handleSearch(field.value)}></Input>
+                    </div>
+                    <div className="w-[26%] max-md:w-[100%]">
+                        <select name="status" defaultValue="" onChange={(event)=>handleStatusFilter(event.target.value)} title="Status" className="input select">
+                            <option value="">All statuses</option>
+                            <option value="placed">Placed</option>
+                            <option value="shipped">Shipped</option>
+                            <option value="delivered">Delivered</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="flex flex-col">
+                    <div className="product-row eyebrow text-[var(--muted)] bg-[var(--bg-soft)]">
+                        <span className="flex-1 min-w-0">Order</span>
+                        <span className="w-[24%] max-md:hidden">Customer</span>
+                        <span className="w-[14%] max-sm:hidden">Date</span>
+                        <span className="w-[14%] max-sm:w-[24%]">Total</span>
+                        <span className="w-[20%] max-md:w-[26%] max-sm:w-[34%] text-right">Status</span>
+                    </div>
+
+                    {loading && orders.length===0 && <p className="text-muted-sm py-[20px] px-[24px]">Loading orders</p>}
+                    {!loading && visibleOrders.length===0 && <p className="text-muted-sm py-[20px] px-[24px]">No orders match your filters</p>}
+
+                    {visibleOrders.map((order)=>{
+                        const isOpen = useOrder===order._id;
+                        const count = order.items.reduce((sum , item)=>sum + item.quantity , 0);
+                        return(
+                            <div key={order._id} className="flex flex-col">
+                                <div onClick={()=>handleRow(order)} title="Show details" className={`product-row cursor-pointer ${isOpen ? 'bg-[var(--tint)]' : ''}`}>
+                                    <div className="flex-1 min-w-0 flex items-center gap-[12px]">
+                                        <img src={order.items[0]?.image} alt={order.items[0]?.title ?? 'order item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
+                                        <div className="flex flex-col gap-[4px] min-w-0">
+                                            <p className="card-title truncate">#{order._id.slice(-6).toUpperCase()}</p>
+                                            <p className="text-muted-sm truncate">{count} {count===1 ? 'item' : 'items'}</p>
+                                        </div>
+                                    </div>
+                                    <div className="w-[24%] max-md:hidden flex flex-col gap-[4px] min-w-0">
+                                        <p className="label truncate">{order.user?.name ?? 'deleted user'}</p>
+                                        <p className="text-muted-sm truncate">{order.user?.email ?? '-'}</p>
+                                    </div>
+                                    <span className="text-muted-sm w-[14%] max-sm:hidden">{new Date(order.createdAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</span>
+                                    <span className="label w-[14%] max-sm:w-[24%]">₹ {wholeRupees(order.total)}</span>
+                                    {/* the status select stays on this row , so its clicks do not open the details */}
+                                    <div onClick={(event)=>event.stopPropagation()} className="w-[20%] max-md:w-[26%] max-sm:w-[34%]">
+                                        <select name="status" value={order.status} onChange={(event)=>handleStatus(order , event.target.value as OrderStatus)} disabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="input select disabled:opacity-40">
+                                            {canMove(order.status , 'placed') && <option value="placed">Placed</option>}
+                                            {canMove(order.status , 'shipped') && <option value="shipped">Shipped</option>}
+                                            {canMove(order.status , 'delivered') && <option value="delivered">Delivered</option>}
+                                            {canMove(order.status , 'cancelled') && <option value="cancelled">Cancelled</option>}
+                                        </select>
+                                    </div>
+                                </div>
+
+                                {isOpen &&
+                                    <div className="flex flex-wrap gap-[24px] py-[16px] px-[24px] max-sm:px-[16px] bg-[var(--bg-soft)] border-solid border-[0px_0px_1px_0px] border-[var(--line)]">
+                                        <div className="flex-1 min-w-0 flex flex-col gap-[12px] max-md:flex-none max-md:w-[100%]">
+                                            {order.items.map((item)=>(
+                                                <div key={item.product} className="flex items-center gap-[12px]">
+                                                    <img src={item.image} alt={item.title} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></img>
+                                                    <p className="label flex-1 min-w-0 truncate">{item.title}</p>
+                                                    <p className="text-muted-sm whitespace-nowrap">{item.quantity} × ₹ {wholeRupees(item.price)}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                        <div className="w-[34%] max-md:w-[100%] flex flex-col gap-[4px]">
+                                            <p className="eyebrow muted-color">Deliver to</p>
+                                            <p className="label">{order.address.name} , {order.address.phone}</p>
+                                            <p className="text-muted-sm whitespace-pre-line break-words">{order.address.address}</p>
+                                            {order.address.landmark && <p className="text-muted-sm break-words">Landmark : {order.address.landmark}</p>}
+                                            <p className="text-muted-sm">{order.address.city}{order.address.state ? ` , ${order.address.state}` : ''} {order.address.pincode}</p>
+                                            <p className="text-muted-sm">Payment : {paymentOptions.find((option)=>option.value===order.paymentMethod)?.label ?? 'Not recorded'}</p>
+                                            {/* orders placed before delivery options have none , they were free */}
+                                            <p className="text-muted-sm">Delivery : {deliveryOptions.find((option)=>option.value===(order.deliveryOption ?? 'free'))?.label}{(order.deliveryFee ?? 0) > 0 ? ` (₹ ${wholeRupees(order.deliveryFee ?? 0)})` : ''}</p>
+                                            {(order.discount ?? 0) > 0 && <p className="text-muted-sm">Promo : {order.promoCode} (− ₹ {wholeRupees(order.discount ?? 0)})</p>}
+                                            {order.expectedDelivery && <p className="text-muted-sm">Arrives by {new Date(order.expectedDelivery).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>}
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        )
+                    })}
+                </div>
+
+                <Pagination currentPage={currentPage} totalPages={totalPages} start={start} shown={visibleOrders.length} total={filteredOrders.length} onPage={setPage}></Pagination>
+            </section>
+
+            {useCancel && <ConfirmModal icon="fa-ban" title="Cancel order?" text={`Order #${useCancel._id.slice(-6).toUpperCase()} will be cancelled and its stock goes back. This cannot be undone.`} label="Yes, cancel order" variant="btn-danger" action={()=>cancelOrder(useCancel)} onClose={()=>setCancel(null)}></ConfirmModal>}
+            {useMove && <ConfirmModal icon={useMove.status==='shipped' ? 'fa-truck' : 'fa-check'} title={`Mark as ${useMove.status}?`} text={`Order #${useMove.order._id.slice(-6).toUpperCase()} will be marked as ${useMove.status}.`} label={`Yes, mark ${useMove.status}`} action={()=>moveOrder(useMove)} onClose={()=>setMove(null)}></ConfirmModal>}
+        </>
+    )
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "layerId": "layer:storefront-pages",
+    "labels": [
+      { "name": "Customer account", "nodeIds": ["file:pages/Login.tsx", "file:pages/User.tsx"] },
+      { "name": "Cart and checkout", "nodeIds": ["file:pages/Cart.tsx", "file:pages/CheckoutNew.tsx", "file:pages/Order.tsx"] },
+      { "name": "Product browsing", "nodeIds": ["file:pages/Home.tsx", "file:pages/Product.tsx", "file:pages/Special.tsx", "file:pages/SampleImage.tsx"] }
+    ]
+  },
+  {
+    "layerId": "layer:ui-components",
+    "labels": [
+      { "name": "Admin modals", "nodeIds": ["file:components/modal/BannerModal.tsx", "file:components/modal/BannerView.tsx", "file:components/modal/CategoryView.tsx", "file:components/modal/DeleteBannerModal.tsx"] },
+      { "name": "Site navigation", "nodeIds": ["file:components/navigation/AdminSidebar.tsx", "file:components/navigation/Footer.tsx", "file:components/navigation/Header.tsx", "file:components/common/Logo.tsx", "file:components/admin/AdminPageHeader.tsx"] },
+      { "name": "Product cards", "nodeIds": ["file:components/card/ProductCard.tsx", "file:components/card/SpecialProductCard.tsx", "file:components/card/ProductCardSkeleton.tsx", "file:components/card/SpecialProductCardSkeleton.tsx"] },
+      { "name": "Product page widgets", "nodeIds": ["file:components/modal/AddReviewModal.tsx", "file:components/card/Review.tsx", "file:components/button/DeliveryOption.tsx", "file:components/common/Meta.tsx"] },
+      { "name": "Buttons and links", "nodeIds": ["file:components/button/RadioOption.tsx", "file:components/button/CategoryButton.tsx", "file:components/button/SlideArrow.tsx", "file:components/common/MovingLink.tsx"] }
+    ]
+  },
+  {
+    "layerId": "layer:state",
+    "labels": [
+      { "name": "Store and auth", "nodeIds": ["file:store/store.ts", "file:store/slice/auth/authSlice.ts"] },
+      { "name": "Catalog data", "nodeIds": ["file:store/asyncThunk/productThunk.ts", "file:store/slice/product/productSlice.ts", "file:store/asyncThunk/categoryThunk.ts", "file:store/slice/category/categorySlice.ts", "file:store/asyncThunk/bannerThunk.ts", "file:store/slice/banner/bannerSlice.ts"] },
+      { "name": "Cart and orders", "nodeIds": ["file:store/asyncThunk/cartThunk.ts", "file:store/slice/cart/cartSlice.ts", "file:store/asyncThunk/orderThunk.ts", "file:store/slice/order/orderSlice.ts"] },
+      { "name": "Admin data", "nodeIds": ["file:store/asyncThunk/adminProductThunk.ts", "file:store/slice/adminProduct/adminProductSlice.ts", "file:store/asyncThunk/adminOrderThunk.ts", "file:store/slice/adminOrder/adminOrderSlice.ts", "file:store/asyncThunk/reviewThunk.ts", "file:store/slice/review/reviewSlice.ts"] }
+    ]
+  },
+  {
+    "layerId": "layer:shared",
+    "labels": [
+      { "name": "Scroll hooks", "nodeIds": ["file:hooks/UseScrollLock.ts", "file:hooks/UseScroll.ts"] },
+      { "name": "Image helpers", "nodeIds": ["file:utils/imageFile.ts", "file:utils/cardImage.ts", "file:utils/coverImage.ts"] },
+      { "name": "Banner styling", "nodeIds": ["file:utils/bannerBackground.ts", "file:constants/bannerTheme.ts"] },
+      { "name": "Form constants", "nodeIds": ["file:constants/patterns.ts", "file:constants/indianStates.ts", "file:constants/paymentOptions.ts"] }
+    ]
+  }
+]

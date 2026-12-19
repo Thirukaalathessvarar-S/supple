@@ -1,0 +1,273 @@
+[
+  {
+    "id": "layer:app-shell",
+    "name": "App Shell & Routing",
+    "description": "Bootstraps React with the Redux store (main.tsx), defines React Router routes in App.tsx, wraps them in storefront/admin layouts and guards them with ProtectedRoute/UserRoute, plus the global Tailwind v4 token stylesheet.",
+    "nodeIds": [
+      "file:utils/ProtectedRoute.tsx",
+      "file:utils/UserRoute.tsx",
+      "file:App.tsx",
+      "file:main.tsx",
+      "file:index.css",
+      "file:layout/AdminLayout.tsx",
+      "file:layout/AppLayout.tsx"
+    ]
+  },
+  {
+    "id": "layer:storefront-pages",
+    "name": "Storefront Pages",
+    "description": "Customer-facing route pages (Home, Product, Special, Cart, CheckoutNew, Order, Login, User) that dispatch thunks and compose UI components into the shopping flow.",
+    "nodeIds": [
+      "file:pages/Login.tsx",
+      "file:pages/SampleImage.tsx",
+      "file:pages/User.tsx",
+      "file:pages/Cart.tsx",
+      "file:pages/Product.tsx",
+      "file:pages/Special.tsx",
+      "file:pages/CheckoutNew.tsx",
+      "file:pages/Order.tsx",
+      "file:pages/Home.tsx"
+    ],
+    "containerLabels": [
+      {
+        "name": "Customer account",
+        "nodeIds": [
+          "file:pages/Login.tsx",
+          "file:pages/User.tsx"
+        ]
+      },
+      {
+        "name": "Cart and checkout",
+        "nodeIds": [
+          "file:pages/Cart.tsx",
+          "file:pages/CheckoutNew.tsx",
+          "file:pages/Order.tsx"
+        ]
+      },
+      {
+        "name": "Product browsing",
+        "nodeIds": [
+          "file:pages/Home.tsx",
+          "file:pages/Product.tsx",
+          "file:pages/Special.tsx",
+          "file:pages/SampleImage.tsx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:admin-pages",
+    "name": "Admin Pages",
+    "description": "Admin panel screens for dashboard, login, products, categories, banners, orders and reviews management.",
+    "nodeIds": [
+      "file:pages/admin/AdminBanner.tsx",
+      "file:pages/admin/AdminCategories.tsx",
+      "file:pages/admin/AdminProducts.tsx",
+      "file:pages/admin/AdminReviews.tsx",
+      "file:pages/admin/AdminDashBoard.tsx",
+      "file:pages/admin/AdminLogin.tsx",
+      "file:pages/admin/AdminOrders.tsx"
+    ]
+  },
+  {
+    "id": "layer:ui-components",
+    "name": "UI Components",
+    "description": "Reusable presentational components: product cards and skeletons, buttons and radio options, modals for banners/categories/reviews, header/footer/admin sidebar navigation, and common bits like Logo and Meta.",
+    "nodeIds": [
+      "file:components/admin/AdminPageHeader.tsx",
+      "file:components/modal/AddReviewModal.tsx",
+      "file:components/modal/BannerModal.tsx",
+      "file:components/modal/BannerView.tsx",
+      "file:components/modal/CategoryView.tsx",
+      "file:components/modal/DeleteBannerModal.tsx",
+      "file:components/common/Logo.tsx",
+      "file:components/common/MovingLink.tsx",
+      "file:components/navigation/AdminSidebar.tsx",
+      "file:components/navigation/Footer.tsx",
+      "file:components/button/DeliveryOption.tsx",
+      "file:components/card/ProductCard.tsx",
+      "file:components/card/Review.tsx",
+      "file:components/card/SpecialProductCard.tsx",
+      "file:components/card/SpecialProductCardSkeleton.tsx",
+      "file:components/common/Meta.tsx",
+      "file:components/navigation/Header.tsx",
+      "file:components/button/RadioOption.tsx",
+      "file:components/button/CategoryButton.tsx",
+      "file:components/button/SlideArrow.tsx",
+      "file:components/card/ProductCardSkeleton.tsx"
+    ],
+    "containerLabels": [
+      {
+        "name": "Admin modals",
+        "nodeIds": [
+          "file:components/modal/BannerModal.tsx",
+          "file:components/modal/BannerView.tsx",
+          "file:components/modal/CategoryView.tsx",
+          "file:components/modal/DeleteBannerModal.tsx"
+        ]
+      },
+      {
+        "name": "Site navigation",
+        "nodeIds": [
+          "file:components/navigation/AdminSidebar.tsx",
+          "file:components/navigation/Footer.tsx",
+          "file:components/navigation/Header.tsx",
+          "file:components/common/Logo.tsx",
+          "file:components/admin/AdminPageHeader.tsx"
+        ]
+      },
+      {
+        "name": "Product cards",
+        "nodeIds": [
+          "file:components/card/ProductCard.tsx",
+          "file:components/card/SpecialProductCard.tsx",
+          "file:components/card/ProductCardSkeleton.tsx",
+          "file:components/card/SpecialProductCardSkeleton.tsx"
+        ]
+      },
+      {
+        "name": "Product page widgets",
+        "nodeIds": [
+          "file:components/modal/AddReviewModal.tsx",
+          "file:components/card/Review.tsx",
+          "file:components/button/DeliveryOption.tsx",
+          "file:components/common/Meta.tsx"
+        ]
+      },
+      {
+        "name": "Buttons and links",
+        "nodeIds": [
+          "file:components/button/RadioOption.tsx",
+          "file:components/button/CategoryButton.tsx",
+          "file:components/button/SlideArrow.tsx",
+          "file:components/common/MovingLink.tsx"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:state",
+    "name": "State Management",
+    "description": "Redux Toolkit store with per-feature slices (auth, cart, product, order, category, banner, review, admin) and createAsyncThunk actions that call the backend API.",
+    "nodeIds": [
+      "file:store/asyncThunk/adminProductThunk.ts",
+      "file:store/asyncThunk/bannerThunk.ts",
+      "file:store/asyncThunk/categoryThunk.ts",
+      "file:store/asyncThunk/reviewThunk.ts",
+      "file:store/slice/adminProduct/adminProductSlice.ts",
+      "file:store/slice/banner/bannerSlice.ts",
+      "file:store/slice/category/categorySlice.ts",
+      "file:store/slice/review/reviewSlice.ts",
+      "file:store/slice/auth/authSlice.ts",
+      "file:store/store.ts",
+      "file:store/asyncThunk/cartThunk.ts",
+      "file:store/slice/cart/cartSlice.ts",
+      "file:store/asyncThunk/adminOrderThunk.ts",
+      "file:store/asyncThunk/orderThunk.ts",
+      "file:store/slice/adminOrder/adminOrderSlice.ts",
+      "file:store/slice/order/orderSlice.ts",
+      "file:store/asyncThunk/productThunk.ts",
+      "file:store/slice/product/productSlice.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Store and auth",
+        "nodeIds": [
+          "file:store/store.ts",
+          "file:store/slice/auth/authSlice.ts"
+        ]
+      },
+      {
+        "name": "Catalog data",
+        "nodeIds": [
+          "file:store/asyncThunk/productThunk.ts",
+          "file:store/slice/product/productSlice.ts",
+          "file:store/asyncThunk/categoryThunk.ts",
+          "file:store/slice/category/categorySlice.ts",
+          "file:store/asyncThunk/bannerThunk.ts",
+          "file:store/slice/banner/bannerSlice.ts"
+        ]
+      },
+      {
+        "name": "Cart and orders",
+        "nodeIds": [
+          "file:store/asyncThunk/cartThunk.ts",
+          "file:store/slice/cart/cartSlice.ts",
+          "file:store/asyncThunk/orderThunk.ts",
+          "file:store/slice/order/orderSlice.ts"
+        ]
+      },
+      {
+        "name": "Admin data",
+        "nodeIds": [
+          "file:store/asyncThunk/adminProductThunk.ts",
+          "file:store/slice/adminProduct/adminProductSlice.ts",
+          "file:store/asyncThunk/adminOrderThunk.ts",
+          "file:store/slice/adminOrder/adminOrderSlice.ts",
+          "file:store/asyncThunk/reviewThunk.ts",
+          "file:store/slice/review/reviewSlice.ts"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "layer:api-client",
+    "name": "API Client",
+    "description": "Axios client instance, endpoint URL constants and backend_helper request functions that wrap the REST backend.",
+    "nodeIds": [
+      "file:helpers/api_client.ts",
+      "file:helpers/backend_helper.ts",
+      "file:helpers/url_helper.ts"
+    ]
+  },
+  {
+    "id": "layer:shared",
+    "name": "Shared Types & Utilities",
+    "description": "Foundation code shared across layers: the single types.ts interface file, constants (patterns, Indian states, payment options, banner themes), scroll hooks and image/background helper utilities.",
+    "nodeIds": [
+      "file:hooks/UseScrollLock.ts",
+      "file:hooks/UseScroll.ts",
+      "file:interfaces/types.ts",
+      "file:utils/bannerBackground.ts",
+      "file:utils/imageFile.ts",
+      "file:utils/cardImage.ts",
+      "file:utils/coverImage.ts",
+      "file:constants/patterns.ts",
+      "file:constants/indianStates.ts",
+      "file:constants/paymentOptions.ts",
+      "file:constants/bannerTheme.ts"
+    ],
+    "containerLabels": [
+      {
+        "name": "Scroll hooks",
+        "nodeIds": [
+          "file:hooks/UseScrollLock.ts",
+          "file:hooks/UseScroll.ts"
+        ]
+      },
+      {
+        "name": "Image helpers",
+        "nodeIds": [
+          "file:utils/imageFile.ts",
+          "file:utils/cardImage.ts",
+          "file:utils/coverImage.ts"
+        ]
+      },
+      {
+        "name": "Banner styling",
+        "nodeIds": [
+          "file:utils/bannerBackground.ts",
+          "file:constants/bannerTheme.ts"
+        ]
+      },
+      {
+        "name": "Form constants",
+        "nodeIds": [
+          "file:constants/patterns.ts",
+          "file:constants/indianStates.ts",
+          "file:constants/paymentOptions.ts"
+        ]
+      }
+    ]
+  }
+]

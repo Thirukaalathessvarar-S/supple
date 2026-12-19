@@ -1,0 +1,713 @@
+{
+ "nodes": [
+  {
+   "id": "file:App.tsx",
+   "type": "file",
+   "name": "App.tsx",
+   "filePath": "App.tsx",
+   "summary": "Root application component that initializes AOS animations and defines all React Router routes, nesting storefront pages under AppLayout, guarded user pages under UserRoute and admin pages under ProtectedRoute.",
+   "tags": [
+    "entry-point",
+    "routing",
+    "component",
+    "layout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:App.tsx:ScrollToTop",
+   "type": "function",
+   "name": "ScrollToTop",
+   "filePath": "App.tsx",
+   "lineRange": [
+    25,
+    35
+   ],
+   "summary": "Scrolls the window to the top on every route change unless the URL contains a hash anchor.",
+   "tags": [
+    "utility",
+    "routing",
+    "hook"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:App.tsx:App",
+   "type": "function",
+   "name": "App",
+   "filePath": "App.tsx",
+   "lineRange": [
+    37,
+    82
+   ],
+   "summary": "Root component that initializes and refreshes AOS per route and declares the full route tree with layout and guard wrappers.",
+   "tags": [
+    "component",
+    "routing",
+    "entry-point"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:components/common/Logo.tsx",
+   "type": "file",
+   "name": "Logo.tsx",
+   "filePath": "components/common/Logo.tsx",
+   "summary": "Small reusable brand logo component linking home, with configurable text color and an admin variant.",
+   "tags": [
+    "component",
+    "branding",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:components/common/Logo.tsx:Logo",
+   "type": "function",
+   "name": "Logo",
+   "filePath": "components/common/Logo.tsx",
+   "lineRange": [
+    4,
+    14
+   ],
+   "summary": "Renders the brand logo link with color and admin options.",
+   "tags": [
+    "component",
+    "branding"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:components/common/MovingLink.tsx",
+   "type": "file",
+   "name": "MovingLink.tsx",
+   "filePath": "components/common/MovingLink.tsx",
+   "summary": "Reusable animated link component used for call-to-action links on the home page and admin dashboard.",
+   "tags": [
+    "component",
+    "navigation",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:components/common/MovingLink.tsx:MovingLink",
+   "type": "function",
+   "name": "MovingLink",
+   "filePath": "components/common/MovingLink.tsx",
+   "lineRange": [
+    4,
+    17
+   ],
+   "summary": "Renders a styled animated router link.",
+   "tags": [
+    "component",
+    "navigation"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:components/navigation/AdminSidebar.tsx",
+   "type": "file",
+   "name": "AdminSidebar.tsx",
+   "filePath": "components/navigation/AdminSidebar.tsx",
+   "summary": "Admin panel sidebar with NavLinks to dashboard, products, categories, reviews, orders and banner pages, a mobile toggle, and a logout action that revokes the refresh token and clears auth state.",
+   "tags": [
+    "component",
+    "navigation",
+    "admin",
+    "auth"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "type": "function",
+   "name": "AdminSidebar",
+   "filePath": "components/navigation/AdminSidebar.tsx",
+   "lineRange": [
+    10,
+    56
+   ],
+   "summary": "Admin navigation sidebar with mobile toggle and logout handler.",
+   "tags": [
+    "component",
+    "navigation",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:components/navigation/Footer.tsx",
+   "type": "file",
+   "name": "Footer.tsx",
+   "filePath": "components/navigation/Footer.tsx",
+   "summary": "Site-wide storefront footer with the logo, navigation link columns and social/contact information.",
+   "tags": [
+    "component",
+    "navigation",
+    "layout",
+    "ui"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:components/navigation/Footer.tsx:Footer",
+   "type": "function",
+   "name": "Footer",
+   "filePath": "components/navigation/Footer.tsx",
+   "lineRange": [
+    17,
+    79
+   ],
+   "summary": "Renders the storefront footer markup with logo and link columns.",
+   "tags": [
+    "component",
+    "layout"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:constants/patterns.ts",
+   "type": "file",
+   "name": "patterns.ts",
+   "filePath": "constants/patterns.ts",
+   "summary": "Shared regex constants; exports a strict emailPattern requiring a top-level domain, stricter than yup's built-in email check.",
+   "tags": [
+    "constants",
+    "validation",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:layout/AdminLayout.tsx",
+   "type": "file",
+   "name": "AdminLayout.tsx",
+   "filePath": "layout/AdminLayout.tsx",
+   "summary": "Admin shell layout that places the AdminSidebar beside a router Outlet for admin pages.",
+   "tags": [
+    "layout",
+    "admin",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:layout/AdminLayout.tsx:AdminLayout",
+   "type": "function",
+   "name": "AdminLayout",
+   "filePath": "layout/AdminLayout.tsx",
+   "lineRange": [
+    4,
+    17
+   ],
+   "summary": "Lays out the admin sidebar next to the routed admin page content.",
+   "tags": [
+    "layout",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:layout/AppLayout.tsx",
+   "type": "file",
+   "name": "AppLayout.tsx",
+   "filePath": "layout/AppLayout.tsx",
+   "summary": "Storefront shell layout rendering Header, a router Outlet for page content, and Footer.",
+   "tags": [
+    "layout",
+    "component",
+    "routing"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:layout/AppLayout.tsx:AppLayout",
+   "type": "function",
+   "name": "AppLayout",
+   "filePath": "layout/AppLayout.tsx",
+   "lineRange": [
+    5,
+    19
+   ],
+   "summary": "Wraps storefront routes with Header and Footer around an Outlet.",
+   "tags": [
+    "layout",
+    "component"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:main.tsx",
+   "type": "file",
+   "name": "main.tsx",
+   "filePath": "main.tsx",
+   "summary": "Application bootstrap that mounts App inside StrictMode, the Redux Provider and BrowserRouter, and loads global CSS including AOS styles.",
+   "tags": [
+    "entry-point",
+    "bootstrap",
+    "redux",
+    "routing"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:App.tsx",
+   "target": "file:layout/AppLayout.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Cart.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/CheckoutNew.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Home.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Login.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Order.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Product.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/SampleImage.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/Special.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/User.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminBanner.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminCategories.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminDashBoard.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminLogin.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminOrders.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminProducts.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:pages/admin/AdminReviews.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:utils/ProtectedRoute.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "file:utils/UserRoute.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "function:App.tsx:ScrollToTop",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "function:App.tsx:App",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:App.tsx",
+   "target": "function:App.tsx:App",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/common/Logo.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/common/Logo.tsx",
+   "target": "function:components/common/Logo.tsx:Logo",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/common/Logo.tsx",
+   "target": "function:components/common/Logo.tsx:Logo",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/common/MovingLink.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/common/MovingLink.tsx",
+   "target": "function:components/common/MovingLink.tsx:MovingLink",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/common/MovingLink.tsx",
+   "target": "function:components/common/MovingLink.tsx:MovingLink",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "file:components/common/Logo.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "file:store/slice/auth/authSlice.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/navigation/AdminSidebar.tsx",
+   "target": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/navigation/Footer.tsx",
+   "target": "file:components/common/Logo.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/navigation/Footer.tsx",
+   "target": "function:components/navigation/Footer.tsx:Footer",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/navigation/Footer.tsx",
+   "target": "function:components/navigation/Footer.tsx:Footer",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:layout/AdminLayout.tsx",
+   "target": "file:components/navigation/AdminSidebar.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:layout/AdminLayout.tsx",
+   "target": "function:layout/AdminLayout.tsx:AdminLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:layout/AdminLayout.tsx",
+   "target": "function:layout/AdminLayout.tsx:AdminLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:layout/AppLayout.tsx",
+   "target": "file:components/navigation/Footer.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:layout/AppLayout.tsx",
+   "target": "file:components/navigation/Header.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:layout/AppLayout.tsx",
+   "target": "function:layout/AppLayout.tsx:AppLayout",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:layout/AppLayout.tsx",
+   "target": "function:layout/AppLayout.tsx:AppLayout",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:main.tsx",
+   "target": "file:App.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:main.tsx",
+   "target": "file:index.css",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:main.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:utils/ProtectedRoute.tsx:ProtectedRoute",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:utils/UserRoute.tsx:UserRoute",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:layout/AppLayout.tsx:AppLayout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/Login.tsx:Login",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/User.tsx:User",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/SampleImage.tsx:SampleImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/admin/AdminLogin.tsx:AdminLogin",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/admin/AdminDashBoard.tsx:AdminDashBoard",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:App.tsx:ScrollToTop",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/Home.tsx:Home",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/Cart.tsx:Cart",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:App.tsx:App",
+   "target": "function:pages/Product.tsx:ProductPage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:layout/AdminLayout.tsx:AdminLayout",
+   "target": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:layout/AppLayout.tsx:AppLayout",
+   "target": "function:components/navigation/Footer.tsx:Footer",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:layout/AppLayout.tsx:AppLayout",
+   "target": "function:components/navigation/Header.tsx:Header",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "target": "function:components/common/Logo.tsx:Logo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/navigation/Footer.tsx:Footer",
+   "target": "function:components/common/Logo.tsx:Logo",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/navigation/AdminSidebar.tsx:AdminSidebar",
+   "target": "function:helpers/backend_helper.ts:postLogout",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "fixedSectionOk": true,
+  "nodesRecovered": 2,
+  "edgesRestored": 10,
+  "crossBatchEdgesAdded": 0,
+  "typesRemapped": 0,
+  "complexityRemapped": 0,
+  "notes": [
+    "Fixed section reported no corrections; node types (76 file, 120 function) and complexity values (simple/moderate/complex) are all valid.",
+    "Recovered function:store/asyncThunk/productThunk.ts:fetchProducts (createAsyncThunk export, lines 6-11) missed by the batch-5 extraction script; restored the dropped Special -> fetchProducts calls edge plus Home -> fetchProducts calls, contains/exports, calls to backend_helper searchProducts/getProductsByCategory, and productSlice depends_on edges, all verified against source.",
+    "Recovered function:store/slice/order/orderSlice.ts:clearOrders (reducer lines 15-17, exported via destructured slice.actions on line 39), mirroring the existing clearCart node, and added the Header -> clearOrders calls edge (Header.tsx line 36).",
+    "All 223 importMap relationships already have imports edges; no cross-batch imports edges needed.",
+    "Upstream: the structural extractor misses createAsyncThunk and destructured slice.actions exports; other thunk/action nodes were hand-added by batches, so coverage of such nodes may be inconsistent."
+  ]
+}

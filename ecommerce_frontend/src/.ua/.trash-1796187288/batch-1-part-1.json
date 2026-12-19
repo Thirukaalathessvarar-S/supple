@@ -1,0 +1,1178 @@
+{
+ "nodes": [
+  {
+   "id": "file:components/admin/AdminPageHeader.tsx",
+   "type": "file",
+   "name": "AdminPageHeader.tsx",
+   "filePath": "components/admin/AdminPageHeader.tsx",
+   "summary": "Reusable header bar for admin pages showing a title, subtitle and an optional action button.",
+   "tags": [
+    "component",
+    "admin",
+    "ui",
+    "layout"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:components/admin/AdminPageHeader.tsx:AdminPageHeader",
+   "type": "function",
+   "name": "AdminPageHeader",
+   "filePath": "components/admin/AdminPageHeader.tsx",
+   "lineRange": [
+    4,
+    17
+   ],
+   "summary": "Renders the admin page title block with an optional call-to-action button driven by props.",
+   "tags": [
+    "component",
+    "admin",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:components/modal/AddReviewModal.tsx",
+   "type": "file",
+   "name": "AddReviewModal.tsx",
+   "filePath": "components/modal/AddReviewModal.tsx",
+   "summary": "Modal form that lets a shopper submit a product review (rating, name, email, comment) to the backend with client-side validation.",
+   "tags": [
+    "component",
+    "modal",
+    "form",
+    "review",
+    "validation"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:components/modal/AddReviewModal.tsx:AddReviewModal",
+   "type": "function",
+   "name": "AddReviewModal",
+   "filePath": "components/modal/AddReviewModal.tsx",
+   "lineRange": [
+    15,
+    107
+   ],
+   "summary": "Validates review fields, posts the review via postReview and locks page scroll while open.",
+   "tags": [
+    "component",
+    "modal",
+    "form",
+    "review"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:components/modal/BannerModal.tsx",
+   "type": "file",
+   "name": "BannerModal.tsx",
+   "filePath": "components/modal/BannerModal.tsx",
+   "summary": "Admin create/edit modal for homepage banners with image upload, preview, text theme and background color/image validation.",
+   "tags": [
+    "component",
+    "modal",
+    "form",
+    "admin",
+    "image-upload"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:components/modal/BannerModal.tsx:BannerModal",
+   "type": "function",
+   "name": "BannerModal",
+   "filePath": "components/modal/BannerModal.tsx",
+   "lineRange": [
+    40,
+    300
+   ],
+   "summary": "Manages banner form state, validates image type/size and fields, uploads images and calls postBanner or putBanner before refreshing banners.",
+   "tags": [
+    "component",
+    "modal",
+    "form",
+    "admin"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:components/modal/BannerModal.tsx:imageError",
+   "type": "function",
+   "name": "imageError",
+   "filePath": "components/modal/BannerModal.tsx",
+   "lineRange": [
+    23,
+    31
+   ],
+   "summary": "Returns a validation message for a selected image file that is not PNG/JPEG or exceeds the size limit.",
+   "tags": [
+    "validation",
+    "utility",
+    "image"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:components/modal/BannerView.tsx",
+   "type": "file",
+   "name": "BannerView.tsx",
+   "filePath": "components/modal/BannerView.tsx",
+   "summary": "Read-only admin modal previewing a banner with its heading, image, theme and dates, rendering the banner background via generated CSS.",
+   "tags": [
+    "component",
+    "modal",
+    "admin",
+    "preview"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:components/modal/BannerView.tsx:BannerView",
+   "type": "function",
+   "name": "BannerView",
+   "filePath": "components/modal/BannerView.tsx",
+   "lineRange": [
+    10,
+    78
+   ],
+   "summary": "Displays banner details and a live preview using bannerBgClass/bannerBackgroundCss for the dynamic background.",
+   "tags": [
+    "component",
+    "modal",
+    "preview"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:components/modal/CategoryView.tsx",
+   "type": "file",
+   "name": "CategoryView.tsx",
+   "filePath": "components/modal/CategoryView.tsx",
+   "summary": "Admin modal showing a category with its cover image, description and the list of products in it with stock badges.",
+   "tags": [
+    "component",
+    "modal",
+    "admin",
+    "category"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:components/modal/CategoryView.tsx:CategoryView",
+   "type": "function",
+   "name": "CategoryView",
+   "filePath": "components/modal/CategoryView.tsx",
+   "lineRange": [
+    28,
+    160
+   ],
+   "summary": "Renders category details and its products table with color-coded stock status.",
+   "tags": [
+    "component",
+    "modal",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:components/modal/DeleteBannerModal.tsx",
+   "type": "file",
+   "name": "DeleteBannerModal.tsx",
+   "filePath": "components/modal/DeleteBannerModal.tsx",
+   "summary": "Confirmation modal that deletes a banner through the API and refreshes the banner list.",
+   "tags": [
+    "component",
+    "modal",
+    "admin",
+    "delete"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:components/modal/DeleteBannerModal.tsx:DeleteBannerModal",
+   "type": "function",
+   "name": "DeleteBannerModal",
+   "filePath": "components/modal/DeleteBannerModal.tsx",
+   "lineRange": [
+    9,
+    44
+   ],
+   "summary": "Asks for confirmation, calls deleteBanner with the admin token and closes on success.",
+   "tags": [
+    "component",
+    "modal",
+    "admin"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:hooks/UseScrollLock.ts",
+   "type": "file",
+   "name": "UseScrollLock.ts",
+   "filePath": "hooks/UseScrollLock.ts",
+   "summary": "Custom React hook that locks body scrolling while a modal is mounted by toggling the overflow-hidden class.",
+   "tags": [
+    "hook",
+    "utility",
+    "modal",
+    "ui"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:hooks/UseScrollLock.ts:useScrollLock",
+   "type": "function",
+   "name": "useScrollLock",
+   "filePath": "hooks/UseScrollLock.ts",
+   "lineRange": [
+    4,
+    11
+   ],
+   "summary": "Adds overflow-hidden to document.body on mount and removes it on unmount.",
+   "tags": [
+    "hook",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:interfaces/types.ts",
+   "type": "file",
+   "name": "types.ts",
+   "filePath": "interfaces/types.ts",
+   "summary": "Single central module holding every TypeScript type for the app: auth, cart, orders, products, categories, banners, reviews, Redux slice states, API bodies, form errors and component props.",
+   "tags": [
+    "type-definition",
+    "data-model",
+    "shared",
+    "central"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Project convention keeps all types in one file; uses string-literal unions (e.g. OrderStatus, ReviewStatus) and intersection types (AdminOrder = Order & {...})."
+  },
+  {
+   "id": "file:pages/admin/AdminBanner.tsx",
+   "type": "file",
+   "name": "AdminBanner.tsx",
+   "filePath": "pages/admin/AdminBanner.tsx",
+   "summary": "Admin page listing homepage banners in a table with actions to view, create, edit and delete them via modals.",
+   "tags": [
+    "component",
+    "page",
+    "admin",
+    "banner"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:pages/admin/AdminBanner.tsx:AdminBanner",
+   "type": "function",
+   "name": "AdminBanner",
+   "filePath": "pages/admin/AdminBanner.tsx",
+   "lineRange": [
+    17,
+    116
+   ],
+   "summary": "Dispatches fetchBanners, renders the banner table and toggles BannerModal, BannerView and DeleteBannerModal.",
+   "tags": [
+    "component",
+    "page",
+    "admin"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "file:pages/admin/AdminCategories.tsx",
+   "type": "file",
+   "name": "AdminCategories.tsx",
+   "filePath": "pages/admin/AdminCategories.tsx",
+   "summary": "Admin page for managing product categories: list, view, create/edit with image uploads and delete.",
+   "tags": [
+    "component",
+    "page",
+    "admin",
+    "category",
+    "form"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "type": "function",
+   "name": "AdminCategories",
+   "filePath": "pages/admin/AdminCategories.tsx",
+   "lineRange": [
+    30,
+    311
+   ],
+   "summary": "Loads categories and admin products, handles the category form with validation and image upload, and calls postCategory/putCategory/deleteCategory.",
+   "tags": [
+    "component",
+    "page",
+    "admin",
+    "form"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:pages/admin/AdminCategories.tsx:imageError",
+   "type": "function",
+   "name": "imageError",
+   "filePath": "pages/admin/AdminCategories.tsx",
+   "lineRange": [
+    20,
+    28
+   ],
+   "summary": "Returns a validation message for an invalid category image file type or size.",
+   "tags": [
+    "validation",
+    "utility",
+    "image"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "file:pages/admin/AdminProducts.tsx",
+   "type": "file",
+   "name": "AdminProducts.tsx",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "summary": "Largest admin page: product catalogue table with search/filters plus a full create/edit product modal (schema validation, images, dimensions, tags) and delete confirmation.",
+   "tags": [
+    "component",
+    "page",
+    "admin",
+    "form",
+    "validation"
+   ],
+   "complexity": "complex",
+   "languageNotes": "Co-locates several non-exported helper components (ProductModal, DeleteProductModal) and validation helpers in one page module."
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:AdminProducts",
+   "type": "function",
+   "name": "AdminProducts",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    452,
+    664
+   ],
+   "summary": "Main page component that loads admin products and categories, renders the product table and opens product/delete modals.",
+   "tags": [
+    "component",
+    "page",
+    "admin"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "type": "function",
+   "name": "ProductModal",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    117,
+    409
+   ],
+   "summary": "Create/edit product form handling images, numeric fields, tags and validation before calling postProduct or updateProduct.",
+   "tags": [
+    "component",
+    "modal",
+    "form",
+    "validation"
+   ],
+   "complexity": "complex"
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:DeleteProductModal",
+   "type": "function",
+   "name": "DeleteProductModal",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    411,
+    446
+   ],
+   "summary": "Confirmation dialog that deletes a product via deleteProduct and refreshes the list.",
+   "tags": [
+    "component",
+    "modal",
+    "delete"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:productSchema",
+   "type": "function",
+   "name": "productSchema",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    75,
+    95
+   ],
+   "summary": "Validates a product form body and returns per-field error messages.",
+   "tags": [
+    "validation",
+    "schema",
+    "form"
+   ],
+   "complexity": "moderate"
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:missingSizeErrors",
+   "type": "function",
+   "name": "missingSizeErrors",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    55,
+    72
+   ],
+   "summary": "Checks that width, height and depth dimensions are present and valid, producing field errors.",
+   "tags": [
+    "validation",
+    "utility"
+   ],
+   "complexity": "simple"
+  },
+  {
+   "id": "function:pages/admin/AdminProducts.tsx:imageError",
+   "type": "function",
+   "name": "imageError",
+   "filePath": "pages/admin/AdminProducts.tsx",
+   "lineRange": [
+    17,
+    25
+   ],
+   "summary": "Returns a validation message for an invalid product image file type or size.",
+   "tags": [
+    "validation",
+    "utility",
+    "image"
+   ],
+   "complexity": "simple"
+  }
+ ],
+ "edges": [
+  {
+   "source": "file:components/admin/AdminPageHeader.tsx",
+   "target": "function:components/admin/AdminPageHeader.tsx:AdminPageHeader",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/admin/AdminPageHeader.tsx",
+   "target": "function:components/admin/AdminPageHeader.tsx:AdminPageHeader",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "function:components/modal/AddReviewModal.tsx:AddReviewModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "function:components/modal/AddReviewModal.tsx:AddReviewModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/AddReviewModal.tsx:AddReviewModal",
+   "target": "function:helpers/backend_helper.ts:postReview",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "function:components/modal/BannerModal.tsx:BannerModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "function:components/modal/BannerModal.tsx:BannerModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "function:components/modal/BannerModal.tsx:imageError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "function:components/modal/BannerModal.tsx:BannerModal",
+   "target": "function:helpers/backend_helper.ts:postBanner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerModal.tsx:BannerModal",
+   "target": "function:helpers/backend_helper.ts:putBanner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerModal.tsx:BannerModal",
+   "target": "function:helpers/backend_helper.ts:uploadImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerModal.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isPngOrJpeg",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerModal.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isSmallImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "function:components/modal/BannerView.tsx:BannerView",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "function:components/modal/BannerView.tsx:BannerView",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerView.tsx:BannerView",
+   "target": "function:utils/bannerBackground.ts:bannerBgClass",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/BannerView.tsx:BannerView",
+   "target": "function:utils/bannerBackground.ts:bannerBackgroundCss",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/CategoryView.tsx",
+   "target": "function:components/modal/CategoryView.tsx:CategoryView",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/modal/CategoryView.tsx",
+   "target": "function:components/modal/CategoryView.tsx:CategoryView",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "function:components/modal/DeleteBannerModal.tsx:DeleteBannerModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "function:components/modal/DeleteBannerModal.tsx:DeleteBannerModal",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:components/modal/DeleteBannerModal.tsx:DeleteBannerModal",
+   "target": "function:helpers/backend_helper.ts:deleteBanner",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:hooks/UseScrollLock.ts",
+   "target": "function:hooks/UseScrollLock.ts:useScrollLock",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:hooks/UseScrollLock.ts",
+   "target": "function:hooks/UseScrollLock.ts:useScrollLock",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "function:pages/admin/AdminBanner.tsx:AdminBanner",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "function:pages/admin/AdminBanner.tsx:AdminBanner",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminBanner.tsx:AdminBanner",
+   "target": "function:store/asyncThunk/bannerThunk.ts:fetchBanners",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "function:pages/admin/AdminCategories.tsx:imageError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:helpers/backend_helper.ts:postCategory",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:helpers/backend_helper.ts:putCategory",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:helpers/backend_helper.ts:deleteCategory",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:helpers/backend_helper.ts:uploadImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:store/asyncThunk/categoryThunk.ts:fetchCategories",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:AdminCategories",
+   "target": "function:store/asyncThunk/adminProductThunk.ts:fetchAdminProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isPngOrJpeg",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminCategories.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isSmallImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:AdminProducts",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:AdminProducts",
+   "type": "exports",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:DeleteProductModal",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:productSchema",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:missingSizeErrors",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "function:pages/admin/AdminProducts.tsx:imageError",
+   "type": "contains",
+   "direction": "forward",
+   "weight": 1
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:productSchema",
+   "target": "function:pages/admin/AdminProducts.tsx:missingSizeErrors",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isPngOrJpeg",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:imageError",
+   "target": "function:utils/imageFile.ts:isSmallImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "target": "function:helpers/backend_helper.ts:getProductDetails",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "target": "function:helpers/backend_helper.ts:postProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "target": "function:helpers/backend_helper.ts:updateProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:ProductModal",
+   "target": "function:helpers/backend_helper.ts:uploadImage",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:DeleteProductModal",
+   "target": "function:helpers/backend_helper.ts:deleteProduct",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:AdminProducts",
+   "target": "function:store/asyncThunk/adminProductThunk.ts:fetchAdminProducts",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "function:pages/admin/AdminProducts.tsx:AdminProducts",
+   "target": "function:store/asyncThunk/categoryThunk.ts:fetchCategories",
+   "type": "calls",
+   "direction": "forward",
+   "weight": 0.8
+  },
+  {
+   "source": "file:components/admin/AdminPageHeader.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:utils/imageFile.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "file:utils/bannerBackground.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/CategoryView.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/CategoryView.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:components/admin/AdminPageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:components/modal/BannerModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:components/modal/BannerView.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:components/modal/DeleteBannerModal.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:store/asyncThunk/bannerThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminBanner.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:components/admin/AdminPageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:components/modal/CategoryView.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:store/asyncThunk/adminProductThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:store/asyncThunk/categoryThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminCategories.tsx",
+   "target": "file:utils/imageFile.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:components/admin/AdminPageHeader.tsx",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:helpers/backend_helper.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:interfaces/types.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:store/asyncThunk/adminProductThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:store/asyncThunk/categoryThunk.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:store/store.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:utils/imageFile.ts",
+   "type": "imports",
+   "direction": "forward",
+   "weight": 0.7
+  },
+  {
+   "source": "file:components/modal/AddReviewModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:components/modal/BannerModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:components/modal/BannerView.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:components/modal/CategoryView.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:components/modal/DeleteBannerModal.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  },
+  {
+   "source": "file:pages/admin/AdminProducts.tsx",
+   "target": "file:hooks/UseScrollLock.ts",
+   "type": "depends_on",
+   "direction": "forward",
+   "weight": 0.6
+  }
+ ]
+}

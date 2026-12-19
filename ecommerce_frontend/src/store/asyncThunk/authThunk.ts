@@ -1,0 +1,131 @@
+import {createAsyncThunk} from '@reduxjs/toolkit'
+import toast from 'react-hot-toast'
+import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postResetPassword , putMyName , putMyPassword} from '../../helpers/backend_helper.ts'
+import {errorMessage} from '../../utils/errorMessage.ts'
+import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordBody , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError} from '../../interfaces/types.ts'
+
+export const EXPIRED_LINK = 'This link is invalid or has expired';
+
+// all three answer with the same shape , so the session is built in one place
+function toAuth(response:AuthResponse , isAdmin:boolean): Auth{
+    const user = response.data.user;
+    return {
+        username:user.name,
+        email:user.email,
+        password:'',
+        role:user.role,
+        accessToken:response.data.accessToken,
+        refreshToken:response.data.refreshToken,
+        isAdmin:isAdmin
+    };
+}
+
+// a failure shows the backend's message in a toast , the form only moves on when it is 'saved'
+export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginUser' , async (body , {rejectWithValue})=>{
+    try{
+        const auth = toAuth(await postLogin(body) , false);
+        toast.success('Logged in successfully');
+        return auth;
+    }
+    catch(err){
+        const message = errorMessage(err , 'email or password is incorrect');
+        toast.error(message);
+        return rejectWithValue(message);
+    }
+})
+
+export const registerUser = createAsyncThunk<Auth , RegisterBody , {rejectValue:string}>('auth/registerUser' , async (body , {rejectWithValue})=>{
+    try{
+        const auth = toAuth(await postRegister(body) , false);
+        toast.success('Registered successfully');
+        return auth;
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not register , this email may already be used');
+        toast.error(message);
+        return rejectWithValue(message);
+    }
+})
+
+// only this login sets isAdmin , the backend answers 403 'Admins only' for a shop account
+export const loginAdmin = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginAdmin' , async (body , {rejectWithValue})=>{
+    try{
+        const auth = toAuth(await postAdminLogin(body) , true);
+        toast.success('signed in');
+        return auth;
+    }
+    catch(err){
+        const message = errorMessage(err , 'email or password is incorrect');
+        toast.error(message);
+        return rejectWithValue(message);
+    }
+})
+
+// the server forgets the refresh token , the local sign out happens even if this call fails , so it is never unwrapped
+export const logoutUser = createAsyncThunk<void , string , {rejectValue:string}>('auth/logoutUser' , async (refreshToken , {rejectWithValue})=>{
+    try{
+        await postLogout({refreshToken});
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not log out on the server'));
+    }
+})
+
+export const changeUsername = createAsyncThunk<MyNameResponse , UsernameQuery , {rejectValue:string}>('auth/changeUsername' , async (query , {rejectWithValue})=>{
+    try{
+        const data = await putMyName({name:query.name} , query.token);
+        toast.success(data.message);
+        return data;
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not update the username');
+        toast.error(message);
+        return rejectWithValue(message);
+    }
+})
+
+// the old refresh token is revoked , the answer carries the new pair
+// the same password shows under the box , any other refusal is a toast
+export const changePassword = createAsyncThunk<MyPasswordResponse , PasswordQuery , {rejectValue:PasswordSaveError}>('auth/changePassword' , async (query , {rejectWithValue})=>{
+    try{
+        const data = await putMyPassword(query.body , query.token);
+        toast.success(data.message);
+        return data;
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not update the password');
+        const isSamePassword = message==='New password must be different from the current one';
+        if(!isSamePassword){
+            toast.error(message);
+        }
+        return rejectWithValue({message , isSamePassword});
+    }
+})
+
+// the answer is the same for a known and an unknown email , so the page never says if the account exists
+export const sendResetLink = createAsyncThunk<ForgotPasswordResponse , ForgotPasswordBody , {rejectValue:string}>('auth/sendResetLink' , async (body , {rejectWithValue})=>{
+    try{
+        return await postForgotPassword(body);
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not send the link , try again');
+        toast.error(message);
+        return rejectWithValue(message);
+    }
+})
+
+// a used or expired link comes back as a 400 , the page shows its own 'link expired' panel for that one
+export const resetPassword = createAsyncThunk<ForgotPasswordResponse , ResetPasswordBody , {rejectValue:string}>('auth/resetPassword' , async (body , {rejectWithValue})=>{
+    try{
+        const data = await postResetPassword(body);
+        toast.success('Password changed , please log in');
+        return data;
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not change the password , try again');
+        if(message!==EXPIRED_LINK){
+            toast.error(message);
+        }
+        return rejectWithValue(message);
+    }
+})
