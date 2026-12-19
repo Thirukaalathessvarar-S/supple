@@ -1,0 +1,52 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["react", "typescript", "oxc"],
+  "rules": {
+    "react/rules-of-hooks": "error",
+    "react/only-export-components": ["warn", { "allowConstantExport": true }],
+
+    "react/forbid-elements": ["error", { "forbid": [
+      { "element": "button", "message": "use <Button> from components/common/Button.tsx" },
+      { "element": "input", "message": "use <Input> from components/common/Input.tsx" },
+      { "element": "textarea", "message": "use <Input isTextarea={true}> from components/common/Input.tsx" },
+      { "element": "select", "message": "use a shared Select component in components/common/" }
+    ]}],
+    "react/forbid-dom-props": ["error", { "forbid": [
+      "aria-label", "aria-hidden", "aria-describedby", "aria-labelledby", "aria-expanded", "aria-live", "role"
+    ]}],
+    "no-alert": "error",
+    "no-restricted-imports": ["error", { "paths": [
+      { "name": "react-router-dom", "message": "import from react-router" },
+      { "name": "axios", "message": "only src/helpers/api_client.ts imports axios" },
+      { "name": "formik", "message": "forms use useState + yup" }
+    ]}]
+  },
+  "overrides": [
+    {
+      "files": ["src/components/common/Button.tsx"],
+      "rules": { "react/forbid-elements": ["error", { "forbid": ["input", "textarea", "select"] }] }
+    },
+    {
+      "files": ["src/components/common/Input.tsx", "src/components/common/SearchSelect.tsx", "src/components/button/RadioOption.tsx", "src/components/button/Checkbox.tsx"],
+      "rules": { "react/forbid-elements": ["error", { "forbid": ["button", "select"] }] }
+    },
+    {
+      "files": ["src/components/common/Select.tsx"],
+      "rules": { "react/forbid-elements": ["error", { "forbid": ["button", "input", "textarea"] }] }
+    },
+    {
+      "files": ["src/helpers/api_client.ts"],
+      "rules": { "no-restricted-imports": "off" }
+    },
+    {
+      "files": ["src/components/**/*.tsx", "src/pages/**/*.tsx", "src/layout/**/*.tsx"],
+      "rules": { "no-restricted-imports": ["error", { "paths": [
+        { "name": "react-router-dom", "message": "import from react-router" },
+        { "name": "axios", "message": "only src/helpers/api_client.ts imports axios" },
+        { "name": "formik", "message": "forms use useState + yup" }
+      ], "patterns": [
+        { "group": ["**/helpers/backend_helper*"], "message": "components dispatch a thunk , they never call the API" }
+      ]}]}
+    }
+  ]
+}

@@ -1,0 +1,3760 @@
+@import "tailwindcss";
+@import 'react-datepicker/dist/react-datepicker.css';
+@source inline("w-[{0..100}%]");
+
+:root {
+  --h1-big:80px;
+  --review-name-size:20px;
+  --review-text-size:12px;
+  --review-quote-size:36px;
+  --review-star-size:19px;
+  --review-avatar-icon-size:64px;
+  --hero-watch-width:100%;
+  --h1-size: 32px;
+  --h1-size-md: 40px;
+  --sale-heading-size: 72px;
+  --showcase-title-size: 40px;
+  --showcase-big-title-size: 56px;
+  --h1-page-size: 32px;
+  --h2-size: 24px;
+  --h3-size: 18px;
+  --eyebrow-size: 12px;
+  --product-card-price-size: var(--price-size);
+  --product-card-btn-px: var(--btn-px);
+  --text-muted-sm-size: 14px;
+  --card-title-size: 16px;
+  --price-size: 20px;
+  --price-lg-size: 36px;
+  --product-title-size: 30px;
+  --serif-title-size: 32px;
+  --panel-title-size: 18px;
+  --detail-tab-size: 18px;
+  --stat-count-size: 24px;
+  --stat-label-size: 13px;
+  --row-meta-size: 13px;
+  --status-pill-size: 11px;
+  --product-price-size: 30px;
+  --price-was-size: 14px;
+  --price-save-size: 14px;
+  --btn-size: 15px;
+  --category-label-size: var(--btn-size);
+  --category-arrows-py: var(--btn-py);
+  --category-arrows-px: var(--btn-outline-px);
+  --category-arrows-gap: 10px;
+  --category-arrow-icon-px: 16px;
+  --footer-title-size: var(--h2-size);
+  --btn-lg-size: 16px;
+  --btn-outline-size: 15px;
+  --chip-size: 15px;
+  --chip-active-size: 15px;
+  --btn-text-size: 14px;
+  --btn-icon-size: 20px;
+  --image-arrow-size: 12px;
+  --badge-size: 12px;
+  --moving-link-size: 20px;
+  --badge-pill-size: 13px;
+  --badge-count-size: 13px;
+  --tag-size: 13px;
+  --status-ok-size: 15px;
+  --label-size: 14px;
+  --input-size: 16px;
+  --img-placeholder-size: 12px;
+  --rating-size: 13px;
+  --card-heart-size: 20px;
+  --add-address-icon-size: 36px;
+  --star-pick-size: 20px;
+  --shipping-star-size: 32px;
+  --mood-size: 32px;
+  --modal-close-size: 18px;
+  --price-off-size: 16px;
+  --size-title-size: 20px;
+  --size-btn-size: 20px;
+  --breadcrumb-size: 14px;
+  /* popular picks , sizes measured from the reference design , an open card has bigger text than a closed one */
+  --trending-eyebrow-size: 14px;
+  --trending-eyebrow-open-size: 18px;
+  --trending-title-size: 31px;
+  --trending-title-open-size: 42px;
+  --trending-btn-size: 11px;
+  --trending-btn-mt: 30px;
+  --trending-title-ink: #00000073;
+
+  /* new sizes */
+  --small-text:12px;
+  /* order history card , measured from the reference design */
+  --order-heading-size: 19px;
+  --order-id-size: 16px;
+  --order-total-size: 12px;
+  --order-status-size: 12px;
+  --order-count-size: 20px;
+  --order-brand-size: 14px;
+  --order-code-size: 10px;
+  --order-title-size: 14px;
+  --order-meta-size: 12px;
+  --order-price-size: 16px;
+  --order-vat-size: 13px;
+  --order-details-size: 14px;
+  --order-details-total-size: 16px;
+  --cart-item-size: 14px;
+  --cart-crumb-size: 13px;
+  --cart-price-size: 14px;
+  --qty-minus-size: 16px;
+  --cart-qty-size: 16px;
+  --cart-qty-btn-size: 22px;
+  --cart-total-size: 17px;
+  --cart-summary-size: 15px;
+  --cart-summary-title-size: 16px;
+  --coupon-input-size: 14px;
+
+  --btn-px: 20px;
+  --btn-py: 12px;
+  --btn-lg-py: 16px;
+  --btn-outline-px: 16px;
+  --btn-icon-py: 8px;
+  --btn-new-px: 56px;
+  --btn-new-py: 16px;
+
+  --primary: #ffffff;
+  --secondary: #0b7a60;
+  --tertiary: #CA9C68;
+  --button: #151823;
+
+  --surface: #ffffff;
+  --ink: #151823;
+  --heading: #2a3878;
+  --muted: #596072;
+  --muted-strong: #3f4659;
+  --muted-soft: #8a92a6;
+  --line: #e3e6ef;
+  --line-strong: #8a92a6;
+  --tint: #e9ecf8;
+  --bg-soft: #F5F6FA;
+  --qty-line: #DDDDDD;
+  --summary-bg: #F2F2F2;
+  --summary-line: #E2E2E2;
+  --cart-crumb: #707070;
+
+  --accent-coral: #E8604C;
+  --accent-coral-tint: #FCE9E5;
+  --accent-sky: #3B9AE1;
+  --accent-sky-tint: #E4F1FB;
+  --accent-violet: #6B4FD8;
+  --accent-violet-tint: #EEE9FB;
+  --accent-amber: #E8A92E;
+  --accent-amber-tint: #FCF3DF;
+  --accent-pink: #E0457B;
+  --accent-pink-tint: #FCE6EE;
+  --secondary-tint: #E2F3EE;
+  --status-done: #3f7d58;
+  --status-done-tint: #eaf6ec;
+  --status-transit: #3f5b8a;
+  --status-transit-tint: #ebeff8;
+  --status-cancel: #a3474f;
+  --status-cancel-tint: #f9ecec;
+  --tertiary-tint: #F6EDE1;
+
+  --dark-soft: #1E2233;
+  --dark-softer: #2B3047;
+
+  --order-blue: #1D4FBF;
+  --order-ink: #000000;
+  --order-muted: #5E6266;
+  --order-dot: #E0E0E0;
+  --order-line: #EBEBEB;
+  --order-divider: #E8E8E8;
+  --order-image-bg: #F6F6F6;
+  --order-badge: #ECECEC;
+  --order-green: #258A47;
+  --order-red: #B80F3B;
+  --order-bar: #396EED;
+}
+
+@theme {
+  --font-manrope: "Manrope", system-ui, sans-serif;
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-helvetica: "Arimo", "Helvetica Neue", Arial, sans-serif;
+  --font-satoshi: "Satoshi", system-ui, sans-serif;
+  --font-orbitron:'Orbitron';
+  --font-playfair: "Playfair Display", Georgia, serif;
+  --font-poppins: "Poppins", system-ui, sans-serif;
+  --font-montserrat: "Montserrat", system-ui, sans-serif;
+  --font-lato: "Lato", system-ui, sans-serif;
+
+  --color-muted: var(--muted);
+  --color-muted-strong: var(--muted-strong);
+
+  /* hero images keep floating after they land */
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-float-slow: float 5s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -12px; }
+  }
+
+  /* the trending card's button fades in when the card opens */
+  --animate-fade-in: fade-in 0.4s ease-out;
+
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+}
+
+body {
+  @apply font-manrope accent-(color:--ink);
+}
+
+#root {
+    @apply overflow-x-clip;
+}
+
+.container{
+    @apply
+    w-[1120px]
+    max-[1120px]:w-[90%]
+    mx-auto;
+}
+  
+a:focus-visible, button:focus-visible,input:focus-visible {
+   @apply 
+   outline-2 
+   outline-offset-2 
+   outline-(color:--primary);
+}
+
+body:has(#menu[data-open="true"]){
+    overflow:hidden;
+}
+
+/* main stretches to the window height , the order page is shorter than that , so main is gray too and no white band shows above the footer */
+main:has(#order-page){
+    @apply
+    bg-[#F6F6F6];
+}
+
+/* the same for the user page , the warm soft color of .account-page , main is outside it so it cannot use that --bg-soft */
+main:has(#user){
+    @apply
+    bg-[#f9f8f6];
+}
+
+/* no top padding , each slide paints its own background from the top and its container has the spacing */
+#banner{
+    width:100%;
+    padding:0px;
+    position:relative;
+    margin-top:-1px;
+}
+
+
+.h1-big{
+    @apply
+    text-[length:var(--h1-big)]
+    text-[#040104]
+    font-orbitron
+    leading-[130%];
+}
+
+/* a round bite out of the top left corner for the quote circle , its two ends rounded off with 10px corners */
+/* the 70px circle is centred 15px , 13px inside the card ; the bite is 41px ( 35 + a 6px gap ) , the corners 10px */
+/* pieces added together : right part , bottom part , the bite , the top corner , the left corner */
+.review-cut{
+    mask:
+        linear-gradient(#000000 0 0) 65.5px 0px / 100% 100% no-repeat,
+        linear-gradient(#000000 0 0) 0px 63.5px / 100% 100% no-repeat,
+        radial-gradient(circle at 4.5px 2.5px , transparent 41px , #000000 41.5px) 10.5px 10.5px / 56px 54px no-repeat,
+        radial-gradient(circle at 65.9px 10px , #000000 10px , transparent 10.5px) 0px 0px / 66px 11px no-repeat,
+        radial-gradient(circle at 10px 63.75px , #000000 10px , transparent 10.5px) 0px 0px / 11px 64px no-repeat;
+}
+
+/* one colour per review card , by its place in the row */
+.review-tone-0{
+    --review-color:#F8B236;
+}
+
+.review-tone-1{
+    --review-color:#8BC840;
+}
+
+.review-tone-2{
+    --review-color:#E38562;
+}
+
+/* review card text , sized from the reference */
+.review-name{
+    @apply
+    font-poppins
+    font-[700]
+    text-[length:var(--review-name-size)]
+    leading-[calc(var(--review-name-size)+6px)]
+    text-[color:var(--review-color)];
+}
+
+.review-designation{
+    @apply
+    font-poppins
+    font-[500]
+    text-[length:var(--review-text-size)]
+    leading-[calc(var(--review-text-size)+6px)]
+    text-[color:#666666];
+}
+
+.review-comment{
+    @apply
+    font-poppins
+    font-[400]
+    italic
+    text-[length:var(--review-text-size)]
+    leading-[calc(var(--review-text-size)+7px)]
+    text-[color:#666666];
+}
+
+/* always room for the clamped lines , so a short review keeps the card as tall ; lh = one line of this text */
+/* max-md is the same breakpoint as the line-clamp-2 on the comment , so room and clamp always switch together */
+.review-comment-box{
+    min-height:3lh;
+
+    @variant max-md{
+        min-height:2lh;
+    }
+}
+
+.review-quote{
+    @apply
+    text-[length:var(--review-quote-size)]
+    leading-none
+    text-[color:var(--review-color)];
+}
+
+/* the stars sit in a pale pill , the missing ones are a faint copy */
+.review-rating{
+    @apply
+    self-start
+    flex
+    gap-[4px]
+    py-[9px]
+    px-[14px]
+    rounded-full
+    bg-[#F5FBF9]
+    text-[length:var(--review-star-size)]
+    text-[color:var(--review-color)];
+}
+
+/* a regular five point star from assets , drawn in the pill's text colour */
+.review-star{
+    width:var(--review-star-size);
+    aspect-ratio:1;
+    background-color:currentColor;
+    mask:url('./assets/vector/star.svg') center / contain no-repeat;
+}
+
+.review-avatar-icon{
+    @apply
+    text-[length:var(--review-avatar-icon-size)]
+    leading-none
+    text-[color:var(--review-color)];
+}
+
+/* only the half right of a diagonal shows , so the slab peeks out top right and bottom */
+.review-back{
+    clip-path:polygon(57% 0% , 100% 0% , 100% 100% , 17% 100%);
+}
+
+
+h1 {                      
+    @apply 
+    text-[length:var(--h1-size)] 
+    leading-[calc(var(--h1-size)+4px)]
+    font-extrabold
+    text-[color:var(--heading)]
+    md:text-[length:var(--h1-size-md)]
+    md:leading-[calc(var(--h1-size-md)+4px)];}
+
+.h1-page {
+    @apply 
+    text-[length:var(--h1-page-size)] 
+    leading-[calc(var(--h1-page-size)+4px)] 
+    font-extrabold;}
+
+h2 {
+    @apply 
+    text-[length:var(--h2-size)] 
+    leading-[calc(var(--h2-size)+4px)]
+    font-extrabold
+    text-[color:var(--secondary)];}
+
+h3 {
+    @apply 
+    text-[length:var(--h3-size)] 
+    leading-[calc(var(--h3-size)+4px)] 
+    font-extrabold;}
+
+.eyebrow {
+    @apply 
+    text-[length:var(--eyebrow-size)] 
+    leading-[calc(var(--eyebrow-size)+4px)] 
+    font-bold
+    uppercase;
+}
+ 
+.fact-value {
+    @apply
+    text-[length:var(--card-title-size)]
+    leading-[calc(var(--card-title-size)+6px)]
+    font-medium
+    break-words
+    min-w-0
+    text-[color:var(--ink)];
+}
+
+.text-muted-sm {
+    @apply 
+    text-[length:var(--text-muted-sm-size)] 
+    leading-[calc(var(--text-muted-sm-size)+4px)] 
+    font-semibold 
+    text-[color:var(--muted)];
+}
+
+/* bread crumb links , size follows --breadcrumb-size */
+.crumb {
+    @apply
+    shrink-0
+    hover:underline
+    text-[length:var(--breadcrumb-size)]
+    leading-[calc(var(--breadcrumb-size)+4px)]
+    font-semibold
+    text-[color:var(--muted)];
+}
+
+.crumb-separator {
+    @apply
+    shrink-0
+    text-[length:var(--breadcrumb-size)]
+    leading-[calc(var(--breadcrumb-size)+4px)]
+    text-[color:var(--muted)];
+}
+
+/* the cart breadcrumb , regular text with an underlined home link like the reference */
+.crumb-plain {
+    @apply
+    shrink-0
+    text-[length:var(--cart-crumb-size)]
+    leading-[calc(var(--cart-crumb-size)+4px)]
+    font-normal
+    text-[color:var(--cart-crumb)]
+    font-helvetica
+    underline
+    underline-offset-2
+    hover:text-[#000000];
+}
+
+.crumb-plain-separator {
+    @apply
+    shrink-0
+    text-[length:var(--cart-crumb-size)]
+    leading-[calc(var(--cart-crumb-size)+4px)]
+    text-[#000000]
+    font-helvetica;
+}
+
+.crumb-plain-current {
+    @apply
+    text-[length:var(--cart-crumb-size)]
+    leading-[calc(var(--cart-crumb-size)+4px)]
+    font-normal
+    text-[color:var(--cart-crumb)]
+    font-helvetica;
+}
+
+/* the last crumb , the page you are on */
+.crumb-current {
+    @apply
+    min-w-0
+    break-words
+    hover:underline
+    text-[length:var(--breadcrumb-size)]
+    leading-[calc(var(--breadcrumb-size)+4px)]
+    text-[color:var(--muted)]
+    font-semibold;
+}
+
+.link {
+    @apply 
+    font-bold 
+    text-[color:var(--muted)]
+    underline
+    decoration-transparent
+    underline-offset-4
+    hover:decoration-current
+    transition-[text-decoration-color]
+    duration-400;
+}
+
+/* the admin sidebar content stays in place while the page scrolls , a short window scrolls it by itself , below 1024px it is the top bar again */
+.admin-sidebar-fixed{
+    @apply
+    fixed
+    top-0
+    bottom-0
+    w-[240px]
+    overflow-y-auto
+    flex
+    flex-col
+    gap-[32px]
+    py-[28px]
+    px-[16px]
+    max-md:gap-y-[10px]
+    max-lg:static
+    max-lg:w-[100%]
+    max-lg:overflow-visible
+    max-lg:gap-[16px]
+    max-lg:py-[16px]
+    max-lg:px-[20px];
+}
+
+/* the date field , the library ships blue so its colors are set to the theme here */
+.date-field-wrapper{
+    @apply
+    block
+    w-[100%];
+}
+
+.react-datepicker{
+    @apply
+    rounded-[12px]
+    border-(color:--line)
+    bg-(color:--surface)
+    font-[inherit]
+    shadow-[0px_12px_32px_rgba(21,24,35,0.12)];
+}
+
+.react-datepicker__header{
+    @apply
+    rounded-t-[12px]
+    border-(color:--line)
+    bg-(color:--bg-soft);
+}
+
+.react-datepicker__current-month,
+.react-datepicker__day-name,
+.react-datepicker__day{
+    @apply
+    text-(color:--ink);
+}
+
+.react-datepicker .react-datepicker__day:hover{
+    @apply
+    bg-(color:--tint);
+}
+
+.react-datepicker__day--today{
+    @apply
+    font-bold;
+}
+
+.react-datepicker .react-datepicker__day--selected,
+.react-datepicker .react-datepicker__day--selected:hover,
+.react-datepicker .react-datepicker__day--keyboard-selected,
+.react-datepicker .react-datepicker__day--keyboard-selected:hover{
+    @apply
+    bg-(color:--ink)
+    text-(color:--surface);
+}
+
+.react-datepicker__month-text{
+    @apply
+    text-(color:--ink);
+}
+
+.react-datepicker .react-datepicker__month-text:hover{
+    @apply
+    bg-(color:--tint);
+}
+
+.react-datepicker .react-datepicker__month-text--selected,
+.react-datepicker .react-datepicker__month-text--selected:hover,
+.react-datepicker .react-datepicker__month-text--keyboard-selected,
+.react-datepicker .react-datepicker__month-text--keyboard-selected:hover{
+    @apply
+    bg-(color:--ink)
+    text-(color:--surface);
+}
+
+.react-datepicker-popper{
+    @apply
+    z-[30];
+}
+
+/* the colour field , a round swatch inside the box opens the picker under it , in the flow so a card never cuts it off */
+.color-swatch{
+    @apply
+    absolute
+    left-[10px]
+    top-1/2
+    -translate-y-1/2
+    z-[1]
+    flex
+    p-[2px]
+    rounded-full
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    cursor-pointer;
+}
+
+/* an empty span , its padding gives the 22px circle */
+.color-swatch-fill{
+    @apply
+    p-[10px]
+    rounded-full;
+}
+
+.color-popover{
+    @apply
+    mt-[8px]
+    inline-flex
+    flex-col
+    gap-[12px]
+    p-[12px]
+    rounded-[12px]
+    bg-[#ffffff]
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    shadow-lg;
+}
+
+/* the home page showcase , the four tiles keep their colours , the admin edits the text and images */
+.showcase-title{
+    @apply
+    font-inter
+    font-medium
+    text-[length:var(--showcase-title-size)]
+    leading-[calc(var(--showcase-title-size)+4px)]
+    text-[#000000]
+    mb-[16px];
+}
+
+.showcase-small-title{
+    @apply
+    font-inter
+    font-[300]
+    text-[29px]
+    leading-[40px]
+    mb-[8px];
+}
+
+.showcase-big-title{
+    @apply
+    font-inter
+    font-[100]
+    text-[length:var(--showcase-big-title-size)]
+    leading-[calc(var(--showcase-big-title-size)+4px)]
+    text-[#000000];
+}
+
+.showcase-text{
+    @apply
+    font-inter
+    font-medium
+    text-[14px]
+    leading-[24px]
+    text-[#909090];
+}
+
+/* the home page sale section , the admin picks its colour and an optional background image */
+.sale-section{
+    @apply
+    relative
+    overflow-hidden
+    flex
+    justify-between
+    items-center
+    py-[40px]
+    bg-(color:--sale-bg)
+    max-md:flex-wrap
+    max-md:justify-center
+    max-md:gap-[20px]
+    max-sm:gap-[16px]
+    max-sm:py-[32px];
+}
+
+/* the sale text , white on the admin's colour , dark when that colour is light */
+.sale-text{
+    @apply
+    text-[length:16px]
+    leading-[32px]
+    text-[#ffffff]
+    mb-[40px]
+    max-md:mb-[20px]
+    max-sm:mb-[10px];
+}
+
+.sale-light .sale-heading,
+.sale-light .sale-text{
+    @apply
+    text-[color:var(--ink)];
+}
+
+.sale-light .btn-reverse{
+    @apply
+    border-[color:var(--ink)]
+    text-[color:var(--ink)]
+    hover:border-[color:var(--ink)]
+    hover:bg-(color:--ink)
+    hover:text-[#ffffff];
+}
+
+/* both sale pictures sit in equal square frames , so the row has one height and the text keeps clear space above and below */
+.sale-image{
+    @apply
+    w-[100%]
+    aspect-square
+    object-contain
+    max-md:object-bottom;
+}
+
+/* the background image covers the whole section behind the content */
+.sale-bg-image{
+    @apply
+    absolute
+    inset-0
+    w-[100%]
+    h-[100%]
+    object-cover;
+}
+
+.sale-heading{
+    @apply
+    font-inter
+    font-[100]
+    text-[length:var(--sale-heading-size)]
+    leading-[calc(var(--sale-heading-size)+4px)]
+    text-[#ffffff];
+}
+
+/* a header menu link , white on the black header , the underline slides in from the left when its section is active */
+.nav-link{
+    @apply
+    relative
+    font-bold
+    cursor-pointer
+    text-[color:var(--primary)]
+    after:content-['']
+    after:absolute
+    after:left-[0px]
+    after:bottom-[-6px]
+    after:w-[100%]
+    after:border-solid
+    after:border-[0px_0px_2px_0px]
+    after:border-(color:--primary)
+    after:scale-x-0
+    after:origin-left
+    after:transition-transform
+    after:duration-300;
+}
+
+.nav-link-active{
+    @apply
+    after:scale-x-100;
+}
+
+.label-link {
+    @apply
+    text-[length:var(--eyebrow-size)]
+    leading-[calc(var(--eyebrow-size)+4px)]
+    font-bold
+    cursor-pointer
+    text-[color:var(--muted)]
+    underline
+    decoration-transparent
+    underline-offset-4
+    hover:text-[color:var(--ink)]
+    hover:decoration-current
+    transition-[color,text-decoration-color]
+    duration-300;
+}
+
+.link-active{
+    @apply
+    cursor-pointer
+    text-[color:var(--primary)]
+    decoration-current
+}
+  
+.card-title {
+    @apply 
+    text-[length:var(--card-title-size)] 
+    leading-[calc(var(--card-title-size)+4px)] 
+    font-bold
+    text-[var(--heading)]
+    no-underline;
+}
+
+/* product card title and price , the same weights and ink colour as the product page */
+.product-card-title {
+    @apply
+    text-[length:var(--card-title-size)]
+    leading-[calc(var(--card-title-size)+4px)]
+    font-semibold
+    text-[color:var(--ink)]
+    no-underline;
+}
+
+.card-price {
+    @apply
+    text-[length:var(--price-size)]
+    leading-[calc(var(--price-size)+4px)]
+    font-bold
+    text-[color:var(--ink)];
+}
+
+.price {
+    @apply 
+    text-[length:var(--price-size)] 
+    leading-[calc(var(--price-size)+4px)] 
+    font-extrabold 
+    text-[var(--ink)];
+}
+
+.price-lg {
+    @apply 
+    text-[length:var(--price-lg-size)] 
+    leading-[calc(var(--price-lg-size)+4px)] 
+    font-extrabold 
+    text-[var(--ink)];
+}
+
+.price-was {
+    @apply 
+    text-[length:var(--price-was-size)] 
+    leading-[calc(var(--price-was-size)+4px)] 
+    text-[color:var(--muted)] 
+    line-through;
+}
+
+.green-text {
+    @apply 
+    text-[length:var(--price-save-size)] 
+    leading-[calc(var(--price-save-size)+4px)] 
+    font-semibold 
+    text-[color:var(--secondary)];
+}
+
+/* a green link , the underline fades in on hover */
+.green-link{
+    @apply
+    cursor-pointer
+    underline
+    decoration-transparent
+    underline-offset-4
+    hover:decoration-current
+    transition-[text-decoration-color]
+    duration-300;
+}
+
+.red-text {
+    @apply 
+    text-[length:var(--price-save-size)] 
+    leading-[calc(var(--price-save-size)+4px)] 
+    font-semibold 
+    text-red-600;
+}
+
+.btn {
+    @apply
+    inline-flex
+    py-[var(--btn-py)]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    items-center
+    justify-center
+    rounded-[10px]
+    border-0
+    bg-[var(--ink)]
+    px-[var(--btn-px)]
+    text-[length:var(--btn-size)] 
+    leading-[calc(var(--btn-size)+4px)] 
+    font-bold 
+    text-white
+    no-underline 
+    hover:bg-[var(--heading)];
+}
+
+.btn-plain {
+    @apply
+    inline-flex
+    py-[var(--btn-py)]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    items-center
+    justify-center
+    rounded-[10px]
+    border-0
+    bg-[var(--ink)]
+    px-[var(--btn-px)]
+    text-[length:var(--btn-size)] 
+    leading-[calc(var(--btn-size)+4px)] 
+    font-bold 
+    text-white
+    no-underline;
+}
+
+.btn-lg {
+    @apply
+    py-[var(--btn-lg-py)]
+    text-[length:var(--btn-lg-size)] 
+    leading-[calc(var(--btn-lg-size)+4px)];
+}
+
+.btn-block {
+    @apply 
+    w-full;
+}
+
+.btn-new{
+    @apply
+    py-[var(--btn-new-py)] px-[var(--btn-new-px)] rounded-[6px] border-[#000000] border-[1px] border-solid text-[length:16px] leading-[24px] font-inter font-medium text-[#000000] hover:bg-[#000000] hover:text-[#ffffff];
+}
+
+.btn-reverse{
+   @apply
+    py-[var(--btn-new-py)] px-[var(--btn-new-px)] rounded-[6px] border-[#ffffff] border-[1px] border-solid text-[length:16px] leading-[24px] font-inter font-medium text-[#ffffff] hover:border-[#000000] hover:bg-[#ffffff] hover:text-[#000000];
+}
+  
+.btn-outline {
+    @apply
+    inline-flex
+    py-[var(--btn-py)]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    items-center
+    justify-center
+    rounded-[10px]
+    border
+    border-[var(--ink)]
+    bg-(color:--surface)
+    px-[var(--btn-outline-px)]
+    text-[length:var(--btn-outline-size)] 
+    leading-[calc(var(--btn-outline-size)+4px)] 
+    font-bold 
+    text-[color:var(--ink)] 
+    no-underline 
+    hover:border-[var(--tertiary)];
+}
+
+.btn-pill {
+    @apply
+    rounded-[999px];
+}
+
+.outline {
+    @apply
+    inline-flex
+    py-[var(--btn-py)]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    items-center
+    justify-center
+    rounded-[10px]
+    border
+    border-[var(--muted-soft)]
+    bg-(color:--surface)
+    px-[var(--btn-outline-px)]
+    text-[length:var(--btn-outline-size)] 
+    leading-[calc(var(--btn-outline-size)+4px)] 
+    font-bold 
+    text-[color:var(--ink)] 
+    no-underline;
+}
+
+.chip {
+    @apply 
+    py-3 
+    cursor-pointer 
+    rounded-full 
+    border 
+    border-(color:--line-strong) 
+    bg-(color:--surface) 
+    px-[18px] 
+    text-[length:var(--chip-size)] 
+    leading-[calc(var(--chip-size)+4px)] 
+    font-bold 
+    text-[color:var(--ink)];
+}
+
+.chip-check {
+    @apply
+    inline-flex
+    items-center
+    gap-1
+    py-1
+    cursor-pointer
+    rounded-full
+    border
+    border-(color:--line-strong)
+    bg-(color:--surface)
+    px-3
+    text-[length:calc(var(--chip-size)-2px)]
+    leading-[calc(var(--chip-size)+2px)]
+    font-bold
+    text-[color:var(--muted)]
+    hover:border-(color:--ink)
+    has-[:checked]:border-(color:--primary)
+    has-[:checked]:bg-(color:--secondary)
+    has-[:checked]:text-white
+    has-[:disabled]:opacity-40
+    has-[:disabled]:cursor-not-allowed;
+}
+
+.chip-check input {
+    @apply sr-only;
+}
+
+.chip-sm {
+    @apply
+    py-1
+    cursor-pointer
+    rounded-full
+    border
+    border-(color:--line-strong)
+    bg-(color:--surface)
+    px-3
+    text-[length:calc(var(--chip-size)-2px)]
+    leading-[calc(var(--chip-size)+2px)]
+    font-bold
+    text-[color:var(--ink)];
+}
+
+.chip-active {
+    @apply 
+    py-3 
+    cursor-pointer 
+    rounded-full 
+    border 
+    border-(color:--primary) 
+    bg-(color:--primary) 
+    px-[18px] 
+    text-[length:var(--chip-active-size)] 
+    leading-[calc(var(--chip-active-size)+4px)] 
+    font-bold 
+    text-white;
+}
+
+.btn-text {
+    @apply
+    py-[var(--btn-py)]
+    cursor-pointer 
+    disabled:cursor-not-allowed
+    border-0 
+    bg-transparent 
+    px-1 
+    text-[length:var(--btn-text-size)] 
+    leading-[calc(var(--btn-text-size)+4px)] 
+    font-bold 
+    text-[color:var(--primary)] 
+    underline;
+}
+
+.btn-icon {
+    @apply
+    py-[var(--btn-icon-py)]
+    w-11 
+    cursor-pointer 
+    disabled:cursor-not-allowed
+    border-0 
+    bg-transparent 
+    text-[length:var(--btn-icon-size)]
+    leading-[calc(var(--btn-icon-size)+4px)]
+    font-bold
+    text-[color:var(--ink)];
+}
+
+/* the edit and delete icons of a table row , the width comes from the padding */
+.btn-icon-slim {
+    @apply
+    w-auto
+    px-[8px];
+}
+
+/* the remove x on a cart item , grey until hovered */
+.btn-icon-muted {
+    @apply
+    py-[0px]
+    w-auto
+    text-[color:var(--muted-soft)]
+    hover:text-[color:var(--ink)]
+    transition-colors
+    duration-300;
+}
+
+/* the share icon , a soft circle shows on hover */
+.btn-icon-round {
+    @apply
+    flex
+    items-center
+    justify-center
+    aspect-square
+    rounded-full
+    hover:bg-[var(--tint)]
+    transition-colors
+    duration-300;
+}
+
+/* one social app in the share modal , three to a row */
+.share-tile {
+    @apply
+    flex
+    flex-col
+    items-center
+    gap-[8px]
+    w-[31%]
+    py-[12px]
+    rounded-[16px]
+    cursor-pointer
+    hover:bg-[var(--bg-soft)]
+    transition-colors
+    duration-300;
+}
+
+.share-icon {
+    @apply
+    flex
+    items-center
+    justify-center
+    aspect-square
+    p-[14px]
+    rounded-full
+    bg-[var(--tint)]
+    text-[length:var(--h3-size)]
+    leading-[calc(var(--h3-size)+4px)]
+    text-[color:var(--ink)]
+    group-hover:bg-[var(--ink)]
+    group-hover:text-[color:var(--surface)]
+    transition-colors
+    duration-300;
+}
+
+/* the product link with its copy button */
+.share-link {
+    @apply
+    flex
+    items-center
+    justify-between
+    gap-[12px]
+    py-[6px]
+    pr-[6px]
+    pl-[16px]
+    rounded-[12px]
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    overflow-hidden;
+}
+
+.photo-thumb {
+    @apply
+    flex
+    w-[22%]
+    max-w-[72px]
+    p-[0px]
+    cursor-pointer
+    overflow-hidden
+    rounded-[10px]
+    bg-[var(--tint)]
+    transition-opacity
+    duration-300
+    hover:opacity-80;
+}
+
+.image-remove {
+    @apply
+    absolute
+    top-[4px]
+    right-[4px]
+    flex
+    items-center
+    justify-center
+    p-[6px]
+    rounded-full
+    cursor-pointer
+    bg-(color:--surface)
+    text-[length:var(--badge-size)]
+    leading-[calc(var(--badge-size)+4px)]
+    text-[color:var(--ink)]
+    hover:text-[color:var(--accent-coral)];
+}
+
+.badge,
+.badge-discount,
+.badge-warning {
+    @apply 
+    inline-flex 
+    items-center 
+    rounded-full 
+    px-2.5 
+    py-1 
+    text-[length:var(--badge-size)] 
+    leading-[calc(var(--badge-size)+4px)] 
+    font-extrabold;
+}
+
+.badge-discount {
+    @apply 
+    bg-(color:--secondary) 
+    text-white;
+}
+
+.badge-warning {
+    @apply 
+    bg-(color:--tertiary) 
+    text-[color:var(--ink)];
+}
+
+.badge-pill {
+    @apply 
+    inline-flex 
+    items-center 
+    rounded-full 
+    bg-(color:--tertiary) 
+    px-3 
+    py-1.5 
+    text-[length:var(--badge-pill-size)] 
+    font-extrabold 
+    text-[color:var(--ink)];
+}
+
+.badge-count {
+    @apply 
+    inline-flex 
+    py-0.5 
+    w-[22px] 
+    items-center 
+    justify-center 
+    rounded-full 
+    bg-(color:--tertiary) 
+    px-1.5 
+    text-[length:var(--badge-count-size)] 
+    leading-[calc(var(--badge-count-size)+4px)] 
+    font-extrabold 
+    text-[color:var(--ink)];
+}
+
+.tag {
+    @apply 
+    inline-flex 
+    items-center 
+    rounded-full 
+    bg-(color:--tint) 
+    px-3 
+    py-1.5 
+    text-[length:var(--tag-size)] 
+    font-bold 
+    text-[color:var(--ink)];
+}
+
+.status-ok {
+    @apply 
+    inline-flex 
+    items-center 
+    gap-2 
+    text-[length:var(--status-ok-size)] 
+    font-bold 
+    text-[color:var(--secondary)];
+}
+
+.label {
+    @apply 
+    text-[length:var(--label-size)] 
+    leading-[calc(var(--label-size)+4px)] 
+    font-bold 
+    text-[color:var(--ink)];
+}
+
+.input {
+    @apply 
+    box-border 
+    py-[11px] 
+    w-full 
+    rounded-[10px] 
+    border 
+    border-(color:--line-strong) 
+    bg-(color:--surface) 
+    px-3 
+    text-[length:var(--input-size)] 
+    leading-[calc(var(--input-size)+4px)] 
+    text-[color:var(--ink)]
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+    [&[type=number]]:[appearance:textfield]
+    [&::-webkit-inner-spin-button]:appearance-none
+    [&::-webkit-outer-spin-button]:appearance-none
+    [&::-webkit-search-cancel-button]:cursor-pointer
+    file:mr-[12px]
+    file:py-[6px]
+    file:px-[12px]
+    file:rounded-[8px]
+    file:border-0
+    file:bg-(color:--tint)
+    file:font-bold
+    file:text-[color:var(--ink)]
+    file:cursor-pointer
+    placeholder:text-[color:var(--muted-soft)]
+    selection:bg-(color:--tint)
+    selection:text-[color:var(--ink)]
+    focus-visible:outline-none
+    focus-visible:border-(color:--ink)
+    focus-visible:ring-[1px]
+    focus-visible:ring-(color:--ink)
+    [&:-webkit-autofill]:shadow-[inset_0px_0px_0px_1000px_var(--surface)]
+    [&:-webkit-autofill]:[-webkit-text-fill-color:var(--ink)]
+    max-sm:py-[6px];
+}
+
+/* the cart promo field , grey and borderless like the reference */
+.input-coupon {
+    @apply
+    py-[15px]
+    rounded-[6px]
+    border-transparent
+    bg-(color:--summary-bg)
+    px-[12px]
+    text-[length:var(--coupon-input-size)]
+    leading-[calc(var(--coupon-input-size)+4px)]
+    font-semibold
+    font-helvetica
+    placeholder:text-[#808080]
+    focus-visible:border-transparent
+    focus-visible:ring-0;
+}
+
+.input-locked {
+    @apply
+    bg-(color:--bg-soft)
+    text-[color:var(--muted)];
+}
+
+.select {
+    @apply 
+    appearance-none 
+    cursor-pointer 
+    pr-[40px] 
+    bg-[url('./assets/vector/chevron-down.svg')] 
+    bg-no-repeat
+    bg-position-[right_14px_center]
+    [scrollbar-width:thin]
+    [scrollbar-color:var(--line-strong)_transparent]
+    disabled:cursor-not-allowed;
+}
+
+/* the open list of a select in the theme , browsers without base-select keep their own list */
+@supports (appearance: base-select) {
+    .select,
+    .select::picker(select){
+        appearance:base-select;
+    }
+    .select::picker-icon,
+    .select option::checkmark{
+        display:none;
+    }
+    .select::picker(select){
+        margin-top:6px;
+        max-height:280px;
+        padding:6px;
+        border:1px solid var(--line);
+        border-radius:10px;
+        background-color:var(--surface);
+        box-shadow:0px 12px 32px rgba(21,24,35,0.12);
+        overflow-y:auto;
+        scrollbar-width:thin;
+        scrollbar-color:var(--line-strong) transparent;
+    }
+    .select option{
+        padding:10px 12px;
+        border-radius:8px;
+        font-size:var(--input-size);
+        color:var(--ink);
+        cursor:pointer;
+    }
+    .select option:hover,
+    .select option:focus-visible{
+        outline:none;
+        background-color:var(--bg-soft);
+    }
+    .select option:checked{
+        font-weight:700;
+        color:var(--surface);
+        background-color:var(--ink);
+    }
+    .select option:disabled{
+        color:var(--muted-soft);
+        background-color:transparent;
+        cursor:not-allowed;
+    }
+}
+  
+.card {
+    @apply 
+    rounded-2xl 
+    border 
+    border-(color:--line) 
+    bg-(color:--surface);
+}
+
+.img-placeholder {           
+    @apply 
+    flex 
+    items-center 
+    justify-center 
+    bg-(color:--tint) 
+    text-[length:var(--img-placeholder-size)] 
+    leading-[calc(var(--img-placeholder-size)+4px)] 
+    font-semibold 
+    text-[color:var(--muted)];
+}
+
+.fa-supple{
+    font-size:60px;
+    color:var(--primary);
+}
+
+.logo-header{
+    @apply
+    max-md:absolute
+    max-md:left-0
+    max-md:top-[50%]
+    max-md:-translate-y-1/2
+    max-md:z-51;
+}
+
+.btn{
+    @apply
+    rounded-[10px]
+    border-transparent;
+}
+
+/* the cart check out button , square corners and capitals like the reference */
+.btn-checkout{
+    @apply
+    py-[14px]
+    rounded-[6px]
+    bg-[#000000]
+    text-[length:var(--cart-summary-title-size)]
+    leading-[calc(var(--cart-summary-title-size)+4px)]
+    font-helvetica
+    font-medium
+    uppercase;
+}
+
+.btn-danger{
+    @apply
+    bg-red-600
+    hover:bg-red-700;
+}
+
+.modal-overlay{
+    @apply
+    fixed
+    inset-0
+    z-50
+    flex
+    justify-center
+    p-[16px]
+    bg-[rgba(21,24,35,0.5)]
+    backdrop-blur-[4px]
+    overflow-y-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden;
+}
+
+/* a panel that slides over the right side of the page , it fills the screen height by stretching */
+.drawer-overlay{
+    @apply
+    fixed
+    inset-0
+    z-50
+    flex
+    justify-end
+    bg-[rgba(21,24,35,0.5)]
+    backdrop-blur-[4px];
+}
+
+.drawer{
+    @apply
+    w-[100%]
+    max-w-[600px]
+    flex
+    flex-col
+    bg-(color:--surface)
+    text-[color:var(--ink)]
+    overflow-y-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden;
+}
+
+.white-text{
+    @apply
+    text-white;
+}
+
+.small-text{
+    @apply
+    text-[length:var(--small-text)];
+}
+
+.muted-soft{
+    @apply
+    text-[var(--muted-soft)];
+}
+
+.secondary-color{
+    @apply
+    text-[var(--secondary)];
+}
+
+.sidebar-link{
+    @apply
+    flex
+    items-center
+    gap-[12px]
+    py-[12px]
+    px-[12px]
+    rounded-[10px]
+    text-[length:var(--btn-size)]
+    leading-[calc(var(--btn-size)+4px)]
+    font-bold
+    text-[var(--muted-soft)]
+    cursor-pointer
+    transition-colors
+    duration-300
+    hover:text-[#ffffff];
+}
+
+.icon-box{
+    @apply
+    inline-flex
+    items-center
+    justify-center
+    shrink-0
+    min-w-[40px]
+    py-[10px]
+    px-[10px]
+    rounded-[10px]
+    font-extrabold
+    uppercase;
+}
+
+.tint-green{
+    @apply
+    bg-[var(--secondary-tint)]
+    text-[var(--secondary)];
+}
+
+.tint-gold{
+    @apply
+    bg-[var(--tertiary-tint)]
+    text-[var(--tertiary)];
+}
+
+.tint-sky{
+    @apply
+    bg-[var(--accent-sky-tint)]
+    text-[var(--accent-sky)];
+}
+
+.tint-violet{
+    @apply
+    bg-[var(--accent-violet-tint)]
+    text-[var(--accent-violet)];
+}
+
+/* a modal as tall as the window , the whole modal scrolls when its content does not fit */
+.modal-scroll{
+    @apply
+    overflow-y-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden;
+}
+
+.card-head{
+    @apply
+    flex
+    justify-between
+    items-center
+    gap-[16px]
+    py-[20px]
+    px-[24px]
+    border-solid
+    border-[0px_0px_1px_0px]
+    border-[var(--line)];
+}
+
+/* order history heading , the h2 size in black lato */
+.order-history-title{
+    @apply
+    font-lato
+    font-[700]
+    text-[length:var(--order-heading-size)]
+    leading-[calc(var(--order-heading-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+/* order history card , id and total on the left , status and tracker on the right */
+/* the order list , a column that scrolls past about five orders on desktop , a strip to swipe once the page stacks , both with a thin theme scrollbar */
+.order-history-strip{
+    @apply
+    flex
+    flex-col
+    max-h-[560px]
+    overflow-y-auto
+    pr-[16px]
+    max-md:max-h-none
+    max-md:overflow-y-visible
+    max-md:pr-[0px]
+    max-md:flex-row
+    max-md:gap-[12px]
+    max-md:overflow-x-auto
+    max-md:pb-[16px]
+    [scrollbar-width:thin]
+    [scrollbar-color:var(--line-strong)_transparent];
+}
+
+.order-history-card{
+    @apply
+    flex
+    justify-between
+    gap-[12px]
+    pt-[21px]
+    pb-[21px]
+    text-left
+    cursor-pointer
+    font-lato
+    border-solid
+    border-[0px_0px_2px_0px]
+    border-[var(--order-divider)]
+    last:border-[0px]
+    max-md:shrink-0
+    max-md:w-[45%]
+    max-sm:w-[80%]
+    max-md:py-[16px]
+    max-md:px-[14px]
+    max-md:border-[1px]
+    max-md:last:border-[1px]
+    max-md:rounded-[3px];
+}
+
+.order-history-id{
+    @apply
+    mb-[6px]
+    font-[700]
+    text-[length:var(--order-id-size)]
+    leading-[calc(var(--order-id-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-history-total{
+    @apply
+    mb-[6px]
+    font-[700]
+    text-[length:var(--order-total-size)]
+    leading-[calc(var(--order-total-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-history-id-active{
+    @apply
+    mb-[6px]
+    font-[700]
+    text-[length:var(--order-id-size)]
+    leading-[calc(var(--order-id-size)+4px)]
+    text-[var(--order-blue)];
+}
+
+.order-history-items{
+    @apply
+    text-[length:var(--order-meta-size)]
+    leading-[calc(var(--order-meta-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-history-status{
+    @apply
+    flex
+    items-center
+    gap-[5px]
+    text-[length:var(--order-status-size)]
+    leading-[calc(var(--order-status-size)+4px)]
+    text-[var(--order-blue)];
+}
+
+.order-history-status-done{
+    @apply
+    flex
+    items-center
+    gap-[5px]
+    text-[length:var(--order-status-size)]
+    leading-[calc(var(--order-status-size)+4px)]
+    text-[var(--order-green)];
+}
+
+.order-history-status-cancelled{
+    @apply
+    flex
+    items-center
+    gap-[5px]
+    text-[length:var(--order-status-size)]
+    leading-[calc(var(--order-status-size)+4px)]
+    text-[var(--order-red)];
+}
+
+.order-history-date{
+    @apply
+    mt-[10px]
+    text-[length:var(--order-status-size)]
+    leading-[calc(var(--order-status-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-history-dot{
+    @apply
+    shrink-0
+    p-[3px]
+    rounded-full
+    bg-[var(--order-dot)];
+}
+
+.order-history-dot-done{
+    @apply
+    shrink-0
+    p-[3px]
+    rounded-full
+    bg-[var(--order-blue)];
+}
+
+.order-history-line{
+    @apply
+    shrink-0
+    px-[3px]
+    border-solid
+    border-[2px_0px_0px_0px]
+    border-[var(--order-line)];
+}
+
+.order-history-line-done{
+    @apply
+    shrink-0
+    px-[3px]
+    border-solid
+    border-[2px_0px_0px_0px]
+    border-[var(--order-blue)];
+}
+
+/* order details , the count after the order number and the date it was placed */
+.order-detail-placed{
+    @apply
+    shrink-0
+    font-lato
+    text-[length:var(--order-status-size)]
+    leading-[calc(var(--order-status-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+/* order item , image on the left , details and price beside it , delivery under a line */
+.order-item-image{
+    @apply
+    shrink-0
+    overflow-hidden
+    rounded-[3px]
+    bg-[var(--order-image-bg)];
+}
+
+.order-item-brand{
+    @apply
+    font-[700]
+    text-[length:var(--order-brand-size)]
+    leading-[calc(var(--order-brand-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-item-title{
+    @apply
+    mb-[6px]
+    text-[length:var(--order-title-size)]
+    leading-[calc(var(--order-title-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-item-count{
+    @apply
+    pb-[10px]
+    max-sm:pb-[0px]
+    text-[length:var(--order-meta-size)]
+    leading-[calc(var(--order-meta-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-item-price{
+    @apply
+    mb-[7px]
+    max-sm:mb-[0px]
+    font-[700]
+    text-[length:var(--order-price-size)]
+    leading-[var(--order-price-size)]
+    text-[var(--order-ink)];
+}
+
+.order-item-vat{
+    @apply
+    text-[length:var(--order-vat-size)]
+    leading-[calc(var(--order-vat-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-item-shipping{
+    @apply
+    flex
+    flex-wrap
+    items-center
+    gap-[5px]
+    pt-[10px]
+    border-solid
+    border-[2px_0px_0px_0px]
+    border-[var(--order-divider)]
+    text-[length:var(--order-meta-size)]
+    leading-[calc(var(--order-meta-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+/* order details , a label on the left and its value on the right , the total under a line */
+.order-details-row{
+    @apply
+    flex
+    justify-between
+    items-center
+    gap-[19px]
+    max-sm:flex-col
+    max-sm:items-start
+    max-sm:gap-[4px];
+}
+
+.order-details-label{
+    @apply
+    text-[length:var(--order-details-size)]
+    leading-[calc(var(--order-details-size)+4px)]
+    text-[var(--order-muted)];
+}
+
+.order-details-value{
+    @apply
+    flex
+    items-center
+    gap-[9px]
+    text-right
+    max-sm:text-left
+    font-[700]
+    text-[length:var(--order-details-size)]
+    leading-[calc(var(--order-details-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-details-total{
+    @apply
+    flex
+    justify-between
+    items-center
+    pt-[21px]
+    border-solid
+    border-[2px_0px_0px_0px]
+    border-[var(--order-divider)]
+    font-[700]
+    text-[length:var(--order-details-size)]
+    leading-[calc(var(--order-details-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-details-total-value{
+    @apply
+    font-[700]
+    text-[length:var(--order-details-total-size)]
+    leading-[calc(var(--order-details-total-size)+4px)]
+    text-[var(--ink)];
+}
+
+/* order tracker , a dot per step joined by lines */
+.track-dot{
+    @apply
+    shrink-0
+    p-[7px]
+    rounded-full
+    bg-[var(--line-strong)];
+}
+
+.track-dot-done{
+    @apply
+    shrink-0
+    p-[7px]
+    rounded-full
+    bg-[var(--secondary)];
+}
+
+.track-dot-current{
+    @apply
+    shrink-0
+    p-[4px]
+    rounded-full
+    border-solid
+    border-[3px]
+    border-[var(--secondary)]
+    bg-[var(--surface)];
+}
+
+.track-line{
+    @apply
+    flex-1
+    border-dashed
+    border-[2px_0px_0px_0px]
+    border-[var(--line-strong)];
+}
+
+.track-line-done{
+    @apply
+    flex-1
+    border-solid
+    border-[2px_0px_0px_0px]
+    border-[var(--secondary)];
+}
+
+
+.badge-danger{
+    @apply
+    inline-flex
+    items-center
+    rounded-full
+    py-[4px]
+    px-[10px]
+    text-[length:var(--badge-size)]
+    leading-[calc(var(--badge-size)+4px)]
+    font-extrabold
+    bg-[var(--accent-coral-tint)]
+    text-[var(--accent-coral)];
+}
+
+.sidebar-link-active{
+    @apply
+    bg-[var(--dark-soft)]
+    text-[#ffffff]
+    ring-[1px]
+    ring-inset
+    ring-[var(--dark-softer)];
+}
+
+.product-row{
+    @apply
+    flex
+    items-center
+    gap-[12px]
+    py-[14px]
+    px-[24px]
+    max-sm:px-[16px]
+    border-solid
+    border-[0px_0px_1px_0px]
+    border-[var(--line)]
+    last:border-[0px];
+}
+
+.primary-color{
+    @apply
+    text-[var(--primary)];
+}
+
+.muted-color{
+    @apply
+    text-[var(--muted)];
+}
+
+/* banner slider : every slide as tall as the tallest , so each banner's background fills the whole section
+   slick.css sets these as plain css , so they are plain css here too */
+#banner .slick-track{
+    @apply
+    flex;
+}
+
+#banner .slick-slide{
+    @apply
+    h-auto;
+}
+
+#banner .slick-slide > div,
+#banner .slick-slide > div > div{
+    @apply
+    h-[100%];
+}
+
+.ink-color{
+    @apply
+    text-[var(--ink)];
+}
+
+.regular-weight{
+    @apply
+    font-normal;
+}
+
+.input-icon{
+    @apply
+    pl-[40px];
+}
+
+.input-password{
+    @apply
+    pr-[60px];
+}
+
+/* a searchable list , its panel looks like the open select list (W20) */
+.search-select-input{
+    @apply
+    pr-[36px];
+}
+
+.search-select-input-filled{
+    @apply
+    pr-[56px];
+}
+
+.search-select-panel{
+    @apply
+    absolute
+    left-[0px]
+    z-[20]
+    mt-[6px]
+    w-[100%]
+    max-h-[280px]
+    overflow-y-auto
+    p-[6px]
+    flex
+    flex-col
+    rounded-[10px]
+    border-solid
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface)
+    shadow-[0px_12px_32px_rgba(21,24,35,0.12)]
+    [scrollbar-width:thin]
+    [scrollbar-color:var(--line-strong)_transparent];
+}
+
+/* the list opens above its field when there is no room below */
+.search-select-panel-up{
+    @apply
+    bottom-[100%]
+    mt-[0px]
+    mb-[6px];
+}
+
+.search-select-option{
+    @apply
+    w-[100%]
+    text-left
+    py-[10px]
+    px-[12px]
+    rounded-[8px]
+    text-[length:var(--input-size)]
+    leading-[calc(var(--input-size)+4px)]
+    text-[color:var(--ink)]
+    cursor-pointer;
+}
+
+.search-select-option-active{
+    @apply
+    bg-(color:--bg-soft);
+}
+
+.search-select-option-chosen{
+    @apply
+    font-bold
+    bg-(color:--ink)
+    text-[color:var(--surface)];
+}
+
+.input-action{
+    @apply
+    pr-[90px];
+}
+
+.btn-outline-sm{
+    @apply
+    py-[4px]
+    px-[16px];
+}
+
+.btn-outline-md{
+    @apply
+    py-[11px];
+}
+
+.search-pill{
+    @apply
+    py-2
+    px-[20px]
+    rounded-[30px];
+}
+
+.badge-icon{
+    @apply
+    text-[length:20px]
+    text-center
+    py-[10px];
+}
+
+.btn-center{
+    @apply
+    flex
+    mx-auto
+    gap-[10px];
+}
+
+/* the - and + beside a cart quantity */
+.qty-btn{
+    @apply
+    py-[10px]
+    px-[20px]
+    max-sm:px-[12px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    font-bold
+    text-[20px]
+    disabled:opacity-40;
+}
+
+/* the cart table , a header band and one row per product , rows fold to two lines below 1024px */
+.cart-table-head{
+    @apply
+    flex
+    max-lg:hidden
+    items-center
+    py-[14px]
+    px-[20px]
+    bg-(color:--tint)
+    text-[length:var(--eyebrow-size)]
+    leading-[calc(var(--eyebrow-size)+4px)]
+    font-bold
+    uppercase
+    tracking-[1px]
+    text-[color:var(--muted)];
+}
+
+.cart-table-row{
+    @apply
+    flex
+    cursor-pointer
+    hover:bg-(color:--tint)
+    transition-colors
+    flex-wrap
+    items-center
+    gap-y-[14px]
+    max-lg:gap-x-[16px]
+    py-[16px]
+    px-[20px]
+    max-sm:px-[14px]
+    border-t-[1px]
+    border-(color:--line)
+    even:bg-(color:--bg-soft);
+}
+
+.cart-table-img{
+    @apply
+    w-[30%]
+    max-w-[84px]
+    max-lg:max-w-[72px]
+    shrink-0
+    p-[6px]
+    rounded-[12px]
+    bg-(color:--surface)
+    border-[1px]
+    border-(color:--line);
+}
+
+.cart-table-qty{
+    @apply
+    inline-flex
+    items-center
+    gap-[4px]
+    rounded-[10px]
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface);
+}
+
+/* cart item text , one size for all of it , weight and color tell the lines apart */
+.cart-item-title {
+    @apply
+    text-[length:var(--cart-item-size)]
+    leading-[calc(var(--cart-item-size)+4px)]
+    font-bold
+    text-[color:var(--ink)]
+    font-satoshi;
+}
+
+.cart-item-price {
+    @apply
+    text-[length:var(--cart-price-size)]
+    leading-[calc(var(--cart-price-size)+4px)]
+    font-bold
+    text-[color:var(--ink)]
+    font-satoshi;
+}
+
+.cart-qty {
+    @apply
+    text-[length:var(--cart-qty-size)]
+    leading-[calc(var(--cart-qty-size)+4px)]
+    font-bold
+    text-[color:var(--ink)]
+    font-satoshi
+    py-[11px]
+    px-[18px];
+}
+
+/* the arrow that applies a promo code in the cart */
+.coupon-btn {
+    @apply
+    flex
+    py-[0px]
+    cursor-pointer
+    items-center
+    justify-center
+    rounded-[10px]
+    border-solid
+    border-[2px]
+    border-[#000000]
+    bg-(color:--surface)
+    px-[12px]
+    text-[length:22px]
+    leading-[26px]
+    text-[#000000]
+    [-webkit-text-stroke:1px]
+    hover:bg-(color:--summary-bg)
+    disabled:cursor-not-allowed
+    disabled:opacity-40;
+}
+
+/* cart summary text , same size as the cart items */
+.cart-row {
+    @apply
+    text-[length:var(--cart-summary-size)]
+    leading-[calc(var(--cart-summary-size)+4px)]
+    font-medium
+    text-[#000000]
+    font-helvetica;
+}
+
+.cart-summary-title {
+    @apply
+    text-[length:var(--cart-summary-title-size)]
+    leading-[calc(var(--cart-summary-title-size)+4px)]
+    font-bold
+    text-[#000000]
+    font-helvetica;
+}
+
+.promo-box {
+    @apply
+    flex
+    flex-col
+    gap-[16px]
+    rounded-[6px]
+    bg-(color:--surface)
+    p-[16px]
+    max-sm:p-[12px];
+}
+
+/* on the white checkout card the box needs an edge */
+.promo-box-line {
+    @apply
+    rounded-[16px]
+    border-solid
+    border-[1px]
+    border-(color:--line);
+}
+
+.cart-coupon-title {
+    @apply
+    flex
+    items-center
+    gap-[8px]
+    text-[length:var(--cart-summary-size)]
+    leading-[calc(var(--cart-summary-size)+4px)]
+    font-medium
+    text-[#000000]
+    font-helvetica;
+}
+
+.cart-total {
+    @apply
+    text-[length:var(--cart-total-size)]
+    leading-[calc(var(--cart-total-size)+4px)]
+    font-bold
+    text-[#000000]
+    font-helvetica
+    uppercase;
+}
+
+/* one line of the cart summary , a thin line under it */
+.cart-summary-row {
+    @apply
+    flex
+    py-[10px]
+    justify-between
+    items-center
+    gap-[12px]
+    border-solid
+    border-[0px_0px_1px_0px]
+    border-(color:--summary-line);
+}
+
+/* the total gets more room above it and the same line under it */
+.cart-total-row {
+    @apply
+    flex
+    pt-[24px]
+    pb-[16px]
+    justify-between
+    items-center
+    gap-[12px]
+    border-solid
+    border-[0px_0px_1px_0px]
+    border-(color:--summary-line);
+}
+
+/* the - and + in the checkout summary */
+.qty-btn-sm{
+    @apply
+    py-[6px]
+    px-[12px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    font-bold
+    disabled:opacity-40;
+}
+
+/* the - and + on a cart item , thin text like the number between them */
+.qty-btn-cart{
+    @apply
+    py-[8px]
+    px-[17px]
+    text-[length:var(--cart-qty-btn-size)]
+    leading-[calc(var(--cart-qty-btn-size)+4px)]
+    font-bold
+    text-[color:var(--ink)]
+    font-satoshi;
+}
+
+/* the reference minus is a short thick dash , so it is smaller , bolder and padded wider */
+.qty-btn-minus{
+    @apply
+    px-[20px]
+    text-[length:var(--qty-minus-size)]
+    font-black;
+}
+
+/* the category arrows on the home page */
+.arrow-btn{
+    @apply
+    cursor-pointer
+    disabled:cursor-not-allowed
+    disabled:opacity-40;
+}
+
+/* the header search box , its border lights up in the brand color */
+.input-search{
+    @apply
+    transition-colors
+    hover:border-(color:--primary)
+    focus-visible:border-(color:--primary)
+    focus-visible:ring-(color:--primary);
+}
+
+/* the header search error floats under the box , so the header keeps its height */
+.search-error-float{
+    @apply
+    absolute
+    top-full
+    left-[0px]
+    mt-[4px];
+}
+
+/* a product title in the search dropdown , it opens the product page */
+.search-result{
+    @apply
+    block
+    py-[10px]
+    px-[12px]
+    truncate
+    text-[length:var(--input-size)]
+    leading-[calc(var(--input-size)+4px)]
+    text-[color:var(--ink)]
+    rounded-[8px]
+    cursor-pointer;
+}
+
+/* the search icon inside the header search box */
+.input-icon-btn{
+    @apply
+    absolute
+    top-[50%]
+    right-[20px]
+    -translate-y-1/2
+    cursor-pointer
+    disabled:cursor-not-allowed
+    text-[20px]
+    text-[var(--muted)]
+    transition-colors
+    hover:text-[var(--ink)];
+}
+
+/* the show / hide eye inside a password box */
+.password-toggle{
+    @apply
+    absolute
+    top-[50%]
+    right-[12px]
+    -translate-y-1/2
+    cursor-pointer
+    disabled:cursor-not-allowed
+    text-[color:var(--muted)]
+    hover:opacity-50;
+}
+
+/* the clear x inside a search select */
+.search-select-clear{
+    @apply
+    inline-flex
+    p-[4px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    rounded-full
+    text-[var(--muted-soft)]
+    hover:text-[var(--ink)];
+}
+
+/* the header menu button , only shown on small screens */
+.menu-toggle{
+    @apply
+    hidden
+    cursor-pointer
+    disabled:cursor-not-allowed
+    justify-center
+    items-center
+    max-md:flex
+    max-md:absolute
+    max-md:right-0
+    max-md:top-[50%]
+    max-md:-translate-y-1/2
+    max-md:z-51
+    transition-opacity
+    hover:opacity-70;
+}
+
+/* the banner slider arrows , left or right is added where it is used */
+/* a payment logo in the footer */
+.payment-badge{
+    @apply
+    flex
+    p-1
+    cursor-pointer
+    disabled:cursor-not-allowed
+    justify-center
+    items-center
+    rounded-[5.38px]
+    border-[0.22px]
+    border-solid
+    border-[#D6DCE5]
+    bg-[#FFFFFF]
+    shadow-[0px_0.45px_4.48px_0px_#B7B7B714,0px_4.48px_8.96px_0px_#B7B7B714]
+    transition-opacity
+    duration-300
+    hover:opacity-70;
+}
+
+/* a small product image that opens it in the big view */
+.thumb-btn{
+    @apply
+    cursor-pointer
+    disabled:cursor-not-allowed
+    rounded-[24px]
+    border-[1px]
+    border-solid
+    border-transparent
+    bg-[var(--tint)]
+    hover:border-[var(--line-strong)];
+}
+
+/* the thumbnail showing in the big view */
+.thumb-btn-active{
+    @apply
+    border-[var(--ink)]
+    hover:border-[var(--ink)];
+}
+
+/* product page main image , a click opens it bigger */
+/* the arrows over the product image , the row lets clicks through to the zoom button between them */
+.image-arrows{
+    @apply
+    absolute
+    inset-0
+    flex
+    items-center
+    justify-between
+    px-[12px]
+    pointer-events-none;
+}
+
+.image-arrow{
+    @apply
+    inline-flex
+    items-center
+    justify-center
+    aspect-square
+    p-[8px]
+    rounded-full
+    border-0
+    bg-[rgba(255,255,255,0.45)]
+    backdrop-blur-[2px]
+    text-[length:var(--image-arrow-size)]
+    leading-[calc(var(--image-arrow-size)+4px)]
+    text-[color:var(--ink)]
+    opacity-70
+    pointer-events-auto
+    cursor-pointer
+    transition-opacity
+    duration-300
+    hover:opacity-100;
+}
+
+.zoom-btn{
+    @apply
+    cursor-pointer
+    rounded-[24px]
+    bg-[var(--tint)]
+    overflow-hidden;
+}
+
+/* account page side menu , one row per panel */
+.account-tab{
+    @apply
+    flex
+    py-[14px]
+    cursor-pointer
+    items-center
+    gap-[12px]
+    max-md:w-[33.33%]
+    max-sm:w-[50%]
+    border-solid
+    border-b-[1px]
+    border-[var(--line)]
+    bg-(color:--surface)
+    px-[20px]
+    text-[length:var(--label-size)]
+    leading-[calc(var(--label-size)+4px)]
+    font-medium
+    text-left
+    text-[color:var(--muted)]
+    hover:bg-(color:--bg-soft)
+    disabled:cursor-not-allowed;
+}
+
+.account-tab-active{
+    @apply
+    bg-(color:--ink)
+    text-[color:var(--surface)]
+    hover:bg-(color:--ink);
+}
+
+.account-tab-danger{
+    @apply
+    border-b-[0px]
+    text-[color:var(--status-cancel)];
+}
+
+/* the account page uses the warm palette of its reference */
+.account-page{
+    --bg-soft: #f9f8f6;
+    --ink: #292420;
+    --muted: #6c6761;
+    --muted-strong: #4a4540;
+    --muted-soft: #a39e98;
+    --line: #efebe6;
+    --tint: #f3f0ec;
+}
+
+/* account page type , the heading , panel titles , counts and row details */
+/* the serif page and section heading , my account , home sections , product , cart , checkout , filters */
+.serif-title{
+    @apply
+    text-[length:var(--serif-title-size)]
+    leading-[calc(var(--serif-title-size)+4px)]
+    font-playfair
+    font-[400]
+    text-[color:var(--ink)];
+}
+
+.panel-title{
+    @apply
+    text-[length:var(--panel-title-size)]
+    leading-[calc(var(--panel-title-size)+4px)]
+    font-playfair
+    font-[400]
+    text-[color:var(--ink)];
+}
+
+.stat-count{
+    @apply
+    text-[length:var(--stat-count-size)]
+    leading-[calc(var(--stat-count-size)+4px)]
+    font-playfair
+    font-[400]
+    text-[color:var(--ink)];
+}
+
+.stat-label{
+    @apply
+    text-[length:var(--stat-label-size)]
+    leading-[calc(var(--stat-label-size)+4px)]
+    font-medium
+    text-[color:var(--muted)];
+}
+
+.row-meta{
+    @apply
+    text-[length:var(--row-meta-size)]
+    leading-[calc(var(--row-meta-size)+4px)]
+    font-[400]
+    text-[color:var(--muted)];
+}
+
+/* order status on the account page , colour says where it is */
+.status-pill{
+    @apply
+    inline-flex
+    py-[4px]
+    items-center
+    rounded-full
+    bg-(color:--status-transit-tint)
+    px-[10px]
+    text-[length:var(--status-pill-size)]
+    leading-[calc(var(--status-pill-size)+4px)]
+    font-semibold
+    text-nowrap
+    text-[color:var(--status-transit)];
+}
+
+.status-pill-done{
+    @apply
+    bg-(color:--status-done-tint)
+    text-[color:var(--status-done)];
+}
+
+.status-pill-cancelled{
+    @apply
+    bg-(color:--status-cancel-tint)
+    text-[color:var(--status-cancel)];
+}
+
+/* profile tab , details in a row and the edit buttons in a footer */
+.profile-foot{
+    @apply
+    flex
+    justify-end
+    flex-wrap
+    gap-[10px]
+    py-[14px]
+    px-[24px]
+    max-sm:px-[16px]
+    border-solid
+    border-t-[1px]
+    border-(color:--line)
+    bg-(color:--bg-soft);
+}
+
+.profile-value{
+    @apply
+    text-[length:var(--card-title-size)]
+    leading-[calc(var(--card-title-size)+4px)]
+    font-semibold
+    text-[color:var(--ink)];
+}
+
+.profile-edit{
+    @apply
+    shrink-0
+    flex
+    items-center
+    gap-[6px]
+    py-[8px]
+    px-[14px]
+    cursor-pointer
+    rounded-full
+    border-solid
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface)
+    text-[length:var(--row-meta-size)]
+    leading-[calc(var(--row-meta-size)+4px)]
+    font-medium
+    text-[color:var(--ink)]
+    hover:bg-(color:--bg-soft)
+    disabled:cursor-not-allowed;
+}
+
+/* the account page sits a little inside the page width */
+.account-wrap{
+    @apply
+    w-[92%]
+    max-lg:w-[100%]
+    mx-auto;
+}
+
+/* the small link at the end of a panel heading */
+.panel-link{
+    @apply
+    shrink-0
+    cursor-pointer
+    border-0
+    bg-transparent
+    text-[length:var(--row-meta-size)]
+    leading-[calc(var(--row-meta-size)+4px)]
+    font-medium
+    text-[color:var(--muted-strong)]
+    underline
+    decoration-transparent
+    underline-offset-4
+    hover:decoration-current
+    transition-[text-decoration-color]
+    duration-300
+    disabled:cursor-not-allowed;
+}
+
+/* a panel link inside a clickable row , no underline , hovering the row darkens it and grows it a little */
+.panel-link-row{
+    @apply
+    inline-block
+    no-underline
+    transition-[color,scale]
+    duration-300
+    group-hover:text-[color:var(--ink)]
+    group-hover:scale-[1.05]
+    motion-reduce:group-hover:scale-100;
+}
+
+/* a table row's View link , it grows from its left edge and darkens when the row link is hovered */
+.panel-link-action{
+    @apply
+    inline-block
+    origin-left
+    cursor-pointer
+    text-[length:var(--row-meta-size)]
+    leading-[calc(var(--row-meta-size)+4px)]
+    font-medium
+    text-[color:var(--muted-strong)]
+    transition-[color,scale]
+    duration-300
+    group-hover:text-[color:var(--ink)]
+    group-hover:scale-[1.2]
+    motion-reduce:group-hover:scale-100;
+}
+
+/* a dashboard count , icon beside the number */
+.stat-card{
+    @apply
+    w-[24%]
+    max-xl:w-[49%]
+    flex
+    items-center
+    gap-[10px]
+    max-sm:gap-[8px]
+    py-[20px]
+    max-sm:py-[14px]
+    px-[12px]
+    max-sm:px-[10px];
+}
+
+/* the round icon above a dashboard count */
+.stat-icon{
+    @apply
+    flex
+    justify-center
+    items-center
+    p-[14px]
+    max-sm:p-[10px]
+    rounded-full
+    bg-(color:--bg-soft)
+    text-[color:var(--ink)];
+}
+
+/* one order in the account lists , thumbnail , id and date , status , total */
+.order-row{
+    @apply
+    flex
+    items-center
+    gap-[16px]
+    max-sm:gap-[12px]
+    py-[16px]
+    px-[24px]
+    max-sm:px-[16px]
+    cursor-pointer
+    border-solid
+    border-b-[1px]
+    border-[var(--line)]
+    last:border-b-[0px]
+    hover:bg-(color:--bg-soft)
+    transition-colors
+    duration-300;
+}
+
+/* the product page name and price , lighter than the page headings */
+.product-title{
+    @apply
+    text-[length:var(--product-title-size)]
+    leading-[calc(var(--product-title-size)+4px)]
+    font-semibold
+    text-[color:var(--ink)];
+}
+
+.product-price{
+    @apply
+    text-[length:var(--product-price-size)]
+    leading-[calc(var(--product-price-size)+4px)]
+    font-bold
+    text-[color:var(--ink)];
+}
+
+/* a fact row on the product page , label then value */
+.overview-label{
+    @apply
+    w-[22%]
+    max-sm:w-[30%]
+    shrink-0
+    text-[length:var(--label-size)]
+    leading-[calc(var(--label-size)+4px)]
+    font-medium
+    text-[color:var(--muted)];
+}
+
+.overview-value{
+    @apply
+    text-[length:var(--label-size)]
+    leading-[calc(var(--label-size)+4px)]
+    font-semibold
+    text-[color:var(--ink)];
+}
+
+/* product page tabs , on a phone the three share the row and their labels wrap */
+.detail-tabs{
+    @apply
+    flex
+    justify-center
+    max-sm:justify-between
+    gap-[36px]
+    max-lg:gap-[28px]
+    max-md:gap-[24px]
+    max-sm:gap-[12px]
+    px-[24px]
+    max-sm:px-[16px]
+    border-solid
+    border-b-[1px]
+    border-[var(--line)]
+    overflow-x-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden;
+}
+
+.detail-tab{
+    @apply
+    shrink-0
+    whitespace-nowrap
+    text-center
+    pt-[22px]
+    pb-[14px]
+    px-[0px]
+    border-0
+    border-b-[2px]
+    border-solid
+    border-transparent
+    bg-transparent
+    text-[length:var(--detail-tab-size)]
+    leading-[calc(var(--detail-tab-size)+4px)]
+    font-medium
+    text-[color:var(--muted)]
+    cursor-pointer
+    transition-colors
+    duration-300
+    hover:text-[color:var(--ink)];
+}
+
+.detail-tab-active{
+    @apply
+    border-[var(--ink)]
+    text-[color:var(--ink)];
+}
+
+/* additional information , a bordered table of label and value */
+.info-table{
+    @apply
+    flex
+    flex-col
+    rounded-[12px]
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    overflow-hidden;
+}
+
+.info-row{
+    @apply
+    flex
+    items-stretch
+    border-solid
+    border-b-[1px]
+    border-[var(--line)]
+    last:border-b-0;
+}
+
+.info-cell{
+    @apply
+    py-[14px]
+    px-[20px]
+    max-sm:py-[12px]
+    max-sm:px-[14px];
+}
+
+/* a star in the add review form , a click picks the rating */
+.star-pick{
+    @apply
+    p-[2px]
+    cursor-pointer
+    border-0
+    bg-transparent
+    text-[length:var(--star-pick-size)]
+    leading-[calc(var(--star-pick-size)+4px)]
+    text-[color:var(--tertiary)]
+    transition-opacity
+    duration-300
+    hover:opacity-70;
+}
+
+/* a star in the shipping experience card on a delivered order , bigger than the review form star */
+.shipping-star{
+    @apply
+    p-0
+    cursor-pointer
+    border-0
+    bg-transparent
+    text-[length:var(--shipping-star-size)]
+    leading-[calc(var(--shipping-star-size)+4px)]
+    text-[color:var(--tertiary)]
+    transition-opacity
+    duration-300
+    hover:opacity-70;
+}
+
+/* the close x of the testimonial window , a soft circle so it stands out on the white card */
+.modal-close{
+    @apply
+    flex
+    items-center
+    justify-center
+    w-[36px]
+    h-[36px]
+    rounded-full
+    border-0
+    bg-[var(--tint)]
+    text-[length:var(--modal-close-size)]
+    text-[color:var(--ink)]
+    cursor-pointer
+    transition-colors
+    duration-300
+    hover:bg-[var(--line-strong)];
+}
+
+/* the white boxes of the order page , a slight lift off the grey page */
+.soft-shadow{
+    @apply
+    shadow-[0px_2px_10px_rgba(21,24,35,0.06)];
+}
+
+/* a return card's header band , tinted by status so two returns of one order read apart */
+.return-band-live{
+    @apply
+    bg-[var(--status-transit-tint)];
+}
+
+.return-band-done{
+    @apply
+    bg-[var(--status-done-tint)];
+}
+
+.return-band-closed{
+    @apply
+    bg-[var(--line)];
+}
+
+/* an item in the return window , a picked one gets the ink border */
+.return-pick{
+    @apply
+    flex
+    items-center
+    gap-[12px]
+    py-[10px]
+    px-[12px]
+    rounded-[12px]
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    bg-[var(--surface)];
+}
+
+.return-pick-active{
+    @apply
+    border-[var(--ink)]
+    bg-[var(--bg-soft)];
+}
+
+/* a face in the testimonial window , the picked one is full size and the rest fade */
+.mood-pick{
+    @apply
+    p-[4px]
+    cursor-pointer
+    border-0
+    bg-transparent
+    text-[length:var(--mood-size)]
+    leading-[calc(var(--mood-size)+4px)]
+    opacity-40
+    grayscale
+    transition-all
+    duration-300
+    hover:opacity-100
+    hover:grayscale-0;
+}
+
+.mood-pick-active{
+    @apply
+    opacity-100
+    grayscale-0
+    scale-125;
+}
+
+.info-cell-label{
+    @apply
+    w-[30%]
+    max-sm:w-[38%]
+    bg-[var(--bg-soft)]
+    border-solid
+    border-r-[1px]
+    border-[var(--line)];
+}
+
+/* delivery facts beside the thumbnails , a line splits them */
+.delivery-panel{
+    @apply
+    w-[55%]
+    max-md:w-[100%]
+    pl-[12px]
+    max-md:pl-[0px]
+    max-md:pt-[20px]
+    border-solid
+    border-l-[1px]
+    max-md:border-l-[0px]
+    max-md:border-t-[1px]
+    border-[var(--line)];
+}
+
+/* the check text button beside the pincode box */
+.check-btn{
+    @apply
+    cursor-pointer
+    disabled:cursor-not-allowed
+    font-extrabold
+    text-[length:var(--btn-text-size)]
+    leading-[calc(var(--btn-text-size)+4px)]
+    text-[color:var(--tertiary)];
+}
+
+.special-card{
+    @apply
+    flex
+    flex-col
+    gap-[14px]
+    w-[31%]
+    max-lg:w-[47%]
+    max-md:w-[47%]
+    max-sm:w-[100%]
+    p-[12px]
+    max-sm:p-[10px]
+    rounded-[24px]
+    border-solid
+    border-[1px]
+    border-[var(--line)]
+    overflow-hidden;
+}
+
+/* a material 3 rich tooltip , hidden until its group is hovered or focused , 12px / 16px padding , 12px corners , 320px at most */
+.rich-tooltip{
+    @apply
+    absolute
+    top-full
+    left-0
+    z-[5]
+    mt-[4px]
+    w-max
+    max-w-[320px]
+    max-sm:max-w-[240px]
+    hidden
+    group-hover:flex
+    group-focus-within:flex
+    flex-col
+    gap-[2px]
+    py-[12px]
+    px-[16px]
+    rounded-[12px]
+    bg-(color:--surface)
+    shadow-[0px_1px_2px_rgba(21,24,35,0.3),0px_2px_6px_2px_rgba(21,24,35,0.15)];
+}
+
+/* the card heart , a plain icon in the ink colour , solid once saved */
+.wishlist-btn{
+    @apply
+    shrink-0
+    inline-flex
+    items-center
+    justify-center
+    p-[4px]
+    border-0
+    bg-transparent
+    text-[length:var(--card-heart-size)]
+    leading-[calc(var(--card-heart-size)+4px)]
+    text-(color:--ink)
+    cursor-pointer
+    transition-opacity
+    duration-300
+    hover:opacity-70
+    disabled:opacity-40
+    disabled:cursor-not-allowed;
+}
+
+/* the dotted line between two checkout steps , solid once the step before is done */
+.step-line{
+    @apply
+    flex-1
+    max-sm:mt-[11px]
+    border-0
+    border-t-[2px]
+    border-dotted
+    border-(color:--line-strong);
+}
+
+.step-line-done{
+    @apply
+    border-solid
+    border-(color:--ink);
+}
+
+/* a saved address card , checkout and the account page , the body picks it at checkout */
+.address-card{
+    @apply
+    w-[100%]
+    flex
+    flex-col
+    rounded-[16px]
+    border-solid
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface)
+    overflow-hidden
+    transition-colors
+    duration-300;
+}
+
+.address-card-body{
+    @apply
+    flex-1
+    flex
+    flex-col
+    items-start
+    gap-[12px]
+    pt-[20px]
+    px-[20px]
+    pb-[16px]
+    max-sm:pt-[16px]
+    max-sm:px-[16px]
+    border-0
+    bg-transparent
+    text-left;
+}
+
+.address-card-pick{
+    @apply
+    cursor-pointer
+    hover:bg-(color:--bg-soft);
+}
+
+.address-card-foot{
+    @apply
+    flex
+    flex-wrap
+    items-center
+    gap-[10px]
+    py-[12px]
+    px-[20px]
+    max-sm:px-[16px]
+    border-solid
+    border-t-[1px]
+    border-(color:--line);
+}
+
+/* edit , remove and set as default , small text buttons in the card foot */
+.address-action{
+    @apply
+    p-[0px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    disabled:opacity-40
+    border-0
+    bg-transparent
+    text-[length:var(--label-size)]
+    leading-[calc(var(--label-size)+4px)]
+    font-semibold
+    text-[color:var(--secondary)]
+    hover:underline;
+}
+
+/* the dashed add address card , first in every address list */
+.add-address-card{
+    @apply
+    w-[100%]
+    flex
+    flex-col
+    items-center
+    justify-center
+    gap-[8px]
+    py-[40px]
+    px-[20px]
+    cursor-pointer
+    disabled:cursor-not-allowed
+    disabled:opacity-40
+    rounded-[16px]
+    border-dashed
+    border-[2px]
+    border-(color:--line-strong)
+    bg-(color:--surface)
+    hover:bg-(color:--bg-soft)
+    transition-colors
+    duration-300;
+}
+
+.add-address-icon{
+    @apply
+    text-[length:var(--add-address-icon-size)]
+    leading-[calc(var(--add-address-icon-size)+4px)]
+    text-[color:var(--muted-soft)];
+}
+
+.address-card-active{
+    @apply
+    border-solid
+    border-(color:--ink)
+    bg-(color:--bg-soft);
+}
+
+/* the unread mark on the admin header bell , no number */
+.notify-dot{
+    @apply
+    absolute
+    top-[6px]
+    right-[8px]
+    min-w-[9px]
+    aspect-square
+    rounded-full
+    bg-(color:--secondary)
+    ring-[2px]
+    ring-(color:--surface);
+}
+
+/* the bell's dropdown , the bell sits at the right end of the admin header so it opens to the left */
+.notify-panel{
+    @apply
+    absolute
+    top-[48px]
+    right-[0px]
+    z-[60]
+    w-[500px]
+    max-sm:w-[300px]
+    flex
+    flex-col
+    overflow-hidden
+    rounded-[16px]
+    border-solid
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface)
+    shadow-[0px_16px_40px_rgba(21,24,35,0.24)]
+    text-[color:var(--ink)];
+}
+
+/* modifiers : index.css classes beat tailwind utilities , so a change to one is a class written after it */
+
+/* category tiles on the home page are tighter on phones */
+.category-btn{
+    @apply
+    max-sm:p-[5px]
+    max-[360px]:p-[2px];
+}
+
+/* the previous and next arrows beside the category title , smaller on phones so the title keeps its room */
+.category-arrows{
+    @apply
+    py-[var(--category-arrows-py)]
+    px-[var(--category-arrows-px)]
+    gap-[var(--category-arrows-gap)];
+}
+
+.arrow-icon{
+    @apply
+    px-[var(--category-arrow-icon-px)];
+}
+
+/* the footer's headings step down on phones , two link columns share a row there */
+.footer-title{
+    @apply
+    text-[length:var(--footer-title-size)]
+    leading-[calc(var(--footer-title-size)+4px)];
+}
+
+/* the tile's name , a long one such as Smartphones must not touch the border on a narrow tile */
+.category-label{
+    @apply
+    text-[length:var(--category-label-size)]
+    leading-[calc(var(--category-label-size)+4px)];
+}
+
+/* the header icon pill moves into the menu modal on tablets and phones */
+.header-pill{
+    @apply
+    max-md:hidden;
+}
+
+/* a product card price is one step smaller than the shop price on phones */
+.product-card-price{
+    @apply
+    text-[length:var(--product-card-price-size)]
+    leading-[calc(var(--product-card-price-size)+4px)];
+}
+
+/* the card's add to cart button keeps its label on one line on phones */
+.product-card-btn{
+    @apply
+    px-[var(--product-card-btn-px)];
+}
+
+/* the card's width in a row , 4 across on desktop , 3 on tablet , 2 below that , one on a phone , the skeleton uses it too */
+.product-card-size{
+    @apply
+    w-[calc((100%-60px)/4)]
+    max-lg:w-[calc((100%-40px)/3)]
+    max-md:w-[calc((100%-20px)/2)]
+    max-sm:mx-auto
+    max-sm:w-[70%]
+    max-[31.25rem]:w-[100%];
+}
+
+/* the product card image , a soft square inside the card's padding */
+.product-card-media{
+    @apply
+    relative
+    aspect-square
+    overflow-hidden
+    rounded-[16px]
+    bg-(color:--tint);
+}
+
+/* the product card footer , a line above , the heart left and the cart action right */
+.product-card-foot{
+    @apply
+    flex
+    flex-wrap
+    items-center
+    justify-between
+    gap-[10px]
+    max-xl:gap-[6px]
+    mt-auto
+    pt-[12px]
+    mx-[8px]
+    max-sm:mx-[4px]
+    border-solid
+    border-0
+    border-t-[1px]
+    border-(color:--line);
+}
+
+.trending-card{
+    @apply
+    flex
+    rounded-[14px]
+    py-[18px]
+    px-[22px]
+    max-lg:p-[16px]
+    font-montserrat
+    cursor-pointer;
+}
+
+.trending-eyebrow{
+    @apply
+    text-[length:var(--trending-eyebrow-size)]
+    leading-[calc(var(--trending-eyebrow-size)*1.2)]
+    font-[400]
+    text-[color:var(--trending-ink)]
+    transition-[font-size,line-height]
+    duration-500
+    ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+.trending-title{
+    @apply
+    text-[length:calc(var(--trending-title-size)*var(--title-scale,1))]
+    leading-[calc(var(--trending-title-size)*var(--title-scale,1)*1.2)]
+    font-extrabold
+    text-[color:var(--trending-title-ink)]
+    uppercase
+    wrap-anywhere
+    mt-[6px]
+    transition-[font-size,line-height]
+    duration-500
+    ease-[cubic-bezier(0.22,1,0.36,1)];
+}
+
+/* the open card swaps in its bigger sizes , the text grows as the card opens */
+.trending-card-open{
+    @apply
+    [--trending-eyebrow-size:var(--trending-eyebrow-open-size)]
+    [--trending-title-size:var(--trending-title-open-size)]
+    [--trending-title-gap:1px];
+}
+
+/* a name with a longer word than the column holds shrinks just enough to fit */
+.trending-title-90{
+    @apply
+    [--title-scale:0.9];
+}
+
+.trending-title-80{
+    @apply
+    [--title-scale:0.8];
+}
+
+.trending-title-70{
+    @apply
+    [--title-scale:0.7];
+}
+
+.trending-title-60{
+    @apply
+    [--title-scale:0.6];
+}
+
+.trending-title-50{
+    @apply
+    [--title-scale:0.5];
+}
+
+.trending-btn{
+    @apply
+    inline-flex
+    py-[8px]
+    cursor-pointer
+    items-center
+    gap-[12px]
+    rounded-[3px]
+    bg-[var(--trending-ink)]
+    px-[16px]
+    text-[length:var(--trending-btn-size)]
+    leading-[calc(var(--trending-btn-size)+3px)]
+    font-medium
+    text-[color:var(--surface)]
+    uppercase
+    whitespace-nowrap
+    mt-[var(--trending-btn-mt)]
+    hover:opacity-[0.85];
+}
+
+/* the arrow is a bit bigger than the text , like the reference button */
+.trending-btn-icon{
+    @apply
+    text-[length:calc(var(--trending-btn-size)*1.3)];
+}
+
+/* --trending-ink colors the eyebrow and the button of each tone */
+.trending-tone-1{
+    @apply
+    bg-[#EFEFEF]
+    [--trending-ink:#333333];
+}
+
+.trending-tone-2{
+    @apply
+    bg-[#D6EDFA]
+    [--trending-ink:#1A6E9A];
+}
+
+.trending-tone-3{
+    @apply
+    bg-[#FDF8C3]
+    [--trending-ink:#B59A0B];
+}
+
+.trending-tone-4{
+    @apply
+    bg-[#F2E7E4]
+    [--trending-ink:#9A6B2E];
+}
+
+.trending-tone-5{
+    @apply
+    bg-[#E4F1E8]
+    [--trending-ink:#2E9A47];
+}
+
+.trending-tone-6{
+    @apply
+    bg-[#FAE8E7]
+    [--trending-ink:#B3343A];
+}
+
+/* below 1240px the cards get narrower , so the text steps down with them */
+@media (max-width:1240px){
+    :root {
+        --trending-eyebrow-size: 13px;
+        --trending-eyebrow-open-size: 16px;
+        --trending-title-size: 27px;
+        --trending-title-open-size: 33px;
+        --trending-btn-mt: 24px;
+        --product-card-btn-px: 8px;
+    }
+}
+
+@media (max-width:1024px){
+    :root {
+        --card-heart-size: 18px;
+        --product-card-btn-px: 6px;
+        --serif-title-size: 28px;
+        --panel-title-size: 17px;
+        --detail-tab-size: 17px;
+        --stat-count-size: 22px;
+        --product-title-size: 28px;
+        --product-price-size: 28px;
+        --trending-eyebrow-open-size: 14px;
+        --trending-title-open-size: 28px;
+        --trending-btn-mt: 20px;
+        --h1-size: 30px;
+        --sale-heading-size: 44px;
+        --h1-size-md: 38px;
+        --h1-page-size: 30px;
+        --h2-size: 23px;
+        --h3-size: 17px;
+        --card-title-size: 15px;
+        --price-size: 19px;
+        --price-lg-size: 34px;
+        --price-was-size: 13px;
+        --price-save-size: 13px;
+        --btn-size: 14px;
+        --moving-link-size: 19px;
+        --btn-lg-size: 15px;
+        --btn-outline-size: 14px;
+        --chip-size: 14px;
+        --chip-active-size: 14px;
+        --btn-text-size: 13px;
+        --btn-icon-size: 19px;
+        --badge-pill-size: 12px;
+        --badge-count-size: 12px;
+        --tag-size: 12px;
+        --status-ok-size: 14px;
+        --label-size: 13px;
+        --rating-size: 12px;
+        --price-off-size: 15px;
+        --size-title-size: 19px;
+        --size-btn-size: 19px;
+        --breadcrumb-size: 13px;
+
+        --btn-px: 18px;
+        --btn-py: 11px;
+        --btn-lg-py: 14px;
+        --btn-outline-px: 14px;
+        --btn-new-px: 40px;
+        --btn-new-py: 14px;
+        --h1-big: 52px;
+        --hero-watch-width: 75%;
+    }
+}
+
+@media (max-width:767px){
+    :root {
+        --serif-title-size: 26px;
+        --panel-title-size: 16px;
+        --detail-tab-size: 16px;
+        --stat-count-size: 20px;
+        --product-title-size: 24px;
+        --product-price-size: 26px;
+        --order-heading-size: 18px;
+        --order-count-size: 18px;
+        --trending-eyebrow-open-size: 16px;
+        --trending-title-open-size: 34px;
+        --trending-btn-mt: 24px;
+        --review-avatar-icon-size:48px;
+        --cart-item-size: 13px;
+        --cart-crumb-size: 12px;
+        --cart-price-size: 13px;
+        --qty-minus-size: 15px;
+        --cart-qty-size: 15px;
+        --cart-qty-btn-size: 20px;
+        --cart-total-size: 16px;
+        --cart-summary-size: 14px;
+        --cart-summary-title-size: 15px;
+        --coupon-input-size: 13px;
+        --h1-size: 28px;
+        --sale-heading-size: 40px;
+        --showcase-title-size: 24px;
+        --showcase-big-title-size: 40px;
+        --h1-page-size: 28px;
+        --h2-size: 22px;
+        --h3-size: 16px;
+        --eyebrow-size: 11px;
+        --text-muted-sm-size: 13px;
+        --price-size: 18px;
+        --price-lg-size: 32px;
+        --btn-icon-size: 18px;
+        --badge-size: 11px;
+        --moving-link-size: 18px;
+        --price-off-size: 14px;
+        --size-title-size: 18px;
+        --size-btn-size: 18px;
+
+        --btn-px: 16px;
+        --btn-py: 10px;
+        --btn-lg-py: 12px;
+        --btn-outline-px: 12px;
+        --btn-icon-py: 7px;
+        --btn-new-px: 20px;
+        --btn-new-py: 10px;
+        --h1-big: 40px;
+        --hero-watch-width: 80%;
+    }
+}
+
+@media (max-width:590px){
+    :root {
+        --category-label-size: 12px;
+        --category-arrows-py: 8px;
+        --category-arrows-px: 8px;
+        --category-arrows-gap: 6px;
+        --category-arrow-icon-px: 8px;
+        --footer-title-size: 18px;
+        --serif-title-size: 24px;
+        --panel-title-size: 16px;
+        --detail-tab-size: 14px;
+        --stat-count-size: 20px;
+        --stat-label-size: 12px;
+        --row-meta-size: 12px;
+        --product-title-size: 22px;
+        --product-price-size: 24px;
+        --trending-eyebrow-open-size: 15px;
+        --trending-title-open-size: 28px;
+        --trending-btn-mt: 20px;
+        --product-card-price-size: 16px;
+        --product-card-btn-px: 12px;
+        --h1-size: 26px;
+        --sale-heading-size: 32px;
+        --h1-page-size: 26px;
+        --h2-size: 20px;
+        --h3-size: 15px;
+        --text-muted-sm-size: 12px;
+        --card-title-size: 14px;
+        --price-size: 17px;
+        --price-lg-size: 28px;
+        --price-was-size: 12px;
+        --price-save-size: 12px;
+        --btn-size: 13px;
+        --moving-link-size: 16px;
+        --btn-lg-size: 14px;
+        --btn-outline-size: 13px;
+        --chip-size: 13px;
+        --chip-active-size: 13px;
+        --btn-text-size: 12px;
+        --btn-icon-size: 17px;
+        --badge-pill-size: 11px;
+        --badge-count-size: 11px;
+        --tag-size: 11px;
+        --status-ok-size: 13px;
+        --label-size: 12px;
+        --rating-size: 11px;
+        --price-off-size: 12px;
+        --size-title-size: 16px;
+        --size-btn-size: 16px;
+        --breadcrumb-size: 12px;
+
+        --btn-px: 14px;
+        --btn-py: 9px;
+        --btn-lg-py: 11px;
+        --btn-icon-py: 6px;
+        --btn-new-px: 16px;
+        --btn-new-py: 8px;
+        --h1-big: 28px;
+    }
+}
+
+@media (max-width:590px){
+    :root{
+        --order-heading-size: 17px;
+        --order-count-size: 17px;
+        --order-id-size: 15px;
+        --order-brand-size: 13px;
+        --order-title-size: 13px;
+        --order-price-size: 15px;
+        --order-vat-size: 12px;
+        --order-details-size: 13px;
+        --order-details-total-size: 15px;
+        --h1-big:27px;
+        --hero-watch-width:50%;
+        --review-name-size:18px;
+        --review-avatar-icon-size:42px;
+    }
+}
+
+/* the watch box grows as the title stops shrinking , so its share steps up as the row narrows */
+@media (max-width:520px){
+    :root{
+        --hero-watch-width:65%;
+    }
+}
+
+@media (max-width:470px){
+    :root{
+        --hero-watch-width:85%;
+    }
+}
+
+@media (max-width:430px){
+    :root{
+        --hero-watch-width:100%;
+        --trending-eyebrow-open-size: 14px;
+        --trending-title-open-size: 24px;
+        --trending-btn-mt: 16px;
+        --detail-tab-size: 13px;
+    }
+}
+
+/* the smallest phones , a long tile name such as Smartphones gets a smaller size */
+@media (max-width:360px){
+    :root{
+        --category-label-size: 11px;
+    }
+}
+

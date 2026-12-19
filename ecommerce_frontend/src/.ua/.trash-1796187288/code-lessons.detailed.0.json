@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-02T00:00:00.000Z",
+  "files": {
+    "main.tsx": {
+      "overview": "The entry point of the storefront. It loads the global stylesheets (including the AOS animation CSS) and mounts the App component into the #root element, wrapped in StrictMode, the Redux Provider and BrowserRouter. This is Step 1 of the tour: every other file runs inside these three wrappers.",
+      "sections": [
+        {
+          "title": "Imports and global CSS",
+          "lineRange": [1, 8],
+          "explanation": "Besides the React and routing imports, two side-effect imports bring in `aos/dist/aos.css` and the project's `index.css`. Importing CSS here means it is bundled once and applies to the whole app. The single Redux `store` instance is imported from `store/store.ts`, so creating the store (and its auth-refresh wiring) happens as soon as this module loads.",
+          "tourOrder": 1
+        },
+        {
+          "title": "Mounting the provider tree",
+          "lineRange": [10, 18],
+          "explanation": "`createRoot(...).render()` is the React 18+/19 mounting API. The non-null assertion `!` tells TypeScript the `#root` element always exists in `index.html`. The nesting order matters: `Provider` sits outside `BrowserRouter`, so both routing and any component can read Redux state through context. `StrictMode` double-invokes effects in development to surface side-effect bugs.",
+          "tourOrder": 1
+        }
+      ]
+    },
+    "App.tsx": {
+      "overview": "The root component and route table. It initialises AOS scroll animations, resets the scroll position on navigation, mounts the global toast container, and declares every React Router route. Storefront routes nest under AppLayout (with a UserRoute guard for cart, orders and checkout) while admin routes nest under the ProtectedRoute guard. This is the core of tour Step 2 and wires in the guards from Step 3.",
+      "sections": [
+        {
+          "title": "Imports of pages and guards",
+          "lineRange": [1, 23],
+          "explanation": "Every page component is imported eagerly, so there is no route-level code splitting. Pages use named exports (`{Home}`, `{Cart}`...), which keeps import names consistent with component names. The layout and both guard components are imported here because the route tree is the only place they are used.",
+          "tourOrder": 2
+        },
+        {
+          "title": "ScrollToTop helper",
+          "lineRange": [25, 35],
+          "explanation": "A render-nothing component that scrolls the window to the top whenever `pathname` changes. It skips the scroll when the URL has a `hash`, so anchor links can still jump to a section. Note that `hash` is read but not listed in the effect's dependency array, so the effect only reruns on path changes.",
+          "tourOrder": 2
+        },
+        {
+          "title": "AOS init and refresh",
+          "lineRange": [37, 48],
+          "explanation": "`AOS.init()` runs once on mount for the whole app. Because client-side navigation swaps in new `data-aos` elements without a page reload, a second effect calls `AOS.refresh()` every time `pathname` changes so AOS re-measures element positions.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Storefront routes",
+          "lineRange": [50, 67],
+          "explanation": "A pathless `<Route element={<AppLayout/>}>` wraps all storefront pages so they share the Header and Footer. Inside it, another pathless route uses `<UserRoute/>` as a guard: `/cart`, `/order` and `/checkout` only render when the user has an access token. `Toaster` is mounted once here so any component can call `toast()`.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Admin routes",
+          "lineRange": [69, 84],
+          "explanation": "`/admin/login` sits outside every guard so an admin can actually sign in. All other admin pages nest under `<ProtectedRoute/>`, which itself renders `AdminLayout` (with the sidebar) when the user is an admin. That is why `AdminLayout` is not referenced directly in this file.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "layout/AppLayout.tsx": {
+      "overview": "The storefront shell. It renders the Header at the top, the Footer at the bottom and an Outlet in between where the matched child route appears. App.tsx uses it as the element of a pathless parent route, as described in tour Step 2.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 3],
+          "explanation": "`Outlet` comes from `react-router` and marks where nested route content renders. Header and Footer are the shared navigation components for every customer page.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Layout markup",
+          "lineRange": [5, 19],
+          "explanation": "A column flexbox with `min-h-screen` plus `flex-1` on `<main>` is the classic sticky-footer pattern: the main area grows to fill spare space, so the Footer stays at the bottom even on short pages. Because the chrome lives here, individual pages never import Header or Footer themselves.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "layout/AdminLayout.tsx": {
+      "overview": "The admin panel shell. It places the AdminSidebar beside a main content area that renders the current admin page through an Outlet. It is not referenced from App.tsx directly; ProtectedRoute renders it after confirming the user is an admin (tour Steps 2 and 3).",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 2],
+          "explanation": "Only the router `Outlet` and the admin sidebar are needed; the admin panel deliberately has no storefront Header or Footer.",
+          "tourOrder": 2
+        },
+        {
+          "title": "Sidebar and content area",
+          "lineRange": [4, 17],
+          "explanation": "The wrapper is a row flexbox that switches to a column below the `lg` breakpoint (`max-lg:flex-col`), so the sidebar stacks above content on small screens. `min-w-0` lets the flex child shrink instead of overflowing, and `overflow-x-clip` stops AOS slide-in animations from passing over the sidebar, as the inline comment explains. The background uses the `--bg-soft` CSS token from the global stylesheet.",
+          "tourOrder": 2
+        }
+      ]
+    },
+    "utils/UserRoute.tsx": {
+      "overview": "A route guard for signed-in customers. It protects cart, orders and checkout: without an access token in the Redux auth slice it shows a single toast and redirects to /login, passing the original path so login can send the user back. Covered in tour Step 3.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 5],
+          "explanation": "`RootState` is imported with `import type`, so it is erased at build time and creates no runtime dependency on the store module. `Navigate` and `Outlet` provide the redirect and pass-through behaviour.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Reading auth and location",
+          "lineRange": [7, 10],
+          "explanation": "The guard selects the whole `auth` slice and reads `pathname` and `search` from the current location. Keeping both lets the redirect remember query strings as well as the path.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Toast side effect",
+          "lineRange": [12, 16],
+          "explanation": "The error toast is fired from `useEffect` rather than during render, because rendering must stay free of side effects. Passing `{id:'user-route'}` deduplicates the toast, which matters under StrictMode where effects run twice in development.",
+          "tourOrder": 3
+        },
+        {
+          "title": "Redirect or render children",
+          "lineRange": [18, 27],
+          "explanation": "Without a token the guard returns `<Navigate replace>` to `/login`, putting `{from: pathname + search}` in router state; `replace` avoids leaving the protected URL in history so Back does not loop. With a token it renders `<Outlet/>`, letting the nested cart, order or checkout route appear.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "utils/ProtectedRoute.tsx": {
+      "overview": "The admin route guard. It reads the auth slice and only renders AdminLayout when `isAdmin` is true; otherwise it redirects to /admin/login. Only the admin login flow sets isAdmin, so a normal shop login cannot reach the admin pages from the client side. Covered in tour Step 3.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 4],
+          "explanation": "Unlike UserRoute, this guard imports `AdminLayout` directly, because it renders the admin shell itself instead of a bare Outlet.",
+          "tourOrder": 3
+        },
+        {
+          "title": "isAdmin check and layout",
+          "lineRange": [6, 19],
+          "explanation": "If `auth.isAdmin` is falsy the user is sent to `/admin/login`. Otherwise it renders `AdminLayout`, whose own `<Outlet/>` shows the matched admin page, so the guard doubles as the layout route. This is a UI-level check only; the backend still has to authorise admin requests via the bearer token.",
+          "tourOrder": 3
+        }
+      ]
+    },
+    "interfaces/types.ts": {
+      "overview": "The single module that holds every TypeScript type in the project: auth and tokens, cart, orders, products, categories, banners, reviews, Redux slice states, API request bodies, form errors and component props. Keeping them together gives every layer the same vocabulary, which is why it is the most depended-on file and the subject of tour Step 4.",
+      "sections": [
+        {
+          "title": "Auth type",
+          "lineRange": [1, 11],
+          "explanation": "`Auth` is the shape of the Redux auth slice and of the user saved in localStorage. Tokens, `role` and `isAdmin` are optional because a logged-out user has only empty strings. The only runtime-looking import is `ReactNode`, used later for component props.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Cart types",
+          "lineRange": [13, 37],
+          "explanation": "`Cart` is one cart row as the backend returns it, with live `price` and `stock`. `CartState` follows the shared `{items, loading, error}` slice shape, and `CartItemBody`/`CartQuantityBody` are the exact request bodies the cart endpoints accept.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Order and checkout types",
+          "lineRange": [39, 141],
+          "explanation": "String-literal unions such as `OrderStatus` and `PaymentMethod` restrict values at compile time. `OrderItem` copies title, image and price at purchase time, and several fields are optional to tolerate older orders (`landmark`, `state`, `paymentMethod`). `AdminOrder` extends `Order` with an intersection type to add the possibly-null `user`. `CheckoutErrors`/`CheckoutField` and `CardErrors`/`CardField` pair an error map with a union of field names for form validation.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Product and UI prop types",
+          "lineRange": [143, 241],
+          "explanation": "`Product` is the light list shape while `ProductExtra` holds detail-page fields; `category` can be `null` when the referenced category was deleted. `ProductQuery` drives the search-or-category thunk. This range also includes prop types for shared components (`CategoryButtonProps`, `LogoProps`, `AdminPageHeaderProps` with a `ReactNode` action slot) and admin login form errors.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Auth API bodies and handlers",
+          "lineRange": [243, 269],
+          "explanation": "`LoginBody`, `RegisterBody` and `LogoutBody` are request payloads for the auth endpoints. `TokenPair` and `AuthHandlers` define the contract between the store and the API client: the client only knows these four callbacks, which lets it refresh tokens without importing the store.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Admin product types",
+          "lineRange": [271, 384],
+          "explanation": "`AdminProduct` mirrors every saved field except reviews, with many optional fields for older documents. `ProductBody` is the create/update payload (category as an `_id`, optional `weight` and `dimensions`), and `ProductErrors`/`ProductField` back the product form validation. `NewImage` holds a picked file plus its blob preview URL until it is uploaded to Cloudinary on save.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Category and banner types",
+          "lineRange": [386, 503],
+          "explanation": "`Category` carries a computed `productCount`, and `TrendingCategory` an `orderCount`. `CategoryState` extends the usual slice shape with separate `trending` and `trendingLoading` fields. Banner types cover the entity, modal props, `BannerTextTheme` colour set, the react-slick arrow props, the slice state, request body and form errors.",
+          "tourOrder": 4
+        },
+        {
+          "title": "Review types",
+          "lineRange": [505, 546],
+          "explanation": "`ReviewStatus` is a union for moderation states; `AdminReview.status` is optional because older reviews have none and count as approved. `ReviewBody` is what a customer posts, and `ReviewErrors`/`ReviewField` plus `AddReviewModalProps` support the review form.",
+          "tourOrder": 4
+        }
+      ]
+    },
+    "store/store.ts": {
+      "overview": "Creates the single Redux store from all feature slices, connects the API client's token-refresh callbacks, and persists the auth slice to localStorage whenever it changes. It also exports the RootState and AppDispatch types used across the app. This is the centre of tour Step 5 and connects to the HTTP layer in Step 6.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 12],
+          "explanation": "Each feature slice's default export is its reducer. The named imports `updateTokens` and `clearUser` and the `setupAuthRefresh` function are needed for the auth wiring below. The store imports the API client, never the other way round, which avoids a circular import.",
+          "tourOrder": 5
+        },
+        {
+          "title": "configureStore",
+          "lineRange": [14, 26],
+          "explanation": "`configureStore` combines nine slice reducers under keys like `product`, `cart` and `auth`; those keys become the top-level fields of `RootState`. Redux Toolkit adds the thunk middleware and dev checks by default, so no custom middleware is configured.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Auth refresh wiring",
+          "lineRange": [28, 39],
+          "explanation": "`setupAuthRefresh` hands the API client four callbacks that read tokens from current state, dispatch `updateTokens` after a refresh, and sign out. `signOut` clears the user and does a full `window.location.assign` to the admin or customer login page depending on the current path, which also resets all in-memory state.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Persisting auth to localStorage",
+          "lineRange": [41, 54],
+          "explanation": "`store.subscribe` runs after every dispatch, so the code compares the `auth` reference to the last one and only writes when it changed; Immer produces a new object only on real changes, making this cheap. The password is blanked before saving, and the empty `catch` ignores storage failures such as private mode or quota errors.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Exported types",
+          "lineRange": [56, 57],
+          "explanation": "`RootState` and `AppDispatch` are derived from the store itself, so they stay correct automatically when slices are added. Components use `RootState` in `useSelector` callbacks, as the route guards do.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "store/slice/auth/authSlice.ts": {
+      "overview": "The auth slice holds the current user and tokens. It restores the user from localStorage on startup and exposes three reducers: addUser after login, clearUser on logout, and updateTokens after a token refresh. Route guards read it and store.ts persists it, as described in tour Step 5.",
+      "sections": [
+        {
+          "title": "Loading the saved user",
+          "lineRange": [1, 13],
+          "explanation": "`loadUser` spreads the parsed localStorage value over empty defaults, so missing fields always get a value. If nothing is stored, `JSON.parse('')` throws and the `catch` returns the logged-out default, which handles both empty and corrupt storage. The result becomes `initialState` at module load.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Reducers",
+          "lineRange": [15, 30],
+          "explanation": "`addUser` and `clearUser` return a whole new state object, replacing the slice entirely, which is allowed alongside Immer's draft mutation. `updateTokens` instead mutates the draft to change only the two token fields, keeping username and isAdmin intact. The `_state` prefix marks an unused parameter.",
+          "tourOrder": 5
+        },
+        {
+          "title": "Exports",
+          "lineRange": [32, 33],
+          "explanation": "`createSlice` generates action creators that match the reducer names; they are exported by name and the reducer is the default export, which `store.ts` imports as `authReducer`.",
+          "tourOrder": 5
+        }
+      ]
+    },
+    "helpers/url_helper.ts": {
+      "overview": "A constants module for network addresses: the backend base URL, the REST path segments for each resource, and the Cloudinary upload URL, preset, folder and image transformation strings. api_client.ts and backend_helper.ts build every request from these values (tour Step 6).",
+      "sections": [
+        {
+          "title": "Backend base URL and paths",
+          "lineRange": [1, 10],
+          "explanation": "`API_BASE_URL` is a localhost fallback; api_client.ts prefers `VITE_BACKEND_URL` when it is set. The resource names are plain path segments without slashes, and backend_helper.ts prefixes them with `/` when building endpoints.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Cloudinary settings",
+          "lineRange": [12, 19],
+          "explanation": "Images are uploaded directly from the browser with an unsigned preset, so the cloud name and preset come from `import.meta.env` Vite variables rather than being hard-coded. The two crop strings are Cloudinary transformation parameters: a 600px square for product cards and a 900px 16:10 cover, both with `g_auto` subject-aware cropping and automatic format and quality.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "helpers/api_client.ts": {
+      "overview": "Wraps axios for all backend traffic. It creates a configured instance, unwraps response bodies, and transparently refreshes an expired access token on a 401 using callbacks that store.ts registers. It also exposes thin get/post/put/del helpers and a separate Cloudinary upload client. This is the HTTP core of tour Step 6.",
+      "sections": [
+        {
+          "title": "Axios instance",
+          "lineRange": [1, 14],
+          "explanation": "The base URL comes from `VITE_BACKEND_URL` with `API_BASE_URL` as a fallback, and JSON is the default content type. Types are imported with `import type`, so they add nothing to the bundle.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Registering auth handlers",
+          "lineRange": [16, 22],
+          "explanation": "Module-level variables hold the handlers and an in-flight refresh promise. The store calls `setupAuthRefresh` after it is created, which is a dependency-injection trick: this file never imports the store, avoiding a circular import between store.ts and api_client.ts.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Single-flight token refresh",
+          "lineRange": [24, 39],
+          "explanation": "Because a refresh token is single-use, concurrent 401s must not each call `/auth/refresh`. The first caller stores the promise in `refreshing` and later callers reuse it; `.finally` clears it afterwards. Since the response interceptor already returns `response.data`, `body.data.accessToken` reads the backend's own `data` envelope.",
+          "tourOrder": 6
+        },
+        {
+          "title": "401 response interceptor",
+          "lineRange": [41, 68],
+          "explanation": "On success the interceptor returns `response.data`, so callers never see the axios wrapper. On error it only retries when the status is 401, the request was not already retried (`_retry`), it is not an auth endpoint, and a refresh token exists. If another request already renewed the token (current token differs from the one used), it reuses that token instead of refreshing again. Only a 401 from the refresh call signs the user out; a network error just rejects the original request.",
+          "tourOrder": 6
+        },
+        {
+          "title": "HTTP verb helpers",
+          "lineRange": [70, 94],
+          "explanation": "`get`, `post`, `put` and `del` are thin wrappers over the instance that accept an optional `AxiosRequestConfig`, used for headers and query params. `del` avoids the reserved word `delete`. Because of the interceptor, they resolve to the response body rather than the full axios response.",
+          "tourOrder": 6
+        },
+        {
+          "title": "Cloudinary upload client",
+          "lineRange": [96, 109],
+          "explanation": "Uploads use a separate axios instance so they never get backend tokens or the refresh logic. No JSON content type is set, letting axios add the multipart boundary for `FormData` itself. Its interceptor also unwraps `response.data`.",
+          "tourOrder": 6
+        }
+      ]
+    },
+    "helpers/backend_helper.ts": {
+      "overview": "Maps every backend REST endpoint to a small typed function: products, categories, banners, reviews, cart, orders, users, auth and the Cloudinary image upload. Pages and thunks call these instead of using axios directly, so the API surface is defined in one place using the request-body types from interfaces/types.ts. This is tour Step 7.",
+      "sections": [
+        {
+          "title": "Imports",
+          "lineRange": [1, 3],
+          "explanation": "The verb helpers come from api_client.ts and all URL constants are imported as a namespace (`url.PRODUCT`, ...). Only the request-body types are imported; response types are not declared, so callers type responses themselves.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Product endpoints",
+          "lineRange": [5, 12],
+          "explanation": "Category names are passed through `encodeURIComponent` because they appear in the path, while search terms go through axios `params`. `getAdminProducts` asks the `/product/select` endpoint for an explicit field list. Write operations take a `token` and add an `Authorization: Bearer` header per call, rather than relying on a global default header.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Category, banner and review endpoints",
+          "lineRange": [14, 30],
+          "explanation": "Public reads (`getCategories`, `getTrendingCategories`, `getBanners`) send no token, while admin writes do. Reviews differ: even listing them (`getReviews`) requires a token, and moderation uses a dedicated `/:id/status` route with a `ReviewStatusBody`.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cart, order and user endpoints",
+          "lineRange": [32, 46],
+          "explanation": "All of these are user- or admin-scoped and require a token. Cart items are addressed by `productId` under `/cart/items`. Orders split into `getOrders` for the current user and `getAllOrders` for admins, with separate `status` and `cancel` PUT routes.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Auth endpoints",
+          "lineRange": [48, 52],
+          "explanation": "Login, register, logout and admin login send no bearer token. Their paths start with `/auth/`, which api_client.ts uses to skip the refresh-on-401 logic, so a wrong password is reported instead of triggering a refresh.",
+          "tourOrder": 7
+        },
+        {
+          "title": "Cloudinary image upload",
+          "lineRange": [54, 61],
+          "explanation": "`uploadImage` builds a `FormData` with the file, the unsigned upload preset and the target folder, posts it via the separate upload client, and resolves to `secure_url`. The returned HTTPS URL is what gets saved on products, categories and banners in the backend.",
+          "tourOrder": 7
+        }
+      ]
+    }
+  }
+}

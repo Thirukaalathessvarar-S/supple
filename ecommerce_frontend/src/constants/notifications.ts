@@ -1,0 +1,3 @@
+export const NOTIFICATION_PAGE_SIZE = 20;
+export const NOTIFICATION_LATEST = 2;
+export const SHOPPER_NOTIFICATION_PAGE_SIZE = 20;

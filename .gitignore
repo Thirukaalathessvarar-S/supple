@@ -1,0 +1,36 @@
+# secrets - never commit real env files (the .example one is allowed)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# dependencies and build output
+node_modules/
+dist/
+dist-ssr/
+build/
+coverage/
+*.tsbuildinfo
+
+# logs
+logs/
+*.log
+
+# editor / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# local archives and tool folders
+*.zip
+.playwright-mcp/
+.claude/
+.github/modernize/
+skills-lock.json
+
+# not for GitHub
+ecommerce_backend/backups/
+docs/

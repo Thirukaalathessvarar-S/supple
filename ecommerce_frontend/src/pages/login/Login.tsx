@@ -1,0 +1,31 @@
+import {useState} from 'react'
+import {useLocation} from 'react-router'
+import {LoginForm} from './LoginForm.tsx'
+import {RegisterForm} from './RegisterForm.tsx'
+
+export function Login(){
+    const [authentication , setAuthentication] = useState<string>('login');
+    const location = useLocation();
+    const from = location.state?.from ?? '/';      // checkout sends its own path , so the user goes back there
+
+    return(
+        <>
+        <section id="login" className="bg-[#F5F6FA] pb-[120px] pt-[40px] max-lg:pb-[90px] max-sm:pb-[60px]">
+            <div data-aos="fade-up" data-aos-once={true} data-aos-duration={1300} className="w-[40%] max-lg:w-[70%] max-md:w-[90%] mx-auto flex flex-col justify-center">
+                <div className="flex items-center justify-center gap-[5px] p-[5px] bg-[var(--tint)] rounded-[12px] w-fit mx-auto">
+                    <label className="cursor-pointer">
+                        <input onChange={()=>setAuthentication('login')} type="radio" name="authenticate" value="login" defaultChecked className="peer sr-only"></input>
+                        <span className="block px-[24px] py-[10px] rounded-[8px] font-bold text-[15px] text-[var(--muted)] peer-checked:bg-[var(--surface)] peer-checked:text-[var(--ink)]">Login</span>
+                    </label>
+                    <label className="cursor-pointer">
+                        <input type="radio" onChange={()=>setAuthentication('register')} name="authenticate" value="signup" className="peer sr-only"></input>
+                        <span className="block px-[24px] py-[10px] rounded-[8px] font-bold text-[15px] text-[var(--muted)] peer-checked:bg-[var(--surface)] peer-checked:text-[var(--ink)]">Sign up</span>
+                    </label>
+                </div>
+
+                {authentication==='login' ? <LoginForm from={from}></LoginForm> : <RegisterForm from={from}></RegisterForm>}
+            </div>
+        </section>
+        </>
+    )
+}
