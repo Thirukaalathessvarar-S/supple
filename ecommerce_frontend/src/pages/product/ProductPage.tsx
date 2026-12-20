@@ -1,4 +1,4 @@
-import {useParams} from 'react-router'
+import {useParams , useNavigate} from 'react-router'
 import {useEffect , useRef , useState} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import type {RootState , AppDispatch} from '../../store/store.ts'
@@ -17,18 +17,26 @@ import usePageTitle from '../../hooks/UsePageTitle.ts'
 const emptyExtra: ProductExtra = {tags:[] , stock:0 , warrantyInformation:'' , shippingInformation:'' , reviews:[] , description:'' , returnPolicy:'' , sku:'' , weight:0 , dimensions:{width:'' , height:'' , depth:''}};
 
 export function ProductPage(){
+    // the address holds the readable slug , or the id on links made before slugs
     const {id} = useParams();
     const dispatch = useDispatch<AppDispatch>();
-    const storeItem = useSelector((state:RootState)=>state.product.items.find((item)=>item._id===id));
+    const navigate = useNavigate();
+    const storeItem = useSelector((state:RootState)=>state.product.items.find((item)=>item._id===id || (item.slug!==undefined && item.slug===id)));
     const detail = useSelector((state:RootState)=>state.productDetail);
     const reconnects = useSelector((state:RootState)=>state.shopperNotification.reconnects);
     const openedReconnects = useRef<number>(reconnects);
     const detailsRef = useRef<HTMLElement | null>(null);
     const [quantity , setQuantity] = useState<number>(1);
     const [pickedTab , setPickedTab] = useState<DetailTab | null>(null);
+    // the slug the page just moved to from an id link , that product is already loaded
+    const redirectedTo = useRef<string>('');
 
     // one request fills both the extra fields and the item , the list in redux has no reviews or tags
     useEffect(()=>{
+        if(redirectedTo.current!=='' && redirectedTo.current===id){
+            redirectedTo.current = '';
+            return;
+        }
         window.scrollTo(0 , 0);
         setQuantity(1);
         setPickedTab(null);
@@ -43,7 +51,15 @@ export function ProductPage(){
         dispatch(fetchProductDetails(id ?? ''));
     }, [reconnects])
 
-    const fetched = detail.item?._id===id ? detail.item : undefined;
+    const fetched = detail.item && (detail.item._id===id || (detail.item.slug!==undefined && detail.item.slug===id)) ? detail.item : undefined;
+
+    // an old id link moves to the readable address , replace keeps the back button as it was
+    useEffect(()=>{
+        if(fetched?.slug && fetched._id===id){
+            redirectedTo.current = fetched.slug;
+            navigate(`/product/${fetched.slug}` , {replace:true});
+        }
+    }, [fetched?._id , id])
     const failed = detail.error!=='' && !detail.loading;
     const productExtra: ProductExtra = fetched ? {...emptyExtra , ...fetched} : emptyExtra;
     const item = storeItem ?? fetched;

@@ -15,6 +15,8 @@ import { skuPrefix, nextSku } from '../common/utils/makeSku.js';
 import { Order } from '../order/schema/order.schema.js';
 import { escapeRegex } from '../common/utils/escapeRegex.js';
 import { closestWord } from '../common/utils/closestWord.js';
+import { slugify, uniqueSlug } from '../common/utils/makeSlug.js';
+import { OnModuleInit } from '@nestjs/common';
 import { finalPrice } from '../common/utils/finalPrice.js';
 import { ShopperNotificationService } from '../shopper-notification/shopper-notification.service.js';
 
@@ -57,7 +59,7 @@ export function isBigPriceDrop(oldPrice: number, newPrice: number){
 }
 
 @Injectable()
-export class ProductService {
+export class ProductService implements OnModuleInit {
     constructor(
         @InjectModel(Product.name) private productModel: any,
         @InjectModel(Review.name) private reviewModel: any,
@@ -85,6 +87,35 @@ export class ProductService {
             statusCode:HttpStatus.OK,
             data:products
         }
+    }
+
+    // products saved before readable addresses get one when the server starts , only the missing ones are written
+    async onModuleInit() {
+        try {
+            const missing = await this.productModel.find({ $or: [{ slug: { $exists: false } }, { slug: '' }, { slug: null }] }).select('title').sort({ createdAt: 1, _id: 1 });
+            for (const product of missing) {
+                await this.productModel.updateOne({ _id: product._id }, { $set: { slug: await this.freeSlug(product.title ?? '') } });
+            }
+        }
+        catch {
+            // a failed backfill never stops the server , the old /product/<id> links still work
+        }
+    }
+
+    // the title's slug , with a number when another product already has it
+    private async freeSlug(title: string) {
+        const base = slugify(title);
+        const used = await this.productModel.find({ slug: { $regex: `^${escapeRegex(base)}(-[0-9]+)?$` } }).distinct('slug');
+        return uniqueSlug(base, used);
+    }
+
+    // the product page opened from a readable address
+    async findBySlug(slug:string){
+        const product = await this.productModel.findOne({ slug }).select('_id');
+        if(!product){
+            throw new NotFoundException('Product not found');
+        }
+        return this.findOne(String(product._id));
     }
 
     async findOne(id:string){
@@ -186,7 +217,7 @@ export class ProductService {
         for(let attempt = 1; attempt <= 5; attempt++){
             const used = await this.productModel.find({ sku: { $regex: `^${prefix}-[0-9]+$` } }).distinct('sku');
             try{
-                const created = await this.productModel.create({ ...dto, sku: nextSku(prefix, used) });
+                const created = await this.productModel.create({ ...dto, sku: nextSku(prefix, used), slug: await this.freeSlug(dto.title) });
                 const product = await created.populate('category', 'name');
                 return{
                     success:true,
@@ -199,6 +230,7 @@ export class ProductService {
                 if(err instanceof mongoose.Error.ValidationError){
                     throw new BadRequestException(err.message);
                 }
+                // the sku or the slug was taken a moment ago , the next try picks new ones
                 const isSkuClash = err instanceof Error && 'code' in err && err.code === 11000;
                 if(!isSkuClash){
                     throw err;

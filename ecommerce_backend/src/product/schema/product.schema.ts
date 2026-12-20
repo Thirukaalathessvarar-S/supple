@@ -11,6 +11,10 @@ export class Product{
     @Prop({ trim: true, minlength: 2, maxlength: 120 })
     title:string;
 
+    // the readable address , /product/velvet-rose-matte-liquid-lipstick , it stays when the title changes so shared links keep working
+    @Prop({ unique: true, sparse: true })
+    slug:string;
+
     @Prop({ min: 0, max: 5 })
     rating:number; 
 

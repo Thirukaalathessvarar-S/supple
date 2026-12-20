@@ -652,6 +652,7 @@ export type ProductCategory = {
 
 export type Product = {
     _id:string;
+    slug?:string;                        // the readable address , missing until the server has made one
     title:string;
     price:number;
     category:ProductCategory | null;

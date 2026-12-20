@@ -15,6 +15,7 @@ import { ImageModal } from '../../components/modal/ImageModal.tsx'
 import {ShareModal} from '../../components/modal/ShareModal.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
+import {productPath} from '../../utils/productPath.ts'
 
 export function ProductOverview({item , productExtra , quantity , onQuantity , onShowReviews} : ProductOverviewProps){
     const dispatch = useDispatch<AppDispatch>();
@@ -36,7 +37,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
     if(subTag){
         crumbs.push({label:subTag , to:`/special/${subTag}`});
     }
-    crumbs.push({label:item.title , to:`/product/${item._id}`});
+    crumbs.push({label:item.title , to:productPath(item._id , item.slug)});
 
     const discount = item.discount ?? 0;
     const actualPrice = Math.round(item.price * (100 - discount) / 100);
@@ -103,7 +104,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
         }
         if(!auth.accessToken){
             toast(LOGIN_REQUIRED_MESSAGE);
-            navigate('/login' , {state:{from:`/product/${item._id}`}});
+            navigate('/login' , {state:{from:productPath(item._id , item.slug)}});
             return;
         }
         if(productExtra.stock===0){
@@ -178,7 +179,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                                     <p className="overview-value">In stock now, similar to this</p>
                                     <div className="flex gap-[12px]">
                                         {relatedFor.slice(0 , 3).map((product)=>(
-                                            <Link key={product._id} to={`/product/${product._id}`} title={product.title} className="alt-product w-[31%]">
+                                            <Link key={product._id} to={productPath(product._id , product.slug)} title={product.title} className="alt-product w-[31%]">
                                                 <img src={product.images[0]} alt={product.title} className="w-[100%] aspect-square object-cover rounded-[10px]"></img>
                                                 <p className="text-muted-sm font-[400] truncate">{product.title}</p>
                                                 <p className="overview-value">₹{exactRupees(Math.round(product.price * (100 - (product.discount ?? 0)) / 100))}</p>
