@@ -12,7 +12,8 @@ const initialState: HomeProductState = {
     loading:true,
     loadingMore:false,
     error:'',
-    latestRequestId:''
+    latestRequestId:'',
+    suggestion:''
 }
 
 const homeProductSlice = createSlice({
@@ -39,6 +40,7 @@ const homeProductSlice = createSlice({
                 }
                 if(action.meta.arg.skip===0){
                     state.items = action.payload.data;
+                    state.suggestion = action.payload.suggestion ?? '';
                 }
                 else{
                     state.items = [...state.items , ...action.payload.data];

@@ -705,6 +705,7 @@ export type PagedProducts = {
     data:Product[];
     total:number;
     hasMore:boolean;
+    suggestion?:string;                  // a search with a typo , the words the server searched instead
 }
 
 export type HomeProductQuery = {
@@ -721,6 +722,7 @@ export type HomeProductState = {
     loadingMore:boolean;                 // the next chunks
     error:string;
     latestRequestId:string;              // only this request's answer is kept
+    suggestion:string;                   // empty unless a typo was corrected , lipstik shows lipstick
 }
 
 export type CategoryButtonProps = {
