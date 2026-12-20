@@ -7,7 +7,7 @@ import {DeleteAccountModal} from '../../components/modal/DeleteAccountModal.tsx'
 import type {UserProfileProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
 
-export function UserProfile({onLogout , onDeleted} : UserProfileProps){
+export function UserProfile({onDeleted} : UserProfileProps){
     const user = useSelector((state:RootState)=>state.auth);
     const [useAccountModal , setAccountModal] = useState<'username' | 'password' | 'delete' | null>(null);
 
@@ -51,9 +51,6 @@ export function UserProfile({onLogout , onDeleted} : UserProfileProps){
                     <Button onClick={()=>setAccountModal('delete')} icon="fa-solid fa-trash" label="Delete account" variant="profile-edit profile-edit-danger"></Button>
                 </div>
             </div>
-
-            {/* the side menu hides logout on phones , so it sits here at the end of the profile */}
-            <Button onClick={onLogout} icon="fa-solid fa-right-from-bracket" label="Logout" variant="profile-edit profile-edit-danger profile-logout"></Button>
 
             {useAccountModal==='username' && <EditUsernameModal onClose={()=>setAccountModal(null)}></EditUsernameModal>}
             {useAccountModal==='password' && <EditPasswordModal onClose={()=>setAccountModal(null)}></EditPasswordModal>}
