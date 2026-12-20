@@ -3008,7 +3008,7 @@ h3 {
 .buy-bar{
     @apply
     hidden
-    max-lg:flex
+    max-md:flex
     sticky
     bottom-[0px]
     z-40
@@ -3022,6 +3022,12 @@ h3 {
     border-solid
     border-t-[1px]
     border-(color:--line);
+}
+
+/* the product page bar also covers tablets , where its in-page buttons hide */
+.buy-bar-tablet{
+    @apply
+    max-lg:flex;
 }
 
 /* checkout , the total beside the step's buttons , it stays at the bottom of the screen once the summary drops under the step */
