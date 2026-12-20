@@ -3,6 +3,7 @@ import {useSelector , useDispatch} from 'react-redux'
 import * as yup from 'yup'
 import {saveSale} from '../../../store/asyncThunk/saleThunk.ts'
 import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
+import {fetchAdminProducts} from '../../../store/asyncThunk/adminProductThunk.ts'
 import {shopPageOptions} from '../../../utils/shopPages.ts'
 import {Select} from '../../../components/common/Select.tsx'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
@@ -22,10 +23,12 @@ export function SaleForm({sale} : SaleFormProps){
     const auth = useSelector((state:RootState)=>state.adminAuth);
     const isSaving = useSelector((state:RootState)=>state.sale.saving);
     const categories = useSelector((state:RootState)=>state.category.items);
+    const products = useSelector((state:RootState)=>state.adminProduct.items);
 
     // the button picks from the shop's own pages , the categories may have changed since they loaded
     useEffect(()=>{
         dispatch(fetchCategories());
+        dispatch(fetchAdminProducts());
     },[])
     const [errors , setErrors] = useState<SaleErrors>({});
     const [files , setFiles] = useState<SaleFiles>({leftImage:null , rightImage:null , bgImage:null});
@@ -117,7 +120,7 @@ export function SaleForm({sale} : SaleFormProps){
                         <Input label="Description" name="description" isTextarea={true} rows={3} maxLength={120} defaultValue={sale?.description} placeholder="Phones and laptops at their lowest prices of the season." isRequired={true} error={errors.description} onChange={()=>clearError('description')}></Input>
                         <div>
                             <label htmlFor="link" className="block eyebrow">Shop Now button opens <span className="red-text">*</span></label>
-                            <Select key={categories.length} name="link" options={shopPageOptions(categories , sale?.link ?? '')} defaultValue={sale?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                            <Select key={categories.length + products.length} name="link" options={shopPageOptions(categories , sale?.link ?? '' , products)} defaultValue={sale?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
                             {errors.link && <p className="red-text">{errors.link}</p>}
                         </div>
                         <ColorInput label="Background colour" name="bgColor" defaultValue={sale?.bgColor ?? '#000000'} isRequired={true} error={errors.bgColor} onChange={()=>clearError('bgColor')} note={<p className="small-text muted-soft mt-[4px]">Shows when there is no background image , the text turns dark on a light colour</p>}></ColorInput>

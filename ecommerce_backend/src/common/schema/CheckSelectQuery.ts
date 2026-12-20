@@ -4,6 +4,7 @@ export const selectableProductFields = [
     '_id',
     'category',
     'title',
+    'slug',
     'rating',
     'weight',
     'price',

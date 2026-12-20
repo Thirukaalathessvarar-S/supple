@@ -26,6 +26,7 @@ import {AdminTestimonials} from './pages/admin/AdminTestimonials.tsx'
 import {AdminReturns} from './pages/admin/AdminReturns.tsx'
 import {AdminOrders} from './pages/admin/AdminOrders.tsx'
 import {AdminPromos} from './pages/admin/promos/AdminPromos.tsx'
+import {AdminCustomers} from './pages/admin/customers/AdminCustomers.tsx'
 import {AdminBanner} from './pages/admin/AdminBanner.tsx'
 import {AdminSettings} from './pages/admin/AdminSettings.tsx'
 import {AdminSale} from './pages/admin/sale/AdminSale.tsx'
@@ -99,6 +100,7 @@ function App(){
                     <Route path="/admin/returns" element={<AdminReturns/>}></Route>
                     <Route path="/admin/orders" element={<AdminOrders/>}></Route>
                     <Route path="/admin/promos" element={<AdminPromos/>}></Route>
+                    <Route path="/admin/customers" element={<AdminCustomers/>}></Route>
                     <Route path="/admin/notification" element={<AdminNotifications/>}></Route>
                     <Route path="/admin/banner" element={<AdminBanner/>}></Route>
                     <Route path="/admin/sale" element={<AdminSale/>}></Route>

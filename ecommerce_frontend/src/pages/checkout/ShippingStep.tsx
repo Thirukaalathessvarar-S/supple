@@ -19,10 +19,11 @@ export function ShippingStep({setPage , address , delivery , setDelivery , order
     const estimate = useSelector((state:RootState)=>state.deliveryEstimate.estimate);
     const usePromo = useSelector((state:RootState)=>state.order.promo);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    const standardFee = useSelector((state:RootState)=>state.setting.deliveryFee);
     const subtotal = (orderItems ?? []).reduce((sum , item)=>sum + item.price * item.quantity , 0);
     // free delivery is decided after the promo discount , like the server does
     const amount = Math.round((subtotal - (usePromo?.discount ?? 0)) * 100) / 100;
-    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom).total;
+    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom , standardFee).total;
 
     // the date follows the pin code of the address picked in the step before
     useEffect(()=>{
@@ -49,7 +50,7 @@ export function ShippingStep({setPage , address , delivery , setDelivery , order
 
                         <div className="flex-1 min-w-0 flex max-sm:flex-col justify-between items-center max-sm:items-start gap-[30px] max-sm:gap-[4px]">
                             <div className="min-w-0 flex max-sm:flex-col gap-[16px] max-sm:gap-[4px]">
-                                <p>{deliveryFeeFor(option , amount , freeFrom)===0 ? `${option.label} · Free` : `${option.label} · ₹ ${wholeRupees(deliveryFeeFor(option , amount , freeFrom))}`}</p>
+                                <p>{deliveryFeeFor(option , amount , freeFrom , standardFee)===0 ? `${option.label} · Free` : `${option.label} · ₹ ${wholeRupees(deliveryFeeFor(option , amount , freeFrom , standardFee))}`}</p>
                                 <p>{option.hint}</p>
                             </div>
                             <p className="text-nowrap">{estimate && estimate.pincode===address?.pincode ? estimateRange(estimate) : 'Checking date'}</p>

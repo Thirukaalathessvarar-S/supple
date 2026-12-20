@@ -43,6 +43,26 @@ export class UserService {
         };
     }
 
+    // shoppers only , newest first , each with their orders newest first and what they spent on orders that were not cancelled
+    async findCustomers() {
+        const users = await this.userModel.find({ role: { $ne: 'admin' } }).select('name email createdAt').sort({ createdAt: -1 }).lean();
+        const orders = await this.orderModel.find({ user: { $in: users.map((user: any) => user._id) } }).select('user total status createdAt items.quantity').sort({ createdAt: -1 }).lean();
+        const byUser = new Map<string, any[]>();
+        for (const order of orders) {
+            const key = String(order.user);
+            byUser.set(key, [...(byUser.get(key) ?? []), { _id: order._id, total: order.total, status: order.status, createdAt: order.createdAt, items: order.items.reduce((sum: number, item: any) => sum + item.quantity, 0) }]);
+        }
+        return {
+            success: true,
+            statusCode: HttpStatus.OK,
+            data: users.map((user: any) => {
+                const list = byUser.get(String(user._id)) ?? [];
+                const spent = list.filter((order) => order.status !== 'cancelled').reduce((sum, order) => sum + order.total, 0);
+                return { _id: user._id, name: user.name, email: user.email, joinedAt: user.createdAt, orderCount: list.length, spent: Math.round(spent * 100) / 100, lastOrderAt: list[0]?.createdAt ?? null, orders: list };
+            }),
+        };
+    }
+
     async findOne(id: string) {
         const user = await this.userModel.findById(id);
         if (!user) {

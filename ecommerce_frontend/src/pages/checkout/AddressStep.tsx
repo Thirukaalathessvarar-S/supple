@@ -29,7 +29,8 @@ export function AddressStep({setPage , address , setAddress , delivery , orderIt
     const saved = useSelector((state:RootState)=>state.address);
     const usePromo = useSelector((state:RootState)=>state.order.promo);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
-    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom).total;
+    const standardFee = useSelector((state:RootState)=>state.setting.deliveryFee);
+    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom , standardFee).total;
     const navigate = useNavigate();
     const [useSaved , setSaved] = useState<string>('');      // the picked saved address id
     const [isOpen , setOpen] = useState<boolean>(false);

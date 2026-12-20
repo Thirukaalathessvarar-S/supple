@@ -20,6 +20,13 @@ export class UserController {
         return this.userService.findAll();
     }
 
+    // the admin customers page , each shopper with their orders , above :id
+    @UseGuards(AdminGuard)
+    @Get('customers')
+    getCustomers() {
+        return this.userService.findCustomers();
+    }
+
     // req.user is the logged in user { userId, role }, set by JwtAuthGuard
     // the /me routes sit above :id , or "me" would be read as an id
     @UseGuards(JwtAuthGuard)

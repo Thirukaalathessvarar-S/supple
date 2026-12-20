@@ -40,8 +40,16 @@ export class ReviewService {
     }
 
     // the three newest approved reviews , without the email or the user , old reviews with no status count as approved
+    // the home page reviews : shown ones , 4 stars and up , with words , buyers first , with the product they are about
     async findLatest() {
-        const reviews = await this.reviewModel.find({ status: { $nin: ['pending', 'rejected'] } }).select('-reviewerEmail -user').sort({ createdAt: -1 }).limit(3);
+        const reviews = await this.reviewModel.aggregate([
+            { $match: { status: { $nin: ['pending', 'rejected'] }, rating: { $gte: 4 }, comment: { $nin: ['', null] } } },
+            { $sort: { verified: -1, createdAt: -1 } },
+            { $limit: 3 },
+            { $lookup: { from: 'products', localField: 'productId', foreignField: '_id', as: 'product', pipeline: [{ $project: { title: 1, slug: 1, image: { $arrayElemAt: ['$images', 0] } } }] } },
+            { $unwind: '$product' },
+            { $project: { reviewerEmail: 0, user: 0 } },
+        ]);
         return {
             success: true,
             statusCode: HttpStatus.OK,

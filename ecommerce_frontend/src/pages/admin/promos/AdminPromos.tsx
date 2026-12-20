@@ -52,6 +52,12 @@ function datesText(promo:Promo){
     return 'No dates';
 }
 
+// what orders with the code came to , cancelled orders left out
+function revenueText(promo:Promo){
+    const orders = promo.orders ?? 0;
+    return orders===0 ? 'No orders yet' : `${money(promo.revenue ?? 0)} from ${orders} ${orders===1 ? 'order' : 'orders'}`;
+}
+
 function usedText(promo:Promo){
     return promo.usageLimit ? `${promo.usedCount} / ${promo.usageLimit}` : `${promo.usedCount} used`;
 }
@@ -106,6 +112,7 @@ export function AdminPromos(){
                         <div className="product-row eyebrow text-[var(--muted)] bg-[var(--bg-soft)]">
                             <span className="flex-1 min-w-0">Code</span>
                             <span className="w-[14%] max-sm:hidden">Used</span>
+                            <span className="w-[18%] max-md:hidden">Brought in</span>
                             <span className="w-[16%] max-sm:w-[24%]">Status</span>
                             <span className="w-[18%] max-sm:w-[28%]">Actions</span>
                         </div>
@@ -120,8 +127,13 @@ export function AdminPromos(){
                                     <p className="text-muted-sm">{discountText(promo)} , {promo.minOrder > 0 ? `min ${money(promo.minOrder)}` : 'no minimum'}</p>
                                     <p className="text-muted-sm">{datesText(promo)}</p>
                                     <p className="text-muted-sm sm:hidden">{usedText(promo)}</p>
+                                    <p className="text-muted-sm md:hidden">{revenueText(promo)}</p>
                                 </div>
                                 <span className="label w-[14%] max-sm:hidden">{usedText(promo)}</span>
+                                <div className="w-[18%] max-md:hidden flex flex-col gap-[2px]">
+                                    <span className="label">{money(promo.revenue ?? 0)}</span>
+                                    <span className="text-muted-sm">{promo.orders ?? 0} {(promo.orders ?? 0)===1 ? 'order' : 'orders'}{(promo.discountGiven ?? 0) > 0 ? ` , ${money(promo.discountGiven ?? 0)} off` : ''}</span>
+                                </div>
                                 <span className="w-[16%] max-sm:w-[24%]"><span className={promoStatus(promo).badge}>{promoStatus(promo).label}</span></span>
                                 <div className="w-[18%] max-sm:w-[28%] flex justify-start gap-[4px]">
                                     <Button onClick={()=>setEdit(promo)} title="Edit" icon="fa-solid fa-pen" variant="btn-icon btn-icon-slim"></Button>

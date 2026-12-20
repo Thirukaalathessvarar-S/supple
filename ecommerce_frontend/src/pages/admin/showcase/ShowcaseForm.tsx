@@ -3,6 +3,7 @@ import {useSelector , useDispatch} from 'react-redux'
 import * as yup from 'yup'
 import {saveShowcase} from '../../../store/asyncThunk/showcaseThunk.ts'
 import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
+import {fetchAdminProducts} from '../../../store/asyncThunk/adminProductThunk.ts'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
 import {showcaseSchema} from '../../../validation/showcaseSchema.ts'
 import {showcaseTiles} from '../../../constants/showcaseTiles.ts'
@@ -22,6 +23,7 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
     const auth = useSelector((state:RootState)=>state.adminAuth);
     const isSaving = useSelector((state:RootState)=>state.showcase.saving);
     const categories = useSelector((state:RootState)=>state.category.items);
+    const products = useSelector((state:RootState)=>state.adminProduct.items);
     const [errors , setErrors] = useState<ShowcaseErrors>({});
     const [files , setFiles] = useState<ShowcaseFiles>({image1:null , image2:null , image3:null , image4:null});
     // the saved images show first , a picked file or a remove changes them
@@ -32,6 +34,7 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
 
     useEffect(()=>{
         dispatch(fetchCategories());
+        dispatch(fetchAdminProducts());
     },[])
 
     function clearError(field:ShowcaseField){
@@ -101,7 +104,7 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
                             <Input label="Description" name={tile.description} isTextarea={true} rows={3} maxLength={150} defaultValue={showcase?.[tile.description]} placeholder="An immersive way to experience entertainment" isRequired={true} error={errors[tile.description]} onChange={()=>clearError(tile.description)}></Input>
                             <div>
                                 <label htmlFor={tile.link} className="block eyebrow">Tile opens <span className="red-text">*</span></label>
-                                <Select key={categories.length} name={tile.link} options={shopPageOptions(categories , showcase?.[tile.link] ?? '')} defaultValue={showcase?.[tile.link] || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError(tile.link)}></Select>
+                                <Select key={categories.length + products.length} name={tile.link} options={shopPageOptions(categories , showcase?.[tile.link] ?? '' , products)} defaultValue={showcase?.[tile.link] || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError(tile.link)}></Select>
                                 {errors[tile.link] && <p className="red-text">{errors[tile.link]}</p>}
                                 <p className="small-text muted-soft mt-[4px]">{tile.link==='link' ? 'The Shop now button opens this page' : 'A tap on the tile opens this page'}</p>
                             </div>

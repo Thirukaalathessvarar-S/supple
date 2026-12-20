@@ -53,6 +53,8 @@ export function AdminSidebar(){
 
                         <NavLink to="/admin/orders" onClick={()=>setOpen(false)} className={({isActive})=>isActive ? 'sidebar-link sidebar-link-active' : 'sidebar-link'}><i className="fa-solid fa-receipt fa-fw"></i>Orders</NavLink>
 
+                        <NavLink to="/admin/customers" onClick={()=>setOpen(false)} className={({isActive})=>isActive ? 'sidebar-link sidebar-link-active' : 'sidebar-link'}><i className="fa-solid fa-users fa-fw"></i>Customers</NavLink>
+
                         <NavLink to="/admin/returns" onClick={()=>setOpen(false)} className={({isActive})=>isActive ? 'sidebar-link sidebar-link-active' : 'sidebar-link'}><i className="fa-solid fa-rotate-left fa-fw"></i>Returns</NavLink>
 
                         <NavLink to="/admin/promos" onClick={()=>setOpen(false)} className={({isActive})=>isActive ? 'sidebar-link sidebar-link-active' : 'sidebar-link'}><i className="fa-solid fa-ticket fa-fw"></i>Promo codes</NavLink>
