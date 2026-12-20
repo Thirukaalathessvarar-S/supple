@@ -14,6 +14,7 @@ import { Category, categoryNameCollation } from '../category/schema/category.sch
 import { skuPrefix, nextSku } from '../common/utils/makeSku.js';
 import { Order } from '../order/schema/order.schema.js';
 import { escapeRegex } from '../common/utils/escapeRegex.js';
+import { closestWord } from '../common/utils/closestWord.js';
 import { finalPrice } from '../common/utils/finalPrice.js';
 import { ShopperNotificationService } from '../shopper-notification/shopper-notification.service.js';
 
@@ -352,7 +353,39 @@ export class ProductService {
         };
     }
 
+    // a typo finds nothing , so each typed word is swapped for the nearest word in the shop's titles , brands and categories
+    async searchSuggestion(search: string) {
+        const words = search.toLowerCase().split(/\s+/).filter((word) => word !== '');
+        if (words.length === 0 || search.trim().length < 3) {
+            return null;
+        }
+        const [titles, brands, categories] = await Promise.all([
+            this.productModel.distinct('title'),
+            this.productModel.distinct('brand'),
+            this.categoryModel.distinct('name'),
+        ]);
+        const known = [...new Set([...titles, ...brands, ...categories]
+            .flatMap((text: string) => String(text ?? '').toLowerCase().split(/[^a-z0-9]+/))
+            .filter((word: string) => word.length >= 3))];
+        const fixed = words.map((word) => known.includes(word) ? word : closestWord(word, known) ?? word);
+        const suggestion = fixed.join(' ');
+        return suggestion !== words.join(' ') ? suggestion : null;
+    }
+
     async searchProducts(search: string , skip = 0 , limit?:number) {
+        const found = await this.searchMatching(search, skip, limit);
+        if (found.data.length > 0) {
+            return found;
+        }
+        const suggestion = await this.searchSuggestion(search);
+        if (!suggestion) {
+            return found;
+        }
+        // the shopper sees what was searched instead
+        return { ...(await this.searchMatching(suggestion, skip, limit)), suggestion };
+    }
+
+    async searchMatching(search: string , skip = 0 , limit?:number): Promise<any> {
         const text = escapeRegex(search);
         // a search can match a category name , which is stored on the category , not the product
         const categoryIds = await this.categoryModel.find({ name: { $regex: text, $options: 'i' } }).distinct('_id');

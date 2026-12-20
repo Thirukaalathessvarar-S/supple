@@ -11,7 +11,7 @@ export const fetchHomeProducts = createAsyncThunk<PagedProducts , HomeProductQue
         const data = query.search !== ''
             ? await searchProductsPage(query.search , query.skip , PAGE_SIZE)
             : await getProductsByCategoryPage(query.category , query.skip , PAGE_SIZE);
-        return {data:data.data , total:data.total , hasMore:data.hasMore};
+        return {data:data.data , total:data.total , hasMore:data.hasMore , suggestion:data.suggestion ?? ''};
     }
     catch(err){
         return rejectWithValue(errorMessage(err , 'products could not load'));

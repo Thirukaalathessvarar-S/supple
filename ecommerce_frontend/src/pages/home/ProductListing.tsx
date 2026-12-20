@@ -33,7 +33,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
 
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
-    const {items:products , loading , loadingMore , hasMore , error , latestRequestId} = useSelector((state:RootState)=>state.homeProduct);
+    const {items:products , loading , loadingMore , hasMore , error , latestRequestId , suggestion} = useSelector((state:RootState)=>state.homeProduct);
     // scrolling loads the next chunk until AUTO_LOAD_LIMIT cards , then only the load more button does
     const isAutoLoading = hasMore && products.length < AUTO_LOAD_LIMIT && error==='';
     const sentinelRef = useRef<HTMLDivElement>(null);
@@ -117,7 +117,10 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
         <section ref={exploreRef} id="product-listing" className="pt-[120px] max-lg:pt-[90px] max-sm:pt-[60px]">
             {isSearching ?
                 <div className="container flex flex-wrap items-center justify-between gap-x-[20px] gap-y-[12px] mb-[40px]">
-                    <h2 data-aos="fade-right" data-aos-once={true} data-aos-offset={30} data-aos-duration={1300} className="serif-title min-w-0 break-words">Results for "{searchQuery}"</h2>
+                    <div data-aos="fade-right" data-aos-once={true} data-aos-offset={30} data-aos-duration={1300} className="flex flex-col gap-[4px] overflow-hidden">
+                        <h2 className="serif-title break-words">Results for "{suggestion!=='' && !loading ? suggestion : searchQuery}"</h2>
+                        {suggestion!=='' && !loading && <p className="text-muted-sm break-words">Nothing matched "{searchQuery}" , so these are for "{suggestion}"</p>}
+                    </div>
                     <Button aos="fade-left" aosOffset={200} aosDuration={1300} onClick={()=>navigate('/#product-listing')} icon="fa-solid fa-xmark" label="Clear search" variant="btn-outline" className="gap-[8px]"></Button>
                 </div> :
                 <>
@@ -157,9 +160,29 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
                     ))}
                 </div> :
 
+                products.length===0 && isSearching ?
+                <div data-aos="fade-up" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="container">
+                    {/* a search with nothing found still leads somewhere , every category is one click away */}
+                    <div className="w-[50%] max-lg:w-[70%] max-md:w-[100%] mx-auto flex flex-col items-center gap-[20px] text-center card p-[30px] max-sm:p-[20px]">
+                        <img src={notFound} alt="No products found" className="block w-[50%] max-w-full"></img>
+                        <div>
+                            <h2 className="mb-[8px] break-words">No products match "{searchQuery}"</h2>
+                            <p className="text-muted-sm">Check the spelling , or pick a category</p>
+                        </div>
+                        {categories.length > 0 &&
+                            <div className="flex flex-wrap justify-center gap-[8px]">
+                                {categories.map((category)=>(
+                                    <Link key={category._id} to={`/special/${encodeURIComponent(category.name.toLowerCase())}`} className="chip">{category.name}</Link>
+                                ))}
+                            </div>
+                        }
+                        <Link to='/#product-listing' className="btn">Browse all products</Link>
+                    </div>
+                </div> :
+
                 products.length===0 ?
                 <div data-aos="fade-up" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="container flex flex-col items-center justify-center">
-                    <h1>sorry , no products found</h1>
+                    <h2>No products here yet</h2>
                     <img src={notFound} alt="No products found" className="block w-[50%] max-md:w-[80%] max-w-full"></img>
                 </div> :
 

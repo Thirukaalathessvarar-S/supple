@@ -44,3 +44,24 @@ export function isMatch(product:Product , index:number , middle:number , filters
 export function activeFilterCount(filters:ProductFilters){
     return [filters.search!=='' , filters.brands.length > 0 , filters.minPrice!==null || filters.maxPrice!==null , filters.minRating!==null , filters.half!==null].filter((isOn)=>isOn).length;
 }
+
+// the sort picked above the grid , an empty sort keeps the shop's own order
+export function sortProducts(products:Product[] , sort:string){
+    const sorted = [...products];
+    if(sort==='price-low'){
+        sorted.sort((a , b)=>finalPrice(a) - finalPrice(b));
+    }
+    else if(sort==='price-high'){
+        sorted.sort((a , b)=>finalPrice(b) - finalPrice(a));
+    }
+    else if(sort==='rating'){
+        sorted.sort((a , b)=>b.rating - a.rating);
+    }
+    else if(sort==='discount'){
+        sorted.sort((a , b)=>(b.discount ?? 0) - (a.discount ?? 0));
+    }
+    else if(sort==='popular'){
+        sorted.sort((a , b)=>(b.reviews?.length ?? 0) - (a.reviews?.length ?? 0));
+    }
+    return sorted;
+}

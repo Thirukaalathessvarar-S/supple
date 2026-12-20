@@ -3,7 +3,9 @@ import {useDispatch , useSelector} from 'react-redux'
 import {useParams , useSearchParams} from 'react-router'
 import type {AppDispatch , RootState} from '../../store/store.ts'
 import {fetchProducts} from '../../store/asyncThunk/productThunk.ts'
-import {readFilters , isMatch , activeFilterCount} from '../../utils/productFilters.ts'
+import {readFilters , isMatch , activeFilterCount , sortProducts} from '../../utils/productFilters.ts'
+import {sortOptions} from '../../constants/sortOptions.ts'
+import {Select} from '../../components/common/Select.tsx'
 import {SpecialProductCard} from '../../components/card/SpecialProductCard.tsx'
 import {SpecialProductCardSkeleton} from '../../components/card/SpecialProductCardSkeleton.tsx'
 import {SpecialFilters} from './SpecialFilters.tsx'
@@ -19,15 +21,20 @@ export function Special(){
     const loading = useSelector((state:RootState)=>state.product.loading);
     // an empty or unknown category was searched instead , the bread crumb says so
     const isBreadCrumb = useSelector((state:RootState)=>state.product.isSearch);
-    const [searchParams] = useSearchParams();
+    const [searchParams , setSearchParams] = useSearchParams();
+    const sort = searchParams.get('sort') ?? '';
     const [isFilterOpen , setFilterOpen] = useState<boolean>(false);
     const filters = readFilters(searchParams);
     const middle = Math.ceil(products.length / 2);
-    const visibleProducts = products.filter((product , index)=>isMatch(product , index , middle , filters , false));
+    const visibleProducts = sortProducts(products.filter((product , index)=>isMatch(product , index , middle , filters , false)) , sort);
     const activeCount = activeFilterCount(filters);
+    // a filter panel taller than a handful of products only gets in the way , so a small category shows none
+    const isSmallCatalog = !loading && products.length < 6 && activeCount===0;
+    // the category's own name , not the lower case url word
+    const categoryName = !loading && products[0]?.category?.name ? products[0].category.name : (category ?? '');
     const crumbs:Crumb[] = isBreadCrumb && products[0] ?
         [{label:products[0].category?.name ?? '' , to:`/special/${products[0].category?.name.toLowerCase()}`} , {label:category ?? '' , to:'/special/'}]
-        : [{label:category ?? '' , to:`/special/${category}`}];
+        : [{label:categoryName , to:`/special/${category}`}];
 
     useEffect(()=>{
         const request = dispatch(fetchProducts(category ?? ''));
@@ -35,6 +42,18 @@ export function Special(){
             request.abort();      // skip a stale response
         };
     } , [category])
+
+    // replace keeps the back button for pages , not for each sort
+    function handleSort(value:string){
+        const next = new URLSearchParams(searchParams);
+        if(value===''){
+            next.delete('sort');
+        }
+        else{
+            next.set('sort' , value);
+        }
+        setSearchParams(next , {replace:true});
+    }
 
 
     return(
@@ -44,18 +63,26 @@ export function Special(){
 
                 <div className="container flex max-md:flex-col gap-[20px]">
                     {/* the panel folds behind this button on phones , so a long filter list does not push the products away */}
-                    <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="hidden max-md:block">
+                    <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className={isSmallCatalog ? 'hidden' : 'hidden max-md:block'}>
                         <Button onClick={()=>setFilterOpen(prev=>!prev)} icon="fa-solid fa-sliders" label={isFilterOpen ? 'Hide filters' : `Filters${activeCount > 0 ? ` (${activeCount})` : ''}`} variant="btn-outline" className="gap-[8px]"></Button>
                     </div>
 
                     {/* aos cannot animate an element hidden at load , so it sits on this always shown wrapper */}
-                    <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="w-[25%] max-lg:w-[32%] max-md:w-[100%] shrink-0 self-start sticky top-[20px] max-md:static">
+                    <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className={isSmallCatalog ? 'hidden' : 'w-[25%] max-lg:w-[32%] max-md:w-[100%] shrink-0 self-start sticky top-[20px] max-md:static'}>
                         <SpecialFilters products={products} isFilterOpen={isFilterOpen}></SpecialFilters>
                     </div>
 
                     {/* products */}
                     <div className="flex-1 min-w-0 max-md:w-[100%] flex flex-col gap-[16px] self-start">
-                        {!loading && products.length > 0 && <p className="text-muted-sm">Showing {visibleProducts.length} of {products.length} products</p>}
+                        {!loading && products.length > 0 &&
+                            <div className="flex flex-wrap justify-between items-center gap-[12px]">
+                                <p className="text-muted-sm">Showing {visibleProducts.length} of {products.length} products</p>
+                                <div className="flex items-center gap-[8px]">
+                                    <label htmlFor="sort" className="text-muted-sm text-nowrap cursor-pointer">Sort by</label>
+                                    <Select name="sort" options={sortOptions} value={sort} onChange={handleSort}></Select>
+                                </div>
+                            </div>
+                        }
                         <div className="flex flex-wrap gap-[20px]">
                             {loading
                                 ? Array.from({length:8}).map((_ , i)=>(
