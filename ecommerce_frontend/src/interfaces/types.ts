@@ -1879,11 +1879,24 @@ export type PaymentMethodsProps = {
 export type ProductOverviewProps = {
     item:Product;
     productExtra:ProductExtra;
+    quantity:number;                     // kept by the page , the phone buy bar adds the same amount
+    onQuantity:(quantity:number)=>void;
+    onShowReviews:()=>void;              // the rating opens the reviews tab and scrolls to it
 }
 
 export type ProductDetailsProps = {
     item:Product;
     productExtra:ProductExtra;
+    activeTab:DetailTab;
+    onTab:(tab:DetailTab)=>void;
+    detailsRef:React.RefObject<HTMLElement | null>;
+}
+
+// the bar that keeps the price and add to cart on screen on phones
+export type BuyBarProps = {
+    item:Product;
+    productExtra:ProductExtra;
+    quantity:number;
 }
 
 // the four tabs under the product overview

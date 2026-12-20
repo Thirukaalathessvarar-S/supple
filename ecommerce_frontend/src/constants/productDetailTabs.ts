@@ -1,10 +1,10 @@
 import type {DetailTabItem , ReturnFaq , SelectOption} from '../interfaces/types.ts'
 
 export const detailTabs: DetailTabItem[] = [
+    {tab:'reviews' , label:'Reviews' , shortLabel:'Reviews'},
     {tab:'description' , label:'Description' , shortLabel:'Description'},
     {tab:'info' , label:'Additional Information' , shortLabel:'Info'},
     {tab:'returns' , label:'Returns and exchanges' , shortLabel:'Returns'},
-    {tab:'reviews' , label:'Reviews' , shortLabel:'Reviews'},
 ];
 
 export const reviewSorts: SelectOption[] = [

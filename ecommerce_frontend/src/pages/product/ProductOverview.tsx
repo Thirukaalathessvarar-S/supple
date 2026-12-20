@@ -16,14 +16,15 @@ import {ShareModal} from '../../components/modal/ShareModal.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
 
-export function ProductOverview({item , productExtra} : ProductOverviewProps){
+export function ProductOverview({item , productExtra , quantity , onQuantity , onShowReviews} : ProductOverviewProps){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const auth = useSelector((state:RootState)=>state.auth);
     const cart = useSelector((state:RootState)=>state.cart.items);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    // same category and in stock , the page's suggestions load these , the cart's older list is left out
+    const relatedFor = useSelector((state:RootState)=>state.productDetail.relatedFor).filter((product)=>product.category?._id===item.category?._id);
     const [useImage , setImage] = useState<string>();
-    const [quantity , setQuantity] = useState<number>(1);
     const [zoomModal , setZoomModal] = useState<boolean>(false);
     const [shareModal , setShareModal] = useState<boolean>(false);
 
@@ -52,10 +53,9 @@ export function ProductOverview({item , productExtra} : ProductOverviewProps){
     const hasMoreImages = item.images.length>3;
     const visibleImages = hasMoreImages ? item.images.slice(0 , 2) : item.images;
 
-    // another product starts on its first image and one piece
+    // another product starts on its first image
     useEffect(()=>{
         setImage(undefined);
-        setQuantity(1);
     }, [item._id])
 
     // the free delivery amount is the admin's setting , asked again on every product so a change shows
@@ -77,11 +77,11 @@ export function ProductOverview({item , productExtra} : ProductOverviewProps){
     }
 
     function addQuantity(){
-        setQuantity((prev)=>prev + 1);
+        onQuantity(quantity + 1);
     }
 
     function reduceQuantity(){
-        setQuantity((prev)=>prev - 1);
+        onQuantity(quantity - 1);
     }
 
     function handleLink(){
@@ -136,14 +136,14 @@ export function ProductOverview({item , productExtra} : ProductOverviewProps){
                     <div className="flex items-center justify-between gap-[15px]">
                         <div className='flex flex-col gap-[10px]'>
                             <h1 className="product-title">{item.title}</h1>
-                            <div className="flex flex-wrap items-center gap-x-[12px] gap-y-[4px]">
-                                <div className="flex gap-[4px]">
+                            <Button onClick={onShowReviews} title="Read the reviews" variant="rating-link">
+                                <span className="flex gap-[4px]">
                                     {[1 , 2 , 3 , 4 , 5].map((star)=>(
                                         <i key={star} className={`fa-solid fa-star text-[length:var(--rating-size)] ${star <= Math.round(item.rating) ? 'text-[var(--tertiary)]' : 'text-[var(--line-strong)]'}`}></i>
                                     ))}
-                                </div>
-                                <p className="text-muted-sm font-[400]">{item.rating}/5 ({productExtra.reviews.length} Reviews)</p>
-                            </div>
+                                </span>
+                                <span className="text-muted-sm font-[400]">{item.rating}/5 ({productExtra.reviews.length} Reviews)</span>
+                            </Button>
                         </div>
 
                         <div className='flex gap-[10px]'>
@@ -160,7 +160,7 @@ export function ProductOverview({item , productExtra} : ProductOverviewProps){
                     </div>
 
                     <div className="flex flex-col gap-[14px] max-lg:gap-[10px] pt-[12px] border-solid border-t-[1px] border-[var(--line)]">
-                        {[{label:'Brand' , content:<p className="overview-value">{productExtra.brand || item.brand || 'Generic'}</p>} , {label:'Availability' , content:<p className={isLoaded && productExtra.stock < 15 ? 'red-text' : 'green-text'}>{stockText}</p>} , {label:'Tags' , content:<div className="flex flex-wrap gap-[8px]">{productExtra.tags.map((tag)=>(<p key={tag} className="tag">{tag}</p>))}</div>} , {label:'Quantity' , content:<div className="flex items-center rounded-[6px] border-solid border-[2px] border-(color:--qty-line) overflow-hidden"><Button onClick={reduceQuantity} isDisabled={quantity <= 1} title="Remove one" label="-" variant="qty-btn-sm qty-btn-cart qty-btn-minus"></Button><p className="cart-qty border-solid border-x-[2px] border-(color:--qty-line)">{quantity}</p><Button onClick={addQuantity} isDisabled={!isLoaded || quantity >= productExtra.stock} title="Add one" label="+" variant="qty-btn-sm qty-btn-cart"></Button></div>}].map((row)=>(
+                        {[{label:'Brand' , content:<p className="overview-value">{productExtra.brand || item.brand || 'Generic'}</p>} , {label:'Availability' , content:<p className={isLoaded && productExtra.stock < 15 ? 'red-text' : 'green-text'}>{stockText}</p>} , {label:'Tags' , content:<div className="flex flex-wrap gap-[8px]">{productExtra.tags.map((tag)=>(<p key={tag} className="tag">{tag}</p>))}</div>} , {label:'Quantity' , content:<div className="flex items-center rounded-[6px] border-solid border-[2px] border-(color:--qty-line) overflow-hidden"><Button onClick={reduceQuantity} isDisabled={quantity <= 1} title="Remove one" label="-" variant="qty-btn-sm qty-btn-cart qty-btn-minus"></Button><p className="cart-qty border-solid border-x-[2px] border-(color:--qty-line)">{quantity}</p><Button onClick={addQuantity} isDisabled={!isLoaded || quantity >= productExtra.stock} title="Add one" label="+" variant="qty-btn-sm qty-btn-cart"></Button></div>}].filter((row)=>!(isSoldOut && row.label==='Quantity')).map((row)=>(
                             <div key={row.label} className="flex items-center gap-[16px]">
                                 <p className="overview-label">{row.label}:</p>
                                 {row.content}
@@ -169,8 +169,24 @@ export function ProductOverview({item , productExtra} : ProductOverviewProps){
                     </div>
 
                     {isSoldOut ?
-                        <div className="flex">
-                            <NotifyMeButton productId={item._id} className="w-[48%]"></NotifyMeButton>
+                        <div className="flex flex-col gap-[14px]">
+                            <div className="flex">
+                                <NotifyMeButton productId={item._id} className="w-[48%]"></NotifyMeButton>
+                            </div>
+                            {relatedFor.length > 0 &&
+                                <div className="flex flex-col gap-[10px]">
+                                    <p className="overview-value">In stock now, similar to this</p>
+                                    <div className="flex gap-[12px]">
+                                        {relatedFor.slice(0 , 3).map((product)=>(
+                                            <Link key={product._id} to={`/product/${product._id}`} title={product.title} className="alt-product w-[31%]">
+                                                <img src={product.images[0]} alt={product.title} className="w-[100%] aspect-square object-cover rounded-[10px]"></img>
+                                                <p className="text-muted-sm font-[400] truncate">{product.title}</p>
+                                                <p className="overview-value">₹{exactRupees(Math.round(product.price * (100 - (product.discount ?? 0)) / 100))}</p>
+                                            </Link>
+                                        ))}
+                                    </div>
+                                </div>
+                            }
                         </div>
 
                         : <div className="flex justify-between gap-[16px]">
