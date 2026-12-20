@@ -2631,6 +2631,12 @@ h3 {
     max-md:[mask-image:linear-gradient(to_left,transparent_0px,black_48px)];
 }
 
+/* the row is scrolled to its end , so the last tab shows whole with no fade */
+.account-menu-end{
+    @apply
+    max-md:[mask-image:none];
+}
+
 .account-tab{
     @apply
     flex
@@ -2818,12 +2824,12 @@ h3 {
     text-[color:var(--status-cancel)];
 }
 
-/* logout at the end of the profile , only on phones where the side menu hides it */
+/* logout at the end of the account page , only on tablets and phones where the tab row hides it */
 .profile-logout{
     @apply
     hidden
     max-md:inline-flex
-    mt-[20px];
+    self-start;
 }
 
 /* the account page sits a little inside the page width */

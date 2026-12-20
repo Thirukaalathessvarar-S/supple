@@ -1594,7 +1594,6 @@ export type DeleteAccountModalProps = {
 
 // logout sits at the end of the profile on phones , the menu above stays short
 export type UserProfileProps = {
-    onLogout:()=>void;
     onDeleted:()=>void;
 }
 

@@ -8,6 +8,7 @@ import {logoutUser} from '../../store/asyncThunk/authThunk.ts'
 import {fetchAddresses} from '../../store/asyncThunk/addressThunk.ts'
 import {fetchOrders , fetchPoints} from '../../store/asyncThunk/orderThunk.ts'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
+import {Button} from '../../components/common/Button.tsx'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {UserTab} from '../../interfaces/types.ts'
 import {accountTabs} from '../../constants/accountTabs.ts'
@@ -103,8 +104,11 @@ export function User(){
                             {activeTab==='wishlist' && <UserWishlist></UserWishlist>}
                             {activeTab==='notification' && <UserNotifications></UserNotifications>}
                             {activeTab==='addresses' && <UserAddresses></UserAddresses>}
-                            {activeTab==='profile' && <UserProfile onLogout={()=>setLogout(true)} onDeleted={handleDeleted}></UserProfile>}
+                            {activeTab==='profile' && <UserProfile onDeleted={handleDeleted}></UserProfile>}
                         </div>
+
+                        {/* the tab row hides logout on tablets and phones , so it sits here at the end of every tab */}
+                        <Button onClick={()=>setLogout(true)} icon="fa-solid fa-right-from-bracket" label="Logout" variant="profile-edit profile-edit-danger profile-logout"></Button>
                     </div>
                 </div>
             </section>
