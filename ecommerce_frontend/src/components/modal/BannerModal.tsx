@@ -3,6 +3,7 @@ import {useSelector , useDispatch} from 'react-redux'
 import * as yup from 'yup'
 import useScrollLock from '../../hooks/UseScrollLock.ts'
 import {saveBanner} from '../../store/asyncThunk/bannerThunk.ts'
+import {fetchCategories} from '../../store/asyncThunk/categoryThunk.ts'
 import {resetSaveStatus} from '../../store/slice/banner/bannerSlice.ts'
 import {isPngOrJpeg , isSmallImage} from '../../utils/imageFile.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
@@ -13,6 +14,10 @@ import type {BannerModalProps , BannerErrors , BannerField , BannerImageSlot , B
 import {Button} from '../common/Button.tsx'
 import {Input} from '../common/Input.tsx'
 import {ImageField} from '../common/ImageField.tsx'
+import {Select} from '../common/Select.tsx'
+import {DateInput} from '../common/DateInput.tsx'
+import {Checkbox} from '../button/Checkbox.tsx'
+import {shopPageOptions} from '../../utils/shopPages.ts'
 
 // the picked file is checked here , yup only checks the text fields
 function imageError(file:File){
@@ -37,12 +42,21 @@ export function BannerModal({banner , onClose} : BannerModalProps){
     const auth = useSelector((state:RootState)=>state.adminAuth);
     const dispatch = useDispatch<AppDispatch>();
     const {saving:isSaving , saveStatus} = useSelector((state:RootState)=>state.banner);
+    const categories = useSelector((state:RootState)=>state.category.items);
+    const [isShown , setShown] = useState<boolean>(banner?.isActive ?? true);
+    const [useStart , setStart] = useState<string>(banner?.startsAt ?? '');
+    const [useEnd , setEnd] = useState<string>(banner?.endsAt ?? '');
 
     const [errors , setErrors] = useState<BannerErrors>({});
     const [files , setFiles] = useState<BannerFiles>({topImage:null , midImage:null , boxImage:null});
     const [previews , setPreviews] = useState<BannerPreviews>({topImage:banner?.topImage ?? '' , midImage:banner?.midImage ?? '' , boxImage:banner?.boxImage ?? ''});
     const [imageKeys , setImageKeys] = useState<BannerImageKeys>({topImage:0 , midImage:0 , boxImage:0});
     const hasBox = previews.boxImage!=='';
+
+    // the categories may have changed since the list was loaded
+    useEffect(()=>{
+        dispatch(fetchCategories());
+    },[])
 
     // an old 'saved' must not close this one , so the status is idle while it is open
     useEffect(()=>{
@@ -128,6 +142,9 @@ export function BannerModal({banner , onClose} : BannerModalProps){
         if(hasBox && String(data.boxImageAlt ?? '').trim()===''){
             imageErrors.boxImageAlt = 'Box image alt text is required when there is a box image';
         }
+        if(useStart!=='' && useEnd!=='' && useEnd < useStart){
+            imageErrors.endsAt = 'Show until must be on or after Show from';
+        }
         try{
             const values = await bannerSchema.validate(data , {abortEarly:false});
             if(Object.keys(imageErrors).length > 0){
@@ -138,7 +155,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
 
             // the body keeps the saved urls , the thunk uploads a newly picked file and uses its url instead
             // an empty box image clears it on the server
-            const body = {line1:values.line1 , line2:values.line2 , line3:values.line3 , line4:values.line4 , eyebrow:values.eyebrow , description:values.description , tagline:values.tagline , topImage:banner?.topImage ?? '' , topImageAlt:values.topImageAlt , midImage:banner?.midImage ?? '' , midImageAlt:values.midImageAlt , boxImage:hasBox ? (banner?.boxImage ?? '') : '' , boxImageAlt:hasBox ? (values.boxImageAlt ?? '') : ''};
+            const body = {line1:values.line1 , line2:values.line2 , line3:values.line3 , line4:values.line4 , eyebrow:values.eyebrow , description:values.description , tagline:values.tagline , topImage:banner?.topImage ?? '' , topImageAlt:values.topImageAlt , midImage:banner?.midImage ?? '' , midImageAlt:values.midImageAlt , boxImage:hasBox ? (banner?.boxImage ?? '') : '' , boxImageAlt:hasBox ? (values.boxImageAlt ?? '') : '' , link:values.link , isActive:isShown , startsAt:useStart , endsAt:useEnd};
             dispatch(saveBanner({id:banner?._id ?? '' , body , files:{topImage:files.topImage , midImage:files.midImage , boxImage:hasBox ? files.boxImage : null} , token:auth.accessToken ?? ''}));
         }
         catch(err){
@@ -189,6 +206,24 @@ export function BannerModal({banner , onClose} : BannerModalProps){
 
                         <div className="w-[100%]">
                             <Input label="Tagline" name="tagline" maxLength={60} defaultValue={banner?.tagline} placeholder="( Everything You Love, All in One Place )" isRequired={true} error={errors.tagline} onChange={()=>clearError('tagline')}></Input>
+                        </div>
+
+                        <div className="w-[100%] flex flex-col gap-[12px] pt-[16px] border-solid border-t-[1px] border-[var(--line)]">
+                            <div>
+                                <label htmlFor="link" className="block eyebrow">Shop now button opens <span className="red-text">*</span></label>
+                                <Select key={categories.length} name="link" options={shopPageOptions(categories , banner?.link ?? '')} defaultValue={banner?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                                {errors.link && <p className="red-text">{errors.link}</p>}
+                            </div>
+                            <Checkbox label="Show on the home page" checked={isShown} onChange={()=>setShown(prev=>!prev)}></Checkbox>
+                            <div className="flex flex-wrap gap-[16px]">
+                                <div className="w-[48%] max-sm:w-[100%]">
+                                    <DateInput label="Show from" name="startsAt" value={useStart} icon="fa-calendar" onChange={(value)=>{setStart(value);clearError('endsAt')}}></DateInput>
+                                </div>
+                                <div className="w-[48%] max-sm:w-[100%]">
+                                    <DateInput label="Show until" name="endsAt" value={useEnd} icon="fa-calendar" error={errors.endsAt} onChange={(value)=>{setEnd(value);clearError('endsAt')}}></DateInput>
+                                </div>
+                            </div>
+                            <p className="small-text muted-soft">Leave the dates empty to show it every day</p>
                         </div>
 
                         {bannerImageProps.map((prop)=>(

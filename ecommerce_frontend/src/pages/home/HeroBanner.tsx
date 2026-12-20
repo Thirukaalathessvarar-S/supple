@@ -5,7 +5,7 @@ import 'slick-carousel/slick/slick.css'
 import AOS from 'aos'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import {fetchBanners} from '../../store/asyncThunk/bannerThunk.ts'
-import {isLiveBanner} from '../../utils/banner.ts'
+import {isLiveBanner , isShownToday} from '../../utils/banner.ts'
 import type {HeroBannerProps} from '../../interfaces/types.ts'
 import {HeroSlide} from './HeroSlide.tsx'
 
@@ -16,7 +16,8 @@ export function HeroBanner({homeRef} : HeroBannerProps){
     const dispatch = useDispatch<AppDispatch>();
     const banners = useSelector((state:RootState)=>state.banner.items);
     // an old layout banner is left out , with none the hero stays empty
-    const slides = banners.filter((banner)=>isLiveBanner(banner));
+    // a banner switched off or outside its dates stays hidden too
+    const slides = banners.filter((banner)=>isLiveBanner(banner) && isShownToday(banner));
     const hasMany = slides.length > 1;
     // how many times each slide came on screen , by slide index
     const [plays , setPlays] = useState<number[]>([]);

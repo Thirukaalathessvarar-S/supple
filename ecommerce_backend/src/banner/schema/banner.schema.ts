@@ -44,6 +44,21 @@ export class Banner {
 
     @Prop({ default: '' })
     boxImageAlt: string;
+
+    // the shop now button opens this page , a category or the product list on home
+    @Prop({ default: '/#product-listing' })
+    link: string;
+
+    // off hides it from the home page without deleting it
+    @Prop({ default: true })
+    isActive: boolean;
+
+    // yyyy-mm-dd , empty means no start or no end
+    @Prop({ default: '' })
+    startsAt: string;
+
+    @Prop({ default: '' })
+    endsAt: string;
 }
 
 export const BannerSchema = SchemaFactory.createForClass(Banner);

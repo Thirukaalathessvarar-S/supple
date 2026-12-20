@@ -21,6 +21,10 @@ export const updateShowcaseSchema = yup.object({
     title4: yup.string().min(3).max(24).required(),
     description4: yup.string().min(10).max(150).required(),
     link: yup.string().matches(/^\/\S*$/, 'link must start with /').max(200).required(),
+    // tiles 1 to 3 open a page too , the whole tile is the link
+    link1: yup.string().matches(/^\/\S*$/, 'link1 must start with /').max(200).default('/#product-listing'),
+    link2: yup.string().matches(/^\/\S*$/, 'link2 must start with /').max(200).default('/#product-listing'),
+    link3: yup.string().matches(/^\/\S*$/, 'link3 must start with /').max(200).default('/#product-listing'),
 }).noUnknown();
 
 export class updateShowcaseDto {
@@ -41,4 +45,7 @@ export class updateShowcaseDto {
     title4: string;
     description4: string;
     link: string;
+    link1: string;
+    link2: string;
+    link3: string;
 }

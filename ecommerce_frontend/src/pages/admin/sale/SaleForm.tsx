@@ -1,7 +1,10 @@
-import {useState} from 'react'
+import {useState , useEffect} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import * as yup from 'yup'
 import {saveSale} from '../../../store/asyncThunk/saleThunk.ts'
+import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
+import {shopPageOptions} from '../../../utils/shopPages.ts'
+import {Select} from '../../../components/common/Select.tsx'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
 import {saleSchema} from '../../../validation/saleSchema.ts'
 import {imageError} from '../../../utils/imageFile.ts'
@@ -18,6 +21,12 @@ export function SaleForm({sale} : SaleFormProps){
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.adminAuth);
     const isSaving = useSelector((state:RootState)=>state.sale.saving);
+    const categories = useSelector((state:RootState)=>state.category.items);
+
+    // the button picks from the shop's own pages , the categories may have changed since they loaded
+    useEffect(()=>{
+        dispatch(fetchCategories());
+    },[])
     const [errors , setErrors] = useState<SaleErrors>({});
     const [files , setFiles] = useState<SaleFiles>({leftImage:null , rightImage:null , bgImage:null});
     // the saved images show first , a picked file or a remove changes them
@@ -106,7 +115,11 @@ export function SaleForm({sale} : SaleFormProps){
                     <div className="flex flex-col gap-[16px] p-[24px] max-sm:p-[16px]">
                         <Input label="Heading" name="heading" maxLength={40} defaultValue={sale?.heading} placeholder="Big Summer Sale" isRequired={true} error={errors.heading} onChange={()=>clearError('heading')} note={<p className="small-text muted-soft mt-[4px]">The last word shows a little bolder</p>}></Input>
                         <Input label="Description" name="description" isTextarea={true} rows={3} maxLength={120} defaultValue={sale?.description} placeholder="Phones and laptops at their lowest prices of the season." isRequired={true} error={errors.description} onChange={()=>clearError('description')}></Input>
-                        <Input label="Link" name="link" maxLength={200} defaultValue={sale?.link} placeholder="/special/smartphones" isRequired={true} error={errors.link} onChange={()=>clearError('link')} note={<p className="small-text muted-soft mt-[4px]">The Shop Now button opens this page of the shop</p>}></Input>
+                        <div>
+                            <label htmlFor="link" className="block eyebrow">Shop Now button opens <span className="red-text">*</span></label>
+                            <Select key={categories.length} name="link" options={shopPageOptions(categories , sale?.link ?? '')} defaultValue={sale?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                            {errors.link && <p className="red-text">{errors.link}</p>}
+                        </div>
                         <ColorInput label="Background colour" name="bgColor" defaultValue={sale?.bgColor ?? '#000000'} isRequired={true} error={errors.bgColor} onChange={()=>clearError('bgColor')} note={<p className="small-text muted-soft mt-[4px]">Shows when there is no background image , the text turns dark on a light colour</p>}></ColorInput>
                     </div>
                 </div>

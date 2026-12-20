@@ -1,7 +1,8 @@
-import {useState} from 'react'
+import {useState , useEffect} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import * as yup from 'yup'
 import {saveShowcase} from '../../../store/asyncThunk/showcaseThunk.ts'
+import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
 import {showcaseSchema} from '../../../validation/showcaseSchema.ts'
 import {showcaseTiles} from '../../../constants/showcaseTiles.ts'
@@ -9,6 +10,8 @@ import {imageError} from '../../../utils/imageFile.ts'
 import {collectErrors} from '../../../utils/collectErrors.ts'
 import type {ShowcaseFormProps , ShowcaseBody , ShowcaseErrors , ShowcaseField , ShowcaseImageSlot , ShowcaseFiles , ShowcasePreviews , ShowcaseImageKeys} from '../../../interfaces/types.ts'
 import {Input} from '../../../components/common/Input.tsx'
+import {Select} from '../../../components/common/Select.tsx'
+import {shopPageOptions} from '../../../utils/shopPages.ts'
 import {ImageField} from '../../../components/common/ImageField.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {ConfirmModal} from '../../../components/modal/ConfirmModal.tsx'
@@ -18,6 +21,7 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.adminAuth);
     const isSaving = useSelector((state:RootState)=>state.showcase.saving);
+    const categories = useSelector((state:RootState)=>state.category.items);
     const [errors , setErrors] = useState<ShowcaseErrors>({});
     const [files , setFiles] = useState<ShowcaseFiles>({image1:null , image2:null , image3:null , image4:null});
     // the saved images show first , a picked file or a remove changes them
@@ -25,6 +29,10 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
     const [imageKeys , setImageKeys] = useState<ShowcaseImageKeys>({image1:0 , image2:0 , image3:0 , image4:0});
     // the checked body waits here for a yes in the confirm modal
     const [useBody , setBody] = useState<ShowcaseBody | null>(null);
+
+    useEffect(()=>{
+        dispatch(fetchCategories());
+    },[])
 
     function clearError(field:ShowcaseField){
         setErrors(prev => ({ ...prev, [field]: '' }));
@@ -91,7 +99,12 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
                             <Input label="Image alt text" name={tile.imageAlt} maxLength={160} defaultValue={showcase?.[tile.imageAlt]} placeholder="what the picture shows" isRequired={true} error={errors[tile.imageAlt]} onChange={()=>clearError(tile.imageAlt)}></Input>
                             <Input label="Title" name={tile.title} maxLength={24} defaultValue={showcase?.[tile.title]} placeholder="Apple Vision Pro" isRequired={true} error={errors[tile.title]} onChange={()=>clearError(tile.title)} note={<p className="small-text muted-soft mt-[4px]">{tile.titleNote}</p>}></Input>
                             <Input label="Description" name={tile.description} isTextarea={true} rows={3} maxLength={150} defaultValue={showcase?.[tile.description]} placeholder="An immersive way to experience entertainment" isRequired={true} error={errors[tile.description]} onChange={()=>clearError(tile.description)}></Input>
-                            {tile.hasLink && <Input label="Link" name="link" maxLength={200} defaultValue={showcase?.link} placeholder="/special/laptops" isRequired={true} error={errors.link} onChange={()=>clearError('link')} note={<p className="small-text muted-soft mt-[4px]">The Shop now button opens this page of the shop</p>}></Input>}
+                            <div>
+                                <label htmlFor={tile.link} className="block eyebrow">Tile opens <span className="red-text">*</span></label>
+                                <Select key={categories.length} name={tile.link} options={shopPageOptions(categories , showcase?.[tile.link] ?? '')} defaultValue={showcase?.[tile.link] || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError(tile.link)}></Select>
+                                {errors[tile.link] && <p className="red-text">{errors[tile.link]}</p>}
+                                <p className="small-text muted-soft mt-[4px]">{tile.link==='link' ? 'The Shop now button opens this page' : 'A tap on the tile opens this page'}</p>
+                            </div>
                         </div>
                     </div>
                 ))}

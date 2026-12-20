@@ -23,7 +23,8 @@ export function Showcase(){
             <div className="container contents max-md:block overflow-hidden">
                 <div className="flex max-lg:flex-col">
                     <div className="w-[50%] max-lg:w-[100%] flex flex-col">
-                        <div data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="flex items-end justify-start bg-[var(--bg-soft)]">
+                        {/* each tile opens the page the admin picked */}
+                        <Link data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} to={showcase.link1 || '/#product-listing'} className="flex items-end justify-start bg-[var(--bg-soft)] cursor-pointer transition-opacity hover:opacity-90">
                             <div className="shrink-0">
                                 <img src={showcase.image1} alt={showcase.imageAlt1} className="w-[240px] max-md:w-[180px]"></img>
                             </div>
@@ -31,10 +32,10 @@ export function Showcase(){
                                 <p className="showcase-title">{showcase.title1}</p>
                                 <p className="showcase-text">{showcase.description1}</p>
                             </div>
-                        </div>
+                        </Link>
 
                         <div className="flex flex-1 max-md:flex-col">
-                            <div data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="w-[50%] max-md:w-[100%] flex items-center justify-start gap-[20px] bg-[#EDEDED]">
+                            <Link data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} to={showcase.link2 || '/#product-listing'} className="w-[50%] max-md:w-[100%] flex items-center justify-start gap-[20px] bg-[#EDEDED] cursor-pointer transition-opacity hover:opacity-90">
                                 <div className="shrink-0">
                                     <img src={showcase.image2} alt={showcase.imageAlt2} className="w-[104px]"></img>
                                 </div>
@@ -42,9 +43,9 @@ export function Showcase(){
                                     <p className="showcase-small-title text-[#262626]">{firstWords(showcase.title2)} <span className="font-medium text-[#000000]">{lastWord(showcase.title2)}</span></p>
                                     <p className="showcase-text">{showcase.description2}</p>
                                 </div>
-                            </div>
+                            </Link>
 
-                            <div data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="w-[50%] max-md:w-[100%] flex items-center justify-start gap-[16px] bg-[#353535]">
+                            <Link data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} to={showcase.link3 || '/#product-listing'} className="w-[50%] max-md:w-[100%] flex items-center justify-start gap-[16px] bg-[#353535] cursor-pointer transition-opacity hover:opacity-90">
                                 <div className="shrink-0">
                                     <img src={showcase.image3} alt={showcase.imageAlt3} className="w-[110px] max-md:w-[104px]"></img>
                                 </div>
@@ -52,7 +53,7 @@ export function Showcase(){
                                     <p className="showcase-small-title text-[#ffffff]">{firstWords(showcase.title3)} <span className="font-medium">{lastWord(showcase.title3)}</span></p>
                                     <p className="showcase-text">{showcase.description3}</p>
                                 </div>
-                            </div>
+                            </Link>
                         </div>
                     </div>
 

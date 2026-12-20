@@ -10,7 +10,7 @@ import type {Banner} from '../../interfaces/types.ts'
 import {Pagination} from '../../components/common/Pagination.tsx'
 import usePagination from '../../hooks/UsePagination.ts'
 import {Button} from '../../components/common/Button.tsx'
-import {bannerHeadline , isLiveBanner} from '../../utils/banner.ts'
+import {bannerHeadline , isLiveBanner , bannerStatus} from '../../utils/banner.ts'
 
 const pageSize = 10;
 
@@ -63,7 +63,7 @@ export function AdminBanner(){
                     <div className="product-row eyebrow text-[var(--muted)] bg-[var(--bg-soft)]">
                         <span className="flex-1 min-w-0">Banner</span>
                         <span className="w-[16%] max-md:hidden">Small heading</span>
-                        <span className="w-[18%] max-sm:w-[34%]">Images</span>
+                        <span className="w-[18%] max-sm:w-[34%]">Status</span>
                         <span className="w-[16%] max-sm:hidden">Added</span>
                         <span className="w-[14%] max-md:w-[24%] max-sm:w-[30%]">Actions</span>
                     </div>
@@ -82,7 +82,7 @@ export function AdminBanner(){
                             </div>
                             <span className="label w-[16%] max-md:hidden truncate">{banner.eyebrow || '-'}</span>
                             {/* an old layout banner is not shown on the home page , the tag tells the admin to edit it */}
-                            <span className="w-[18%] max-sm:w-[34%] overflow-hidden">{isLiveBanner(banner) ? <span className="label">{banner.boxImage ? '3 images' : '2 images'}</span> : <span className="tag">Hidden , old layout</span>}</span>
+                            <span className="w-[18%] max-sm:w-[34%] overflow-hidden">{isLiveBanner(banner) ? <span className="label">{bannerStatus(banner)} · {banner.boxImage ? '3 images' : '2 images'}</span> : <span className="tag">Hidden , old layout</span>}</span>
                             <span className="text-muted-sm w-[16%] max-sm:hidden">{formatDate(banner.createdAt)}</span>
                             {/* edit and delete stay on this row , so their clicks do not open the details */}
                             <span onClick={(event)=>event.stopPropagation()} className="w-[14%] max-md:w-[24%] max-sm:w-[30%] flex justify-start gap-[4px]">
