@@ -3008,7 +3008,7 @@ h3 {
 .buy-bar{
     @apply
     hidden
-    max-md:flex
+    max-lg:flex
     sticky
     bottom-[0px]
     z-40

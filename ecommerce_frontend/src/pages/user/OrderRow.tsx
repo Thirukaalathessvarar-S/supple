@@ -1,3 +1,4 @@
+import {useState} from 'react'
 import {Link , useNavigate} from 'react-router'
 import {useSelector , useDispatch} from 'react-redux'
 import type {RootState , AppDispatch} from '../../store/store.ts'
@@ -27,6 +28,9 @@ export function OrderRow({order} : OrderRowProps){
     const placedOn = new Date(order.createdAt).toLocaleDateString('en-US' , {year:'numeric' , month:'short' , day:'2-digit'});
     const arrival = arrivalText(order);
     const isFinished = order.status==='delivered' || order.status==='cancelled';
+    // a missing or broken picture shows a plain tile , never the alt text
+    const [isBroken , setBroken] = useState<boolean>(false);
+    const picture = order.items[0]?.image ?? '';
 
     // the cart opens only when something went in , otherwise the toast explains and the shopper stays here
     async function handleBuyAgain(){
@@ -45,7 +49,10 @@ export function OrderRow({order} : OrderRowProps){
         <div className="order-row">
             {/* each row opens its own order , the same address the notifications use */}
             <Link to={`/order?id=${order._id}`} title="See this order" className="flex-1 flex items-center gap-[16px] max-sm:gap-[12px] overflow-hidden">
-                <img src={order.items[0]?.image} alt={order.items[0]?.title ?? 'Ordered product'} className="max-w-[56px] w-[100%] shrink-0 aspect-square object-cover rounded-[8px] bg-[var(--tint)]"></img>
+                {picture==='' || isBroken ?
+                    <span title="No picture" className="img-placeholder max-w-[56px] w-[100%] shrink-0 aspect-square rounded-[8px]"><i className="fa-regular fa-image"></i></span>
+                    : <img src={picture} alt={order.items[0]?.title ?? 'Ordered product'} onError={()=>setBroken(true)} className="max-w-[56px] w-[100%] shrink-0 aspect-square object-cover rounded-[8px] bg-[var(--tint)]"></img>
+                }
                 <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
                     <p className="label truncate">#{order._id.slice(-6).toUpperCase()}</p>
                     <p className="row-meta">{placedOn} • {itemCount} {itemCount===1 ? 'item' : 'items'}</p>
