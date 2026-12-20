@@ -14,4 +14,5 @@ export const bannerSchema = yup.object({
     midImageAlt:textRule('Middle image alt text' , 3 , 160),
     // only needed when there is a box image , the modal checks that on submit
     boxImageAlt:optionalText('Box image alt text' , 160),
+    link:yup.string().required('Shop now button opens is required'),
 })

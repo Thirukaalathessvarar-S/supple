@@ -324,6 +324,9 @@ export type Showcase = {
     title4:string;
     description4:string;
     link:string;                         // the button of tile 4 opens it , like /special/laptops
+    link1?:string;                       // the page tiles 1 to 3 open , missing on a showcase saved before them
+    link2?:string;
+    link3?:string;
     updatedAt:string;
 }
 
@@ -345,6 +348,9 @@ export type ShowcaseBody = {
     title4:string;
     description4:string;
     link:string;
+    link1:string;
+    link2:string;
+    link3:string;
 }
 
 export type ShowcaseResponse = {
@@ -390,7 +396,7 @@ export type SaveShowcaseQuery = {
     token:string;
 }
 
-export type ShowcaseField = 'image1' | 'imageAlt1' | 'title1' | 'description1' | 'image2' | 'imageAlt2' | 'title2' | 'description2' | 'image3' | 'imageAlt3' | 'title3' | 'description3' | 'image4' | 'imageAlt4' | 'title4' | 'description4' | 'link'
+export type ShowcaseField = 'image1' | 'imageAlt1' | 'title1' | 'description1' | 'image2' | 'imageAlt2' | 'title2' | 'description2' | 'image3' | 'imageAlt3' | 'title3' | 'description3' | 'image4' | 'imageAlt4' | 'title4' | 'description4' | 'link' | 'link1' | 'link2' | 'link3'
 
 export type ShowcaseErrors = {
     image1?:string;
@@ -410,6 +416,9 @@ export type ShowcaseErrors = {
     title4?:string;
     description4?:string;
     link?:string;
+    link1?:string;
+    link2?:string;
+    link3?:string;
 }
 
 // one tile of the admin form , the names of its four fields
@@ -418,9 +427,9 @@ export type ShowcaseTileProp = {
     imageAlt:'imageAlt1' | 'imageAlt2' | 'imageAlt3' | 'imageAlt4';
     title:'title1' | 'title2' | 'title3' | 'title4';
     description:'description1' | 'description2' | 'description3' | 'description4';
+    link:'link1' | 'link2' | 'link3' | 'link';      // tile 4 opens its page from the Shop now button , the others from the whole tile
     label:string;
     titleNote:string;
-    hasLink:boolean;                     // only tile 4 has the Shop now button
 }
 
 export type ShowcaseFormProps = {
@@ -1171,6 +1180,10 @@ export type Banner = {
     midImageAlt:string;
     boxImage:string;                     // empty when the banner has no box image
     boxImageAlt:string;
+    link?:string;                        // the shop now button's page , banners saved before it go to the product list
+    isActive?:boolean;                   // false hides it , missing on old banners means shown
+    startsAt?:string;                    // yyyy-mm-dd , empty or missing means no start date
+    endsAt?:string;                      // yyyy-mm-dd , empty or missing means no end date
     createdAt?:string;
     updatedAt?:string;
 }
@@ -1253,7 +1266,7 @@ export type ConfirmModalProps = {
     onClose:()=>void;
 }
 
-export type BannerField = 'line1' | 'line2' | 'line3' | 'line4' | 'eyebrow' | 'description' | 'tagline' | 'topImage' | 'topImageAlt' | 'midImage' | 'midImageAlt' | 'boxImage' | 'boxImageAlt'
+export type BannerField = 'line1' | 'line2' | 'line3' | 'line4' | 'eyebrow' | 'description' | 'tagline' | 'topImage' | 'topImageAlt' | 'midImage' | 'midImageAlt' | 'boxImage' | 'boxImageAlt' | 'link' | 'endsAt'
 
 
 export type BannerViewProps = {
@@ -1286,6 +1299,10 @@ export type BannerBody = {
     midImageAlt:string;
     boxImage:string;
     boxImageAlt:string;
+    link:string;
+    isActive:boolean;
+    startsAt:string;
+    endsAt:string;
 }
 
 export type BannerErrors = {
@@ -1302,6 +1319,8 @@ export type BannerErrors = {
     midImageAlt?:string;
     boxImage?:string;
     boxImageAlt?:string;
+    link?:string;
+    endsAt?:string;
 }
 
 export type CategoryErrors = {

@@ -58,6 +58,16 @@ export class Showcase {
     // the button of tile 4 opens this page of the shop , like /special/laptops
     @Prop({ required: true })
     link: string;
+
+    // the page each small tile opens , saved before these existed means the product list
+    @Prop({ default: '/#product-listing' })
+    link1: string;
+
+    @Prop({ default: '/#product-listing' })
+    link2: string;
+
+    @Prop({ default: '/#product-listing' })
+    link3: string;
 }
 
 export const ShowcaseSchema = SchemaFactory.createForClass(Showcase);

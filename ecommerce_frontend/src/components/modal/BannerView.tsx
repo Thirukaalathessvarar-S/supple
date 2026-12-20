@@ -1,6 +1,6 @@
 import {useEffect} from 'react'
 import useScrollLock from '../../hooks/UseScrollLock.ts'
-import {bannerHeadline , isLiveBanner} from '../../utils/banner.ts'
+import {bannerHeadline , isLiveBanner , bannerStatus} from '../../utils/banner.ts'
 import {bannerImageProps} from '../../constants/heroBanner.ts'
 import type {BannerViewProps} from '../../interfaces/types.ts'
 import {Button} from '../common/Button.tsx'
@@ -58,6 +58,10 @@ export function BannerView({banner , onClose} : BannerViewProps){
                         <div className="flex flex-col gap-[8px]">
                             <p className="eyebrow muted-color">Details</p>
                             {[
+                                {label:'Status' , value:bannerStatus(banner)},
+                                {label:'Shop now opens' , value:banner.link || '/#product-listing'},
+                                {label:'Show from' , value:banner.startsAt ?? ''},
+                                {label:'Show until' , value:banner.endsAt ?? ''},
                                 {label:'Small heading' , value:banner.eyebrow},
                                 {label:'Paragraph' , value:banner.description},
                                 {label:'Tagline' , value:banner.tagline},

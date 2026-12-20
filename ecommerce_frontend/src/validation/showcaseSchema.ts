@@ -15,5 +15,8 @@ export const showcaseSchema = yup.object({
     imageAlt4:textRule('Image alt text' , 3 , 160),
     title4:textRule('Title' , 3 , 24),
     description4:textRule('Description' , 10 , 150),
-    link:textRule('Link' , 1 , 200).matches(/^\/\S*$/ , 'Link must start with / , like /special/laptops'),
+    link:textRule('Tile opens' , 1 , 200).matches(/^\/\S*$/ , 'Tile opens must be a page of the shop'),
+    link1:textRule('Tile opens' , 1 , 200).matches(/^\/\S*$/ , 'Tile opens must be a page of the shop'),
+    link2:textRule('Tile opens' , 1 , 200).matches(/^\/\S*$/ , 'Tile opens must be a page of the shop'),
+    link3:textRule('Tile opens' , 1 , 200).matches(/^\/\S*$/ , 'Tile opens must be a page of the shop'),
 })

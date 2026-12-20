@@ -22,6 +22,15 @@ export const bannerFields = {
         is:(boxImage:string | undefined)=>Boolean(boxImage),
         then:(schema)=>schema.min(3).required('boxImageAlt is required when there is a box image'),
     }),
+    // a page of the shop , never an outside site
+    link:yup.string().matches(/^\/[a-zA-Z0-9\-/#%?=&]*$/, 'link must be a shop page like /special/beauty').max(120).default('/#product-listing'),
+    isActive:yup.boolean().default(true),
+    startsAt:yup.string().matches(/^(\d{4}-\d{2}-\d{2})?$/, 'startsAt must be yyyy-mm-dd').default(''),
+    endsAt:yup.string().matches(/^(\d{4}-\d{2}-\d{2})?$/, 'endsAt must be yyyy-mm-dd').default('')
+        .test('after-start', 'endsAt must be on or after startsAt', function(endsAt){
+            const startsAt = this.parent.startsAt;
+            return !endsAt || !startsAt || endsAt >= startsAt;
+        }),
 }
 
 export class bannerBody {
@@ -38,4 +47,8 @@ export class bannerBody {
     midImageAlt:string;
     boxImage?:string;
     boxImageAlt?:string;
+    link?:string;
+    isActive?:boolean;
+    startsAt?:string;
+    endsAt?:string;
 }
