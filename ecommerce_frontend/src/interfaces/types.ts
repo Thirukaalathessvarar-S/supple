@@ -726,8 +726,7 @@ export type ProductReview = {
     rating:number;
     comment:string;
     createdAt:string;
-    reviewerName:string;
-    reviewerEmail:string;
+    reviewerName:string;                 // the server sends no email , product data is public
     verified?:boolean;
     images?:string[];
 }
@@ -2676,4 +2675,10 @@ export type PincodeInfo = {
 // a tracking number with a button that copies it , for courier pages that can't take the number in their address
 export type CopyNumberProps = {
     number:string;
+}
+
+// why the login page asks , by the page the shopper was going to
+export type LoginReason = {
+    path:string;                         // the start of the address they were sent from
+    text:string;
 }

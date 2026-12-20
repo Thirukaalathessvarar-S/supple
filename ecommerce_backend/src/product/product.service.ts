@@ -29,8 +29,23 @@ export const approvedReviewsLookup = {
             { $match: { $expr: { $eq: ['$productId', '$$productId'] }, status: { $nin: ['pending', 'rejected'] } } },
             // aggregate skips schema defaults , so old reviews with no verified read as false here
             { $addFields: { verified: { $ifNull: ['$verified', false] } } },
+            // product data is public , so a reviewer's email never leaves the server
+            { $project: { reviewerEmail: 0 } },
         ],
         as: 'reviews',
+    },
+};
+
+// how many orders two products must share before they show as bought together
+export const minOrdersTogether = 2;
+
+// the rating shown is the average of the approved reviews , so the stars match the reviews tab
+// a product with no approved review keeps its stored rating
+export const reviewRating = {
+    $set: {
+        rating: {
+            $cond: [{ $gt: [{ $size: '$reviews' }, 0] }, { $round: [{ $avg: '$reviews.rating' }, 1] }, '$rating'],
+        },
     },
 };
 
@@ -81,6 +96,7 @@ export class ProductService implements OnModuleInit {
         const products = await this.productModel.aggregate([
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         return{
             success:true,
@@ -123,6 +139,7 @@ export class ProductService implements OnModuleInit {
             { $match: { _id: new mongoose.Types.ObjectId(id) } },
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         const product = products[0];
         if(!product){
@@ -148,6 +165,8 @@ export class ProductService implements OnModuleInit {
             { $match: { 'items.product': { $ne: productId } } },
             // an order lists a product once , so the count is the number of orders
             { $group: { _id: '$items.product', orders: { $sum: 1 }, quantity: { $sum: '$items.quantity' } } },
+            // one shared order is chance , not "frequently" , so a pair needs at least two orders
+            { $match: { orders: { $gte: minOrdersTogether } } },
             { $sort: { orders: -1, quantity: -1, _id: 1 } },
             { $lookup: { from: 'products', localField: '_id', foreignField: '_id', as: 'product' } },
             // a product deleted since the order has no match and is dropped
@@ -158,6 +177,7 @@ export class ProductService implements OnModuleInit {
             // the same shape as the other product lists
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         return{
             success:true,
@@ -200,6 +220,7 @@ export class ProductService implements OnModuleInit {
             { $match: { _id: { $in: picked } } },
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         const ordered = picked.map((id) => products.find((product: any) => String(product._id) === String(id))).filter(Boolean);
         return{
@@ -371,12 +392,13 @@ export class ProductService implements OnModuleInit {
         }
         // with a limit only one chunk is sent , without one the whole category as before
         if(limit){
-            return this.productPage({ category: category._id }, [...categoryLookup, approvedReviewsLookup], skip, limit);
+            return this.productPage({ category: category._id }, [...categoryLookup, approvedReviewsLookup, reviewRating], skip, limit);
         }
         const products = await this.productModel.aggregate([
             { $match: { category: category._id } },
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ])
         return {
             success: true,
@@ -430,12 +452,13 @@ export class ProductService implements OnModuleInit {
             ],
         };
         if(limit){
-            return this.productPage(match, [...categoryLookup, approvedReviewsLookup], skip, limit);
+            return this.productPage(match, [...categoryLookup, approvedReviewsLookup, reviewRating], skip, limit);
         }
         const products = await this.productModel.aggregate([
             { $match: match },
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         return {
             success: true,

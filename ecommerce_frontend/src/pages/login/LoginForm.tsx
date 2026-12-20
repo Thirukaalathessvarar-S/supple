@@ -11,6 +11,7 @@ import {Input} from '../../components/common/Input.tsx'
 import {PasswordInput} from '../../components/common/PasswordInput.tsx'
 import type {LoginValues , LoginErrors , AuthFormProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
+import {loginReasons , defaultLoginReason} from '../../constants/loginReasons.ts'
 
 export function LoginForm({from} : AuthFormProps){
     const [errors , setErrors] = useState<LoginErrors>({});
@@ -18,6 +19,8 @@ export function LoginForm({from} : AuthFormProps){
     const navigate = useNavigate();
     const formRef = useRef<HTMLFormElement | null>(null);
     const loginStatus = useSelector((state:RootState)=>state.account.loginStatus);
+    // the first match wins , so the wishlist and notification tabs come before the account page
+    const reason = loginReasons.find((item)=>from.startsWith(item.path))?.text ?? defaultLoginReason;
 
     // an old 'saved' must not send the user on , so the status is idle while the form is shown
     useEffect(()=>{
@@ -54,7 +57,7 @@ export function LoginForm({from} : AuthFormProps){
         <form ref={formRef} onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="flex flex-col gap-[20px] mt-[30px] bg-[#ffffff] rounded-[24px] p-[30px] max-sm:p-[20px]">
             <div>
                 <h2 className="serif-title">Welcome back</h2>
-                <p className="text-muted-sm">Log in to see your order</p>
+                <p className="text-muted-sm">{reason}</p>
             </div>
             <Input label="Email" name="email" placeholder="you@example.com" isRequired={true} error={errors.email}></Input>
             <PasswordInput label="Password" labelEnd={<Link to="/forgot-password" className="label-link">Forgot password?</Link>} name="password" isRequired={true} error={errors.password}></PasswordInput>
