@@ -9,6 +9,7 @@ import {SEARCH_DELAY_MS} from '../../constants/homeProducts.ts'
 import useDebounce from '../../hooks/UseDebounce.ts'
 import {Input} from './Input.tsx'
 import {Button} from './Button.tsx'
+import {productPath} from '../../utils/productPath.ts'
 
 export function SearchBar({id , variant , errorVariant , onSearch} : SearchBarProps){
     const navigate = useNavigate();
@@ -73,10 +74,10 @@ export function SearchBar({id , variant , errorVariant , onSearch} : SearchBarPr
         setOpen(true);
     }
 
-    function handlePick(productId:string){
+    function handlePick(productId:string , slug?:string){
         handleClose();
         onSearch?.();
-        navigate(`/product/${productId}`);
+        navigate(productPath(productId , slug));
     }
 
     // empties the box and ends the search , the box keeps focus so typing can start again
@@ -112,7 +113,7 @@ export function SearchBar({id , variant , errorVariant , onSearch} : SearchBarPr
         }
         else if(event.key==='Enter' && topProducts[activeIndex]){
             event.preventDefault();      // the row opens , the form is not sent
-            handlePick(topProducts[activeIndex]._id);
+            handlePick(topProducts[activeIndex]._id , topProducts[activeIndex].slug);
         }
     }
 
@@ -148,7 +149,7 @@ export function SearchBar({id , variant , errorVariant , onSearch} : SearchBarPr
             {isListShown &&
                 <ul className="search-select-panel">
                     {topProducts.map((product , index)=>(
-                        <li key={product._id}><Link to={`/product/${product._id}`} tabIndex={-1} onMouseMove={()=>setActiveIndex(index)} onClick={()=>{handleClose();onSearch?.()}} className={`search-result ${index===activeIndex ? 'search-select-option-active' : ''}`}>{product.title}</Link></li>
+                        <li key={product._id}><Link to={productPath(product._id , product.slug)} tabIndex={-1} onMouseMove={()=>setActiveIndex(index)} onClick={()=>{handleClose();onSearch?.()}} className={`search-result ${index===activeIndex ? 'search-select-option-active' : ''}`}>{product.title}</Link></li>
                     ))}
                 </ul>
             }

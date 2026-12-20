@@ -24,7 +24,7 @@ export function BoughtTogether({id} : BoughtTogetherProps){
                 <h2 data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="serif-title mb-[30px]">Frequently Bought Together</h2>
                 <div className="flex flex-wrap gap-[20px]">
                     {boughtTogether.map((product , index)=>(
-                        <ProductCard key={product._id} _id={product._id} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
+                        <ProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
                     ))}
                 </div>
             </div>

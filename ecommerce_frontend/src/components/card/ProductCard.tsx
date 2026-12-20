@@ -11,8 +11,9 @@ import {Button} from '../common/Button.tsx'
 import {Stars} from '../common/Stars.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
+import {productPath} from '../../utils/productPath.ts'
 
-export function ProductCard({_id , title , price , rating , images , discount , stock , reviews , index , aos} : Product & {index?:number , aos?:string}){
+export function ProductCard({_id , slug , title , price , rating , images , discount , stock , reviews , index , aos} : Product & {index?:number , aos?:string}){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const auth = useSelector((state:RootState)=>state.auth);
@@ -44,11 +45,11 @@ export function ProductCard({_id , title , price , rating , images , discount , 
         <div data-aos={aos} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className={`product-card-size ${(index ?? 0)>3 ? 'hidden' : ''} rounded-[24px] flex flex-col gap-[14px] p-[12px] max-sm:p-[10px] border-solid border-[1px] border-[var(--line)] overflow-hidden`}>
             {/* image , a square box inside the card so every card keeps one shape whatever the picture */}
             <div className="product-card-media">
-                <Link to={`/product/${_id}`}><img className="w-full h-full object-cover" src={cardImage(images?.[0])} alt={title}></img></Link>
+                <Link to={productPath(_id , slug)}><img className="w-full h-full object-cover" src={cardImage(images?.[0])} alt={title}></img></Link>
             </div>
             <div className="flex flex-col gap-[8px] px-[8px] max-sm:px-[4px]">
                 <div>
-                    <p className="product-card-title line-clamp-1" title={title}><Link to={`/product/${_id}`}>{title}</Link></p>
+                    <p className="product-card-title line-clamp-1" title={title}><Link to={productPath(_id , slug)}>{title}</Link></p>
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-[8px] gap-y-[4px]">
                     <p className="card-price product-card-price">₹{exactRupees(actualPrice)}</p>

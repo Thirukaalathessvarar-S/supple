@@ -11,8 +11,9 @@ import {Button} from '../common/Button.tsx'
 import {Stars} from '../common/Stars.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
+import {productPath} from '../../utils/productPath.ts'
 
-export function SpecialProductCard({_id , title , price , category , rating , images , discount , stock , reviews , aos , isRating = true , isWishlist = false} : SpecialProductCardProps){
+export function SpecialProductCard({_id , slug , title , price , category , rating , images , discount , stock , reviews , aos , isRating = true , isWishlist = false} : SpecialProductCardProps){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const auth = useSelector((state:RootState)=>state.auth);
@@ -44,12 +45,12 @@ export function SpecialProductCard({_id , title , price , category , rating , im
         <div data-aos={aos} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="special-card">
             {/* a square box inside the card so every card keeps one shape whatever the picture , even a broken one */}
             <div className="product-card-media">
-                <Link to={`/product/${_id}`}><img className="w-full h-full object-cover" src={cardImage(images?.[0])} alt={title}></img></Link>
+                <Link to={productPath(_id , slug)}><img className="w-full h-full object-cover" src={cardImage(images?.[0])} alt={title}></img></Link>
                 {isWishlist && isSoldOut && <span className="sold-out-tag">Out of stock</span>}
             </div>
             <div className="flex flex-col gap-[8px] px-[8px] max-sm:px-[4px]">
                 <div>
-                    <p className={`product-card-title ${isWishlist ? 'line-clamp-2' : 'line-clamp-1'}`} title={title}><Link to={`/product/${_id}`}>{title}</Link></p>
+                    <p className={`product-card-title ${isWishlist ? 'line-clamp-2' : 'line-clamp-1'}`} title={title}><Link to={productPath(_id , slug)}>{title}</Link></p>
                 </div>
                 <div className="flex flex-wrap items-baseline gap-x-[8px] gap-y-[4px]">
                     {/* a saved product that is gone shows its price greyed , with no discount to tempt */}

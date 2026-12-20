@@ -1,5 +1,5 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
-import {getProductsByCategory , searchProducts , getProductDetails , getBoughtTogether , getRelatedFor} from '../../helpers/backend_helper.ts'
+import {getProductsByCategory , searchProducts , getProductDetails , getProductBySlug , getBoughtTogether , getRelatedFor} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
 import type {Product , ProductListResult , ProductWithDetails} from '../../interfaces/types.ts'
 
@@ -26,7 +26,8 @@ export const fetchProducts = createAsyncThunk<ProductListResult , string , {reje
 // one request fills the product page , reviews and tags included
 export const fetchProductDetails = createAsyncThunk<ProductWithDetails , string , {rejectValue:string}>('productDetail/fetchProductDetails' , async (id , {rejectWithValue})=>{
     try{
-        const data = await getProductDetails(id);
+        // an old link carries the id , a new one the readable slug
+        const data = /^[0-9a-fA-F]{24}$/.test(id) ? await getProductDetails(id) : await getProductBySlug(id);
         return data.data;
     }
     catch(err){

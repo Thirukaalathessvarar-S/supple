@@ -8,6 +8,7 @@ export const searchProducts = (search: string) => get(`/${url.PRODUCT}/search`, 
 export const getProductsByCategoryPage = (category: string, skip: number, limit: number) => get(`/${url.PRODUCT}/category/${encodeURIComponent(category)}`, { params: { skip, limit } }).then((body: any): PagedProducts => body);
 export const searchProductsPage = (search: string, skip: number, limit: number) => get(`/${url.PRODUCT}/search`, { params: { search, skip, limit } }).then((body: any): PagedProducts => body);
 export const getProductDetails = (id: string) => get(`/${url.PRODUCT}/${id}`);
+export const getProductBySlug = (slug: string) => get(`/${url.PRODUCT}/slug/${encodeURIComponent(slug)}`);
 export const getBoughtTogether = (id: string) => get(`/${url.PRODUCT}/${id}/bought-together`);
 export const getRelatedFor = (ids: string[]) => get(`/${url.PRODUCT}/related`, { params: { ids: ids.join(','), limit: 4 } });
 export const getAdminProducts = () => get(`/${url.PRODUCT}/select`, { params: { select: '_id,title,category,price,discount,stock,rating,weight,brand,sku,description,tags,dimensions,returnPolicy,warrantyInformation,shippingInformation,images,createdAt,updatedAt' } });

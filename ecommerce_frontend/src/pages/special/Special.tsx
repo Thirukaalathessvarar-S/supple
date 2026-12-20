@@ -93,7 +93,7 @@ export function Special(){
                                 : visibleProducts.length === 0
                                 ? <img data-aos="fade-up" data-aos-once={true} data-aos-duration={1300} src={notFound} alt="no products found" className="block w-full max-w-[480px] mx-auto object-contain"></img>
                                 : visibleProducts.map((product)=>(
-                                    <SpecialProductCard key={product._id} _id={product._id} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos="fade-up"></SpecialProductCard>
+                                    <SpecialProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos="fade-up"></SpecialProductCard>
                                 ))
                             }
                         </div>

@@ -190,7 +190,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
                     {/* every loaded card shows , only the first 4 animate (aos misses cards added later) */}
                     <div className="container flex flex-wrap gap-[20px]">
                         {products.map((product , index)=>(
-                            <ProductCard key={product._id} _id={product._id} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
+                            <ProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
                         ))}
                     </div>
 

@@ -53,7 +53,7 @@ export function UserWishlist(){
 
                 <div className="flex flex-wrap gap-[20px] p-[24px]">
                     {wishlist.items.map((product)=>(
-                        <SpecialProductCard key={product._id} _id={product._id} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} isRating={false} isWishlist={true}></SpecialProductCard>
+                        <SpecialProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} isRating={false} isWishlist={true}></SpecialProductCard>
                     ))}
                 </div>
             }

@@ -15,6 +15,7 @@ import { boughtTogetherLimitSchema } from '../common/schema/CheckLimitQuery.js';
 import { skipSchema, pageLimitSchema } from '../common/schema/CheckPageQuery.js';
 import { AdminGuard } from '../common/guards/admin.guard.js';
 import { listAdminProductDto, listAdminProductSchema } from './dto/listAdminProduct.dto.js';
+import { slugSchema } from '../common/schema/checkSlug.js';
 
 @Controller('product')
 export class ProductController {
@@ -58,6 +59,12 @@ export class ProductController {
     }
 
     // GET /product/:id/bought-together?limit=4
+    // the readable product address , above '/:id'
+    @Get('/slug/:slug')
+    getBySlug(@Param('slug' , {schema:slugSchema}) slug:string){
+        return this.productService.findBySlug(slug);
+    }
+
     @Get('/:id/bought-together')
     getBoughtTogether(@Param('id' , {schema:idSchema}) id:string , @Query('limit' , { schema: boughtTogetherLimitSchema }) limit:number){
         return this.productService.findBoughtTogether(id , limit);
