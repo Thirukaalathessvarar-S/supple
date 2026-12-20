@@ -171,7 +171,8 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
 
                     {isSoldOut ?
                         <div className="flex flex-col gap-[14px]">
-                            <div className="flex">
+                            {/* tablets and phones have Notify me in the bar pinned at the bottom , so it shows once */}
+                            <div className="flex max-lg:hidden">
                                 <NotifyMeButton productId={item._id} className="w-[48%]"></NotifyMeButton>
                             </div>
                             {relatedFor.length > 0 &&
@@ -190,8 +191,8 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                             }
                         </div>
 
-                        // phones buy from the bar pinned at the bottom , so the buttons show once
-                        : <div className="flex justify-between gap-[16px] max-md:hidden">
+                        // tablets and phones buy from the bar pinned at the bottom , so the buttons show once
+                        : <div className="flex justify-between gap-[16px] max-lg:hidden">
                             {buttonState ?
                                 <Link to='/cart' className="btn-outline btn-outline-md w-[48%]">Go to Cart</Link>
                                 : <Button onClick={handleLink} label="Add to Cart" className="w-[48%]"></Button>
