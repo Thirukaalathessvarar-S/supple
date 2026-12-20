@@ -1,9 +1,9 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
-import {getLatestReviews , getReviews , postReview , putReviewStatus , uploadImage} from '../../helpers/backend_helper.ts'
+import {getLatestReviews , getReviews , postReview , putReviewStatus , putReviewsStatus , uploadImage} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
 import {CLOUDINARY_REVIEW_FOLDER} from '../../helpers/url_helper.ts'
-import type {AdminReview , LatestReview , SendReviewQuery , ReviewStatusQuery} from '../../interfaces/types.ts'
+import type {AdminReview , LatestReview , SendReviewQuery , ReviewStatusQuery , ReviewsStatusQuery} from '../../interfaces/types.ts'
 
 export const fetchReviews = createAsyncThunk<AdminReview[] , string , {rejectValue:string}>('review/fetchReviews' , async (token , {rejectWithValue})=>{
     try{
@@ -56,5 +56,19 @@ export const setReviewStatus = createAsyncThunk<void , ReviewStatusQuery , {reje
     catch(err){
         toast.error('could not update , your admin sign in may have expired');
         return rejectWithValue(errorMessage(err , 'could not update , your admin sign in may have expired'));
+    }
+})
+
+// the picked rows in one request , the list loads again so every row shows its new status
+export const setReviewsStatus = createAsyncThunk<void , ReviewsStatusQuery , {rejectValue:string}>('review/setReviewsStatus' , async (query , {dispatch , rejectWithValue})=>{
+    try{
+        await putReviewsStatus({ids:query.ids , status:query.status} , query.token);
+        toast.success(`${query.ids.length} ${query.ids.length===1 ? 'review' : 'reviews'} ${query.status==='approved' ? 'approved' : 'rejected'}`);
+        dispatch(fetchReviews(query.token));
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not update , your admin sign in may have expired');
+        toast.error(message);
+        return rejectWithValue(message);
     }
 })

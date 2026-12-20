@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {fetchReviews , fetchLatestReviews , sendReview , setReviewStatus} from '../../asyncThunk/reviewThunk.ts'
+import {fetchReviews , fetchLatestReviews , sendReview , setReviewStatus , setReviewsStatus} from '../../asyncThunk/reviewThunk.ts'
 import type {ReviewState} from '../../../interfaces/types.ts'
 
 const initialState: ReviewState = {
@@ -74,6 +74,20 @@ const reviewSlice = createSlice({
             })
             .addCase(setReviewStatus.rejected , (state)=>{
                 state.savingId = '';
+            })
+            .addCase(setReviewsStatus.pending , (state)=>{
+                state.saving = true;
+            })
+            .addCase(setReviewsStatus.fulfilled , (state , action)=>{
+                state.saving = false;
+                state.items.forEach((item)=>{
+                    if(action.meta.arg.ids.includes(item._id)){
+                        item.status = action.meta.arg.status;
+                    }
+                });
+            })
+            .addCase(setReviewsStatus.rejected , (state)=>{
+                state.saving = false;
             })
     },
 })
