@@ -8,6 +8,7 @@ import {Button} from '../../components/common/Button.tsx'
 import {NotifyMeButton} from '../../components/button/NotifyMeButton.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
+import {productPath} from '../../utils/productPath.ts'
 
 // phones only , the price and add to cart stay at the bottom of the screen while the page scrolls
 export function BuyBar({item , productExtra , quantity} : BuyBarProps){
@@ -21,6 +22,16 @@ export function BuyBar({item , productExtra , quantity} : BuyBarProps){
     // the stock is 0 until the details arrive , so sold out waits for them
     const isLoaded = productExtra.sku!=='' || productExtra.description!=='';
     const isSoldOut = isLoaded && productExtra.stock===0;
+
+    // buy now orders only this product , the cart is left as it is
+    function handleBuyNow(){
+        if(!auth.accessToken){
+            toast(LOGIN_REQUIRED_MESSAGE);
+            navigate('/login' , {state:{from:productPath(item._id , item.slug)}});
+            return;
+        }
+        navigate(`/checkout?buy=${item._id}&qty=${quantity}`);
+    }
 
     // the same amount as the quantity picker above
     function handleAdd(){
@@ -41,10 +52,13 @@ export function BuyBar({item , productExtra , quantity} : BuyBarProps){
             {isSoldOut ?
                 <NotifyMeButton productId={item._id} className="max-sm:w-[55%]"></NotifyMeButton> :
 
-                isInCart ?
-                <Link to='/cart' className="btn-outline btn-outline-md max-sm:w-[55%]">Go to Cart</Link> :
-
-                <Button onClick={handleAdd} label="Add to Cart" className="max-sm:w-[55%]"></Button>
+                <div className="flex gap-[8px] max-sm:w-[68%]">
+                    {isInCart ?
+                        <Link to='/cart' className="btn-outline btn-outline-md max-sm:w-[50%]">Go to Cart</Link>
+                        : <Button onClick={handleAdd} label="Add to Cart" className="max-sm:w-[50%]"></Button>
+                    }
+                    <Button onClick={handleBuyNow} isDisabled={!isLoaded} label="Buy Now" variant="btn-outline btn-outline-md" className="max-sm:w-[50%] disabled:opacity-40"></Button>
+                </div>
             }
         </div>
     )
