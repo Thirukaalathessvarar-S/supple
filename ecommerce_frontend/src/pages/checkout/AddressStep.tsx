@@ -17,7 +17,7 @@ import {CheckoutBar} from './CheckoutBar.tsx'
 
 // the same place , so going back to step 1 selects the saved address picked before
 function sameAddress(saved:SavedAddress , address:AddressDefaults){
-    return saved.phone===address.phone && saved.address===address.address && saved.landmark===(address.landmark ?? '') && saved.city===address.city && saved.state===address.state && saved.pincode===address.pincode;
+    return (saved.name ?? '')===(address.name ?? '') && saved.phone===address.phone && saved.address===address.address && saved.landmark===(address.landmark ?? '') && saved.city===address.city && saved.state===address.state && saved.pincode===address.pincode;
 }
 
 // the backend refuses a 6th address
@@ -68,7 +68,7 @@ export function AddressStep({setPage , address , setAddress , delivery , orderIt
             toast.error('add an address to continue');
             return;
         }
-        setAddress({phone:picked.phone , address:picked.address , landmark:picked.landmark , city:picked.city , state:picked.state , pincode:picked.pincode});
+        setAddress({name:picked.name ?? '' , phone:picked.phone , address:picked.address , landmark:picked.landmark , city:picked.city , state:picked.state , pincode:picked.pincode});
         setPage('shipping');
     }
 

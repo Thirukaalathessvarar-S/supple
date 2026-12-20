@@ -78,8 +78,9 @@ export type OrderAddress = {
     pincode:string;
 }
 
-// no name , the backend copies the account name onto the order
+// an empty name makes the backend use the account name
 export type OrderAddressBody = {
+    name:string;
     phone:string;
     address:string;
     landmark:string;
@@ -94,6 +95,7 @@ export type AddressLabel = 'home' | 'work' | 'other'
 export type SavedAddress = {
     _id:string;
     label:AddressLabel;
+    name?:string;                        // who receives it , addresses saved before this field have none
     phone:string;
     address:string;
     landmark:string;
@@ -105,6 +107,7 @@ export type SavedAddress = {
 
 export type SavedAddressBody = {
     label:AddressLabel;
+    name:string;
     phone:string;
     address:string;
     landmark:string;
@@ -132,6 +135,7 @@ export type AddressResponse = {
 
 // what the address fields start with , the checkout values or a saved address
 export type AddressDefaults = {
+    name?:string;
     phone:string;
     address:string;
     landmark?:string;
@@ -193,6 +197,7 @@ export type ImageModalProps = {
 
 export type AddressErrors = {
     label?:string;
+    name?:string;
     phone?:string;
     city?:string;
     state?:string;
@@ -201,7 +206,7 @@ export type AddressErrors = {
     landmark?:string;
 }
 
-export type AddressField = 'label' | 'phone' | 'city' | 'state' | 'pincode' | 'address' | 'landmark'
+export type AddressField = 'label' | 'name' | 'phone' | 'city' | 'state' | 'pincode' | 'address' | 'landmark'
 
 // an axios error , the backend sends one message or a list when several fields fail
 export type ApiError = {
@@ -610,6 +615,7 @@ export type AdminOrderState = {
 }
 
 export type CheckoutErrors = {
+    name?:string;
     phone?:string;
     city?:string;
     state?:string;
@@ -618,7 +624,7 @@ export type CheckoutErrors = {
     landmark?:string;
 }
 
-export type CheckoutField = 'phone' | 'city' | 'state' | 'pincode' | 'address' | 'landmark'
+export type CheckoutField = 'name' | 'phone' | 'city' | 'state' | 'pincode' | 'address' | 'landmark'
 
 export type CardErrors = {
     cardholder?:string;
@@ -1829,6 +1835,7 @@ export type InputProps = {
     isMultiple?:boolean;
     isDisabled?:boolean;
     icon?:string;                        // a font awesome icon inside the box , like fa-phone
+    prefix?:string;                      // fixed text at the start of the box , like +91
     variant?:string;                     // extra classes on the field
     labelVariant?:string;                // the label's text class , eyebrow by default
     note?:React.ReactNode;               // a hint or counter under the error

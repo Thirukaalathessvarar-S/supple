@@ -2054,6 +2054,23 @@ h3 {
     pl-[40px];
 }
 
+/* a box that starts with fixed text , like +91 before a phone number */
+.input-prefixed{
+    @apply
+    pl-[52px];
+}
+
+.input-prefix{
+    @apply
+    absolute
+    left-[14px]
+    top-1/2
+    -translate-y-1/2
+    text-[length:var(--input-size)]
+    leading-[calc(var(--input-size)+4px)]
+    text-[color:var(--muted)];
+}
+
 .input-password{
     @apply
     pr-[60px];

@@ -47,6 +47,7 @@ export class createOrderDto {
     promoCode?: string;
     pointsToUse?: number;
     address: {
+        name: string;
         phone: string;
         address: string;
         landmark: string;

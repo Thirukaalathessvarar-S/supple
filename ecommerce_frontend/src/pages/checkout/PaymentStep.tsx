@@ -114,6 +114,7 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
 
             // buy now leaves the cart alone , a cart checkout takes only the ordered products out of the cart
             const body: OrderBody = {address:{
+                name:address.name ?? '',
                 phone:address.phone,
                 address:address.address,
                 landmark:address.landmark ?? '',

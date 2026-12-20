@@ -103,7 +103,7 @@ export class OrderService {
         await this.pincodeService.check(dto.address.pincode, dto.address.state);
         const { lines, items, subtotal } = await this.buildLines(dto, currentUser.userId);
 
-        // the form has no name field , the courier label uses the account name copied at order time
+        // the receiver's name from the address , the account name when it has none
         const buyer = await this.userModel.findById(currentUser.userId);
         if (!buyer) {
             throw new NotFoundException('User not found');
@@ -172,7 +172,7 @@ export class OrderService {
 
         let order;
         try {
-            order = await this.orderModel.create({ user: currentUser.userId, items, address: { ...dto.address, name: buyer.name }, paymentMethod: dto.paymentMethod, deliveryOption, deliveryFee, subtotal, promoCode: promoUse?.promo.code ?? '', discount, pointsUsed, pointsDiscount, pointsSources, total, expectedDelivery, pointsEarned });
+            order = await this.orderModel.create({ user: currentUser.userId, items, address: { ...dto.address, name: dto.address.name || buyer.name }, paymentMethod: dto.paymentMethod, deliveryOption, deliveryFee, subtotal, promoCode: promoUse?.promo.code ?? '', discount, pointsUsed, pointsDiscount, pointsSources, total, expectedDelivery, pointsEarned });
         }
         catch (err) {
             await this.restoreStock(taken);
