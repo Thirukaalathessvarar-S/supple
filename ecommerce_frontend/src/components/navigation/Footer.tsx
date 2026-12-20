@@ -1,4 +1,4 @@
-import {Link} from 'react-router'
+import {Link , useLocation} from 'react-router'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
 import gPay from '../../assets/vector/g-pay.svg'
@@ -16,6 +16,12 @@ const paymentMethods = [
 
 export function Footer(){
     const isSignedIn = useSelector((state:RootState)=>state.auth.username!=='');
+    const {pathname} = useLocation();
+
+    // checkout keeps the shopper on the way to paying , so no footer links there
+    if(pathname==='/checkout'){
+        return null;
+    }
 
     return(
         <>
@@ -28,7 +34,7 @@ export function Footer(){
                 </div>
 
                 {footerGroups.map((group)=>(
-                    <div key={group.title} data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="flex-1 max-sm:flex-none max-sm:w-[47%] flex flex-col gap-[10px]">
+                    <div key={group.title} data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="flex-1 max-sm:flex-none max-sm:w-[31%] flex flex-col gap-[10px]">
                         <h2 className="footer-title white-text">{group.title}</h2>
                         {group.links.filter((link)=>!(link.isGuestOnly && isSignedIn)).map((link)=>(
                             <Link key={link.label} to={link.to} className="text-muted-sm link white-text">{link.label}</Link>

@@ -1,12 +1,20 @@
+import {useState} from 'react'
 import type {OrderItemCardProps} from '../../interfaces/types.ts'
 import {cardImage} from '../../utils/cardImage.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
 
 export function OrderItemCard({item} : OrderItemCardProps){
+    // a missing or broken picture shows a plain tile , never the alt text
+    const [isBroken , setBroken] = useState<boolean>(false);
+    const picture = cardImage(item.image);
+
     return(
         <div className='flex gap-[15px] font-lato'>
             <div className='order-item-image relative w-[12.3%] max-md:w-[16%] max-sm:w-[26%]'>
-                <img src={cardImage(item.image)} alt={item.title} className='absolute inset-0 w-[100%] h-[100%] object-contain'></img>
+                {picture==='' || isBroken ?
+                    <span title="No picture" className='img-placeholder absolute inset-0'><i className="fa-regular fa-image"></i></span>
+                    : <img src={picture} alt={item.title} onError={()=>setBroken(true)} className='absolute inset-0 w-[100%] h-[100%] object-contain'></img>
+                }
             </div>
             <div className='flex-1 flex flex-col pt-[2px] overflow-hidden'>
                 <div className='flex justify-between gap-[16px] max-sm:flex-col max-sm:gap-[6px]'>

@@ -1931,6 +1931,7 @@ export type ButtonProps = {
     variant?:string;                     // the index.css look : btn , btn-outline , btn-icon ...
     className?:string;                   // layout only : gap , margin , width
     type?:'button' | 'submit';
+    form?:string;                        // the id of a form the button sends from outside it , like the pinned checkout bar
     title?:string;                       // needed on icon-only buttons
     isDisabled?:boolean;
     tabIndex?:number;
