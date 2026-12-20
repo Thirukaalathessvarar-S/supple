@@ -1,7 +1,7 @@
 import {useState , useEffect} from 'react'
 import * as yup from 'yup'
 import {useDispatch , useSelector} from 'react-redux'
-import {Link} from 'react-router'
+import {Link , useSearchParams} from 'react-router'
 import type {AppDispatch , RootState} from '../../store/store.ts'
 import {sendResetLink} from '../../store/asyncThunk/authThunk.ts'
 import {resetForgotStatus} from '../../store/slice/account/accountSlice.ts'
@@ -16,6 +16,10 @@ export function ForgotPasswordForm(){
     const [sentTo , setSentTo] = useState<string>('');
     const dispatch = useDispatch<AppDispatch>();
     const forgotStatus = useSelector((state:RootState)=>state.account.forgotStatus);
+    // the admin sign in opens this page with ?for=admin , its link and the way back go to the admin side
+    const [searchParams] = useSearchParams();
+    const isAdmin = searchParams.get('for')==='admin';
+    const loginPath = isAdmin ? '/admin/login' : '/login';
 
     // an old 'saved' must not show the sent message when the page opens again
     useEffect(()=>{
@@ -31,7 +35,7 @@ export function ForgotPasswordForm(){
             const values:ForgotPasswordValues = await forgotPasswordSchema.validate(data , {abortEarly:false});
             setErrors({});
             setSentTo(values.email);
-            dispatch(sendResetLink({email:values.email}));
+            dispatch(sendResetLink({email:values.email , isAdmin}));
         }
         catch(err){
             if(err instanceof yup.ValidationError){
@@ -52,7 +56,7 @@ export function ForgotPasswordForm(){
                     <h2 className="serif-title">Check your email</h2>
                     <p className="text-muted-sm wrap-anywhere">If an account exists for {sentTo} , we have sent a link to reset the password. It works for 15 minutes.</p>
                 </div>
-                <Link to="/login" className="btn-outline">Back to login</Link>
+                <Link to={loginPath} className="btn-outline">Back to login</Link>
             </div>
         )
     }
@@ -65,7 +69,7 @@ export function ForgotPasswordForm(){
             </div>
             <Input label="Email" name="email" placeholder="you@example.com" isRequired={true} error={errors.email} onChange={()=>setErrors({})}></Input>
             <Button type="submit" label="Send reset link" isDisabled={forgotStatus==='saving'}></Button>
-            <Link to="/login" className="label-link text-center">Back to login</Link>
+            <Link to={loginPath} className="label-link text-center">Back to login</Link>
         </form>
     )
 }

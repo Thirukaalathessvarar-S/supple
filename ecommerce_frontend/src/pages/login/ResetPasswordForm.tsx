@@ -1,7 +1,7 @@
 import {useState , useEffect} from 'react'
 import * as yup from 'yup'
 import {useDispatch , useSelector} from 'react-redux'
-import {Link , useNavigate} from 'react-router'
+import {Link , useNavigate , useSearchParams} from 'react-router'
 import type {AppDispatch , RootState} from '../../store/store.ts'
 import {resetPassword , EXPIRED_LINK} from '../../store/asyncThunk/authThunk.ts'
 import {resetResetStatus} from '../../store/slice/account/accountSlice.ts'
@@ -17,6 +17,9 @@ export function ResetPasswordForm({token} : ResetPasswordFormProps){
     const navigate = useNavigate();
     const {resetStatus , error} = useSelector((state:RootState)=>state.account);
     const isExpired = token==='' || (resetStatus==='failed' && error===EXPIRED_LINK);
+    // an admin's email link carries for=admin , so they go back to the admin sign in
+    const [searchParams] = useSearchParams();
+    const isAdmin = searchParams.get('for')==='admin';
 
     // an old 'saved' must not send the user on , so the status is idle while the page is shown
     useEffect(()=>{
@@ -30,7 +33,7 @@ export function ResetPasswordForm({token} : ResetPasswordFormProps){
     useEffect(()=>{
         if(resetStatus==='saved'){
             dispatch(resetResetStatus());
-            navigate('/login');
+            navigate(isAdmin ? '/admin/login' : '/login');
         }
     },[resetStatus])
 
@@ -64,7 +67,7 @@ export function ResetPasswordForm({token} : ResetPasswordFormProps){
                     <h2 className="serif-title">This link is no longer active</h2>
                     <p className="text-muted-sm">This link has ended. Request a new one , a reset link works for 15 minutes and only once.</p>
                 </div>
-                <Link to="/forgot-password" className="btn">Get a new link</Link>
+                <Link to={isAdmin ? '/forgot-password?for=admin' : '/forgot-password'} className="btn">Get a new link</Link>
             </div>
         )
     }
@@ -78,7 +81,7 @@ export function ResetPasswordForm({token} : ResetPasswordFormProps){
             <PasswordInput label="New password" name="newPassword" isRequired={true} error={errors.newPassword} onChange={()=>clearError('newPassword')}></PasswordInput>
             <PasswordInput label="Confirm new password" name="confirmPassword" isRequired={true} error={errors.confirmPassword} onChange={()=>clearError('confirmPassword')}></PasswordInput>
             <Button type="submit" label="Change password" isDisabled={resetStatus==='saving'}></Button>
-            <Link to="/login" className="label-link text-center">Back to login</Link>
+            <Link to={isAdmin ? '/admin/login' : '/login'} className="label-link text-center">Back to login</Link>
         </form>
     )
 }

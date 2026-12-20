@@ -810,6 +810,12 @@ export type ForgotPasswordBody = {
     email:string;
 }
 
+// the admin sign in has its own forgot password , only an admin account gets a link
+export type ForgotPasswordQuery = {
+    email:string;
+    isAdmin:boolean;
+}
+
 export type ResetPasswordValues = {
     newPassword:string;
     confirmPassword:string;

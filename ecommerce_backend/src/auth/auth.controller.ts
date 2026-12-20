@@ -41,6 +41,13 @@ export class AuthController {
         return this.authService.forgotPassword(dto);
     }
 
+    // the same answer for any email , only an admin account gets a link , and it opens the admin sign in afterwards
+    @Post('admin/forgot-password')
+    @HttpCode(HttpStatus.OK)
+    adminForgotPassword(@Body({ schema: forgotPasswordSchema }) dto: forgotPasswordDto) {
+        return this.authService.forgotPassword(dto, 'admin');
+    }
+
     @Post('reset-password')
     @HttpCode(HttpStatus.OK)
     resetPassword(@Body({ schema: resetPasswordSchema }) dto: resetPasswordDto) {

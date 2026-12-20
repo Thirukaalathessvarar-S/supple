@@ -7,9 +7,9 @@ export const loginSchema = yup.object({
 })
 
 export const registerSchema = yup.object({
-    username:textRule('Create Username' , 3 , 50).matches(/^[a-zA-Z0-9 ]+$/ , 'Create Username can only contain letters, numbers and spaces'),
+    username:textRule('Full name' , 3 , 50).matches(/^[a-zA-Z0-9 ]+$/ , 'Full name can only contain letters, numbers and spaces'),
     email:emailRule('Email'),
-    password:newPasswordRule('Create Password')
+    password:newPasswordRule('Password')
 })
 
 export const adminLoginSchema = yup.object({

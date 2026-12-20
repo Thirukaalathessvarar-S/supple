@@ -177,8 +177,8 @@ export class AuthService {
     }
 
     // always the same answer , so the form can not be used to find out which emails have an account
-    async forgotPassword(dto: forgotPasswordDto) {
-        const user = await this.userModel.findOne({ email: dto.email, role: 'user' }).select('name email');
+    async forgotPassword(dto: forgotPasswordDto, role: 'user' | 'admin' = 'user') {
+        const user = await this.userModel.findOne({ email: dto.email, role }).select('name email');
         // a second ask within a minute is ignored , so one inbox can not be flooded
         const recent = user ? await this.passwordResetTokenModel.exists({ user: user._id, createdAt: { $gt: new Date(Date.now() - 60 * 1000) } }) : null;
         if (user && !recent) {
@@ -187,7 +187,7 @@ export class AuthService {
             await this.passwordResetTokenModel.deleteMany({ user: user._id });
             await this.passwordResetTokenModel.create({ user: user._id, tokenHash: hashToken(token), expiresAt: new Date(Date.now() + 15 * 60 * 1000) });
             // not awaited , the answer should not wait on gmail
-            void this.emailResetLink(user, token);
+            void this.emailResetLink(user, token, role === 'admin');
         }
         return {
             success: true,
@@ -213,9 +213,10 @@ export class AuthService {
     }
 
     // a failed email must never fail the request
-    private async emailResetLink(user: { name: string; email: string }, token: string) {
+    private async emailResetLink(user: { name: string; email: string }, token: string, isAdmin: boolean) {
         try {
-            const link = `${this.config.get<string>('SHOP_URL', 'http://localhost:5173')}/reset-password?token=${token}`;
+            // an admin's link sends them back to the admin sign in once the password is changed
+            const link = `${this.config.get<string>('SHOP_URL', 'http://localhost:5173')}/reset-password?token=${token}${isAdmin ? '&for=admin' : ''}`;
             const mail = await resetPasswordEmail(user.name, link);
             await this.mailer.send({ to: user.email, subject: mail.subject, html: mail.html });
         }
