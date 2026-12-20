@@ -1,4 +1,4 @@
-import { BadRequestException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
+import { BadRequestException, ConflictException, HttpStatus, Injectable, NotFoundException, OnModuleInit } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Order } from './schema/order.schema.js';
 import { Cart } from '../cart/schema/cart.schema.js';
@@ -21,25 +21,39 @@ import { RewardPointService } from './reward-point.service.js';
 import { ConfigService } from '@nestjs/config';
 import { Mailer } from '@nestjs/mail';
 import { orderEmail, OrderEmailKind } from '../mail/OrderEmail.js';
-import { orderNumber, orderUpdateText } from '../common/utils/orderNumber.js';
+import { orderNumber, orderUpdateText, openOrderStatuses, firstOrderNumber } from '../common/utils/orderNumber.js';
+import { Counter } from './schema/counter.schema.js';
 import { cancelReasonText } from '../common/utils/cancelReasons.js';
 import { updateOrderStatusDto } from './dto/updateOrderStatus.dto.js';
 
 // the statuses each status can move to
+// packed and out for delivery can be skipped , an order never goes back
 export const orderSteps: { [status: string]: string[] } = {
-    placed: ['shipped', 'cancelled'],
-    shipped: ['delivered', 'cancelled'],
+    placed: ['packed', 'shipped', 'cancelled'],
+    packed: ['shipped', 'cancelled'],
+    shipped: ['out_for_delivery', 'delivered', 'cancelled'],
+    out_for_delivery: ['delivered', 'cancelled'],
     delivered: [],
     cancelled: [],
 };
 
+// the same items and quantities , in any order
+function sameItems(a: { product: any; quantity: number }[], b: { product: any; quantity: number }[]) {
+    const key = (items: { product: any; quantity: number }[]) => items.map((item) => `${String(item.product)}:${item.quantity}`).sort().join(',');
+    return key(a) === key(b);
+}
+
+// an identical order this soon after the last one is almost always a second tap
+const duplicateWindowMinutes = 5;
+
 @Injectable()
-export class OrderService {
+export class OrderService implements OnModuleInit {
     constructor(
         @InjectModel(Order.name) private orderModel: any,
         @InjectModel(Cart.name) private cartModel: any,
         @InjectModel(Product.name) private productModel: any,
         @InjectModel(User.name) private userModel: any,
+        @InjectModel(Counter.name) private counterModel: any,
         private notificationService: NotificationService,
         private promoService: PromoService,
         private settingService: SettingService,
@@ -49,6 +63,26 @@ export class OrderService {
         private config: ConfigService,
         private pincodeService: PincodeService,
     ) {}
+
+    // orders placed before short numbers get one , oldest first , then new orders carry on after them
+    // this writes to every such order once , the next start finds none left
+    async onModuleInit() {
+        try {
+            const missing = await this.orderModel.find({ orderNumber: { $exists: false } }).select('_id').sort({ createdAt: 1, _id: 1 }).lean();
+            for (const order of missing) {
+                await this.orderModel.updateOne({ _id: order._id, orderNumber: { $exists: false } }, { $set: { orderNumber: await this.nextOrderNumber() } });
+            }
+        }
+        catch {
+            // a failed backfill never stops the server , those orders show the id until the next start
+        }
+    }
+
+    // the next short number , atomic so two orders never share one
+    private async nextOrderNumber() {
+        const counter = await this.counterModel.findOneAndUpdate({ key: 'order' }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true });
+        return firstOrderNumber - 1 + counter.seq;
+    }
 
     async restoreStock(items: { product: any; quantity: number }[]) {
         for (const item of items) {
@@ -102,6 +136,14 @@ export class OrderService {
         // before anything is read or taken , an order to a pin code we do not deliver to goes no further
         await this.pincodeService.check(dto.address.pincode, dto.address.state);
         const { lines, items, subtotal } = await this.buildLines(dto, currentUser.userId);
+
+        // the same items from the same shopper a few minutes ago is a double tap , not a second order
+        const since = new Date(Date.now() - duplicateWindowMinutes * 60 * 1000);
+        const recent = await this.orderModel.find({ user: currentUser.userId, createdAt: { $gte: since }, status: { $ne: 'cancelled' } }).select('items orderNumber').lean();
+        const twin = recent.find((order: any) => sameItems(order.items, items));
+        if (twin) {
+            throw new ConflictException(`You placed this same order a few minutes ago (#${orderNumber(twin._id, twin.orderNumber)}) , check your orders before ordering again`);
+        }
 
         // the receiver's name from the address , the account name when it has none
         const buyer = await this.userModel.findById(currentUser.userId);
@@ -173,7 +215,7 @@ export class OrderService {
 
         let order;
         try {
-            order = await this.orderModel.create({ user: currentUser.userId, items, address: { ...dto.address, name: dto.address.name || buyer.name }, paymentMethod: dto.paymentMethod, deliveryOption, deliveryFee, subtotal, promoCode: promoUse?.promo.code ?? '', discount, pointsUsed, pointsDiscount, pointsSources, total, expectedDelivery, pointsEarned });
+            order = await this.orderModel.create({ orderNumber: await this.nextOrderNumber(), user: currentUser.userId, items, address: { ...dto.address, name: dto.address.name || buyer.name }, paymentMethod: dto.paymentMethod, deliveryOption, deliveryFee, subtotal, promoCode: promoUse?.promo.code ?? '', discount, pointsUsed, pointsDiscount, pointsSources, total, expectedDelivery, pointsEarned });
         }
         catch (err) {
             await this.restoreStock(taken);
@@ -310,6 +352,8 @@ export class OrderService {
 
         // each step keeps its date , so the shopper's timeline can show when it happened
         const stamps: { [status: string]: object } = {
+            packed: { packedAt: new Date() },
+            out_for_delivery: { outForDeliveryAt: new Date() },
             shipped: { shippedAt: new Date(), courier: courier ?? '', trackingNumber: trackingNumber ?? '' },
             delivered: { deliveredAt: new Date() },
             cancelled: { cancelledAt: new Date(), cancelledBy: 'store', cancelReason: cancelReason ?? 'other' },
@@ -320,7 +364,7 @@ export class OrderService {
         }
         // a failed notification never fails the status change
         const why = status === 'cancelled' ? cancelReasonText[cancelReason ?? 'other'] ?? '' : '';
-        await this.shopperNotificationService.notifyOrderUpdate(found.user, found._id, 'order', `Your order #${orderNumber(found._id)} ${orderUpdateText[status]}${why}`).catch(() => {});
+        await this.shopperNotificationService.notifyOrderUpdate(found.user, found._id, 'order', `Your order #${orderNumber(found._id, found.orderNumber)} ${orderUpdateText[status]}${why}`).catch(() => {});
         if (status === 'delivered') {
             await this.creditPoints(order);
         }
@@ -354,7 +398,7 @@ export class OrderService {
     // credited points are the batches that have not expired , pending ones are on orders that are not delivered or cancelled yet
     async findPoints(currentUser: { userId: string; role: string }) {
         const { usable, next, expiries } = await this.rewardPoints.summary(currentUser.userId);
-        const open = await this.orderModel.find({ user: currentUser.userId, status: { $in: ['placed', 'shipped'] } }).select('pointsEarned');
+        const open = await this.orderModel.find({ user: currentUser.userId, status: { $in: openOrderStatuses } }).select('pointsEarned');
         const pending = open.reduce((sum: number, order: any) => sum + (order.pointsEarned ?? 0), 0);
         return {
             success: true,

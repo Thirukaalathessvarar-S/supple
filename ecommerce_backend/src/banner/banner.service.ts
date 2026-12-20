@@ -2,19 +2,26 @@ import { BadRequestException, HttpStatus, Injectable, NotFoundException } from '
 import { InjectModel } from '@nestjs/mongoose';
 import mongoose from 'mongoose';
 import { Banner } from './schema/banner.schema.js';
+import { Product } from '../product/schema/product.schema.js';
+import { linkPrice } from '../common/utils/linkPrice.js';
 import { createBannerDto } from './dto/createBanner.dto.js';
 import { updateBannerDto } from './dto/updateBanner.dto.js';
 
 @Injectable()
 export class BannerService {
-    constructor(@InjectModel(Banner.name) private bannerModel:any){}
+    constructor(
+        @InjectModel(Banner.name) private bannerModel:any,
+        @InjectModel(Product.name) private productModel:any,
+    ){}
 
     async getBanner(){
-        const banners = await this.bannerModel.find().sort({ createdAt: -1 });
+        const banners = await this.bannerModel.find().sort({ createdAt: -1 }).lean();
+        // a banner that opens one product shows its price and offer on the slide
+        const withPrices = await Promise.all(banners.map(async (banner: any) => ({ ...banner, price: await linkPrice(this.productModel, banner.link) })));
         return{
             success:true,
             statusCode:HttpStatus.OK,
-            data:banners
+            data:withPrices
         }
     }
 

@@ -13,6 +13,7 @@ import usePagination from '../../hooks/UsePagination.ts'
 import {Input} from '../../components/common/Input.tsx'
 import {Select} from '../../components/common/Select.tsx'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
+import {ReturnApproveModal} from '../../components/modal/ReturnApproveModal.tsx'
 import {ReturnRejectModal} from '../../components/modal/ReturnRejectModal.tsx'
 import {ReturnReceivedModal} from '../../components/modal/ReturnReceivedModal.tsx'
 
@@ -30,6 +31,7 @@ export function AdminReturns(){
     // every status change asks first , reject asks for a note and received asks about the stock
     const [useDecision , setDecision] = useState<ReturnDecision | null>(null);
     const [useReject , setReject] = useState<AdminReturnRequest | null>(null);
+    const [useApprove , setApprove] = useState<AdminReturnRequest | null>(null);
     const [useReceived , setReceived] = useState<AdminReturnRequest | null>(null);
 
     const requestedCount = requests.filter((request)=>request.status==='requested').length;
@@ -72,7 +74,10 @@ export function AdminReturns(){
 
     // the select shows the saved status , so a closed window or a failed change goes back on its own
     function handleStatus(request:AdminReturnRequest , status:string){
-        if(status==='approved' || status==='refunded'){
+        if(status==='approved'){
+            setApprove(request);
+        }
+        if(status==='refunded'){
             setDecision({request , status});
         }
         if(status==='rejected'){
@@ -175,8 +180,8 @@ export function AdminReturns(){
                 <Pagination currentPage={currentPage} totalPages={totalPages} start={start} shown={visibleRequests.length} total={filteredRequests.length} onPage={setPage}></Pagination>
             </section>
 
-            {useDecision && (useDecision.status==='approved' ?
-                <ConfirmModal icon="fa-check" title="Approve return?" text={`${useDecision.request.user?.name ?? 'The shopper'} is told to send the items back. Nothing is refunded yet.`} label="Approve" action={()=>handleDecision(useDecision)} onClose={()=>setDecision(null)}></ConfirmModal>
+            {useApprove && <ReturnApproveModal request={useApprove} onClose={()=>setApprove(null)}></ReturnApproveModal>}
+            {useDecision && (useDecision.status==='approved' ? null
                 : <ConfirmModal icon="fa-indian-rupee-sign" title="Mark as refunded?" text={`Confirm you have sent ₹ ${wholeRupees(useDecision.request.refundAmount)} to ${useDecision.request.user?.name ?? 'the shopper'}. This only records it , the money is sent by hand.`} label="Mark refunded" action={()=>handleDecision(useDecision)} onClose={()=>setDecision(null)}></ConfirmModal>
             )}
             {useReject && <ReturnRejectModal request={useReject} onClose={()=>setReject(null)}></ReturnRejectModal>}

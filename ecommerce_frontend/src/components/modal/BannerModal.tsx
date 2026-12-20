@@ -17,7 +17,7 @@ import {Input} from '../common/Input.tsx'
 import {ImageField} from '../common/ImageField.tsx'
 import {DateInput} from '../common/DateInput.tsx'
 import {Checkbox} from '../button/Checkbox.tsx'
-import {SearchSelect} from '../../components/common/SearchSelect.tsx'
+import {SearchSelect} from '../common/SearchSelect.tsx'
 import {shopPageSearch} from '../../utils/shopPages.ts'
 import {BannerPreview} from '../card/BannerPreview.tsx'
 

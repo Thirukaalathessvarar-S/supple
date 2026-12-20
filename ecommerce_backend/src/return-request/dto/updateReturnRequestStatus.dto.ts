@@ -9,10 +9,13 @@ export const updateReturnRequestStatusSchema = yup.object({
     }),
     // only read when the status is received
     restock: yup.boolean(),
+    // only read on approval , the day a courier comes for the items , yyyy-mm-dd , empty means the shopper sends them to the store's address
+    pickupDate: yup.string().matches(/^(\d{4}-\d{2}-\d{2})?$/, 'pickupDate must be a date like 2026-12-24'),
 }).noUnknown();
 
 export class updateReturnRequestStatusDto {
     status: 'approved' | 'rejected' | 'received' | 'refunded';
     adminNote?: string;
     restock?: boolean;
+    pickupDate?: string;
 }

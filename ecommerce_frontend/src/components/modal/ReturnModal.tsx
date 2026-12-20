@@ -15,6 +15,7 @@ import {Button} from '../common/Button.tsx'
 import {Input} from '../common/Input.tsx'
 import {Select} from '../common/Select.tsx'
 import {Checkbox} from '../button/Checkbox.tsx'
+import {orderLabel} from '../../utils/orderLabel.ts'
 
 const maxNote = 300;
 
@@ -98,7 +99,7 @@ export function ReturnModal({order , onClose} : ReturnModalProps){
                                 <span className="icon-box bg-[var(--bg-soft)] text-[var(--ink)]"><i className="fa-solid fa-rotate-left fa-fw"></i></span>
                                 <div className="flex flex-col gap-[2px]">
                                     <h3>Return items</h3>
-                                    <p className="text-muted-sm">Order #{order._id.slice(-6).toUpperCase()}{check?.eligible && ` · return by ${new Date(check.deadline).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}`}</p>
+                                    <p className="text-muted-sm">Order #{orderLabel(order)}{check?.eligible && ` · return by ${new Date(check.deadline).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}`}</p>
                                 </div>
                             </div>
                             <Button onClick={onClose} title="Close" icon="fa-solid fa-xmark" variant="modal-close"></Button>

@@ -10,19 +10,22 @@ function stepDot(reached:number , step:number){
     return step===reached ? 'track-dot-current' : 'track-dot';
 }
 
-// where the order is , placed , shipped and delivered with the day each happened , the same tracker as a return
+// where the order is , placed , packed , shipped , out for delivery and delivered with the day each happened , the same tracker as a return
+// a step the store skipped still shows done once the order is past it , with no day
 export function OrderTimeline({order} : OrderTimelineProps){
     const reached = orderSteps.indexOf(order.status);
     const steps: OrderTimelineStep[] = [
         {label:'Placed' , date:order.createdAt , isDone:reached >= 0},
-        {label:'Shipped' , date:order.shippedAt ?? '' , isDone:reached >= 1},
-        {label:'Delivered' , date:order.deliveredAt ?? '' , isDone:reached >= 2},
+        {label:'Packed' , date:order.packedAt ?? '' , isDone:reached >= 1},
+        {label:'Shipped' , date:order.shippedAt ?? '' , isDone:reached >= 2},
+        {label:'Out for delivery' , date:order.outForDeliveryAt ?? '' , isDone:reached >= 3},
+        {label:'Delivered' , date:order.deliveredAt ?? '' , isDone:reached >= 4},
     ];
 
     return(
         <div className="flex pt-[6px]">
             {steps.map((step , index)=>(
-                <div key={step.label} className="w-[33.33%] flex flex-col items-center gap-[8px]">
+                <div key={step.label} className="w-[20%] flex flex-col items-center gap-[8px]">
                     <div className="w-[100%] flex items-center">
                         <span className={index===0 ? 'flex-1' : index <= reached ? 'track-line-done' : 'track-line'}></span>
                         <span className={stepDot(reached , index)}></span>

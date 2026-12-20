@@ -2,6 +2,7 @@ import {Link} from 'react-router'
 import {SpawnText} from '../../components/common/SpawnText.tsx'
 import {letterStep , letterDuration , heroAnchor} from '../../constants/heroBanner.ts'
 import type {HeroSlideProps} from '../../interfaces/types.ts'
+import {exactRupees} from '../../utils/rupees.ts'
 
 export function HeroSlide({banner , play} : HeroSlideProps){
     const titleLines = [banner.line1 , banner.line2 , banner.line3 , banner.line4];
@@ -54,6 +55,10 @@ export function HeroSlide({banner , play} : HeroSlideProps){
 
                 <div data-aos="fade-right" data-aos-anchor={heroAnchor} data-aos-once={true} data-aos-duration={1600} data-aos-delay={restDelay} className='flex flex-col justify-between gap-[16px] max-md:gap-[12px] max-sm:gap-[20px] max-lg:items-start'>
                     <p className='w-[75%] max-lg:w-auto max-sm:w-[100%] red-text text-nowrap'>{banner.tagline}</p>
+                    {/* a slide that opens one product shows what it costs today and its offer */}
+                    {banner.price &&
+                        <p className='hero-price'>₹{exactRupees(Math.round(banner.price.price * (100 - banner.price.discount) / 100))}{banner.price.discount > 0 && <><span className='hero-price-was'>₹{exactRupees(banner.price.price)}</span><span className='hero-price-off'>{banner.price.discount}% off</span></>}</p>
+                    }
                     <Link to={banner.link || '/#product-listing'} className='btn-outline btn-pill text-nowrap'>Shop now</Link>
                 </div>
 

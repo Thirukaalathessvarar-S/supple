@@ -57,7 +57,7 @@ export type CartQuantityBody = {
     quantity:number;
 }
 
-export type OrderStatus = 'placed' | 'shipped' | 'delivered' | 'cancelled'
+export type OrderStatus = 'placed' | 'packed' | 'shipped' | 'out_for_delivery' | 'delivered' | 'cancelled'
 
 // title , image and price are copied when the order is placed
 export type OrderItem = {
@@ -151,7 +151,7 @@ export type SearchSelectProps = {
     defaultValue?:string;
     placeholder?:string;
     onChange?:(value:string)=>void;     // runs when a value is picked or cleared
-    sendValues?:Record<string , string>;   // label to the value sent , when the two differ , like a product name to its page
+    sendValues?:{[label:string]:string}; // label to the value sent , when the two differ , like a product name to its page
 }
 
 export type AddressFieldsProps = {
@@ -549,6 +549,9 @@ export type Order = {
     cancelReason?:CancelReason | '';
     courier?:string;                     // filled by the admin when it ships , may be empty
     trackingNumber?:string;
+    orderNumber?:number;                 // SUP-10234 , older orders get one when the server starts
+    packedAt?:string;                    // orders from before these steps have none
+    outForDeliveryAt?:string;
 }
 
 export type CancelReason = 'out_of_stock' | 'not_reachable' | 'address_issue' | 'payment_failed' | 'other'
@@ -1221,6 +1224,7 @@ export type Banner = {
     endsAt?:string;                      // yyyy-mm-dd , empty or missing means no end date
     createdAt?:string;
     updatedAt?:string;
+    price?:TilePrice | null;             // read only , set when the banner opens one product
 }
 
 export type BannerImageSlot = 'topImage' | 'midImage' | 'boxImage'
@@ -1496,6 +1500,7 @@ export type ReviewNewProps = {
 // a shopper on the admin customers page , with their orders newest first
 export type CustomerOrder = {
     _id:string;
+    orderNumber?:number;
     total:number;
     status:OrderStatus;
     createdAt:string;
@@ -2231,9 +2236,54 @@ export type OrderStatusOption = {
     tone:string;                         // the index.css class that colors the status
 }
 
+// a courier whose name the admin types , and its tracking page
+export type CourierLink = {
+    name:string;                         // lower case , matched inside what the admin typed
+    url:string;                          // {number} is replaced by the tracking number
+}
+
+// which sheet the print window shows
+export type PrintKind = 'invoice' | 'slip'
+
+export type PrintSheet = {
+    order:Order;
+    kind:PrintKind;
+}
+
+export type InvoiceModalProps = {
+    order:Order;
+    kind:PrintKind;
+    onClose:()=>void;
+}
+
+// one help page , about , contact , shipping , returns , privacy or terms
+export type HelpPage = {
+    slug:string;
+    title:string;
+    intro:string;
+    sections:{heading:string , text:string}[];
+}
+
+// what the help pages read from Settings
+export type HelpPageValues = {
+    freeDeliveryFrom:number | null;
+    deliveryFee:number;
+    codLimit:number;
+    contactPhone:string;
+    contactEmail:string;
+    contactAddress:string;
+    returnWindowDays:number;
+}
+
+export type NeedHelpProps = {
+    order:Order;
+}
+
 export type OrderStatusOptions = {
     placed:OrderStatusOption;
+    packed:OrderStatusOption;
     shipped:OrderStatusOption;
+    out_for_delivery:OrderStatusOption;
     delivered:OrderStatusOption;
     cancelled:OrderStatusOption;
 }
@@ -2422,6 +2472,7 @@ export type ReturnRequest = {
     note:string;
     status:ReturnStatus;
     adminNote:string;                    // always set on a rejection
+    pickupDate?:string;                  // yyyy-mm-dd , set on approval when a courier picks up , empty means the shopper sends the items
     fullOrder:boolean;
     refundAmount:number;                 // worked out by the server
     restock:boolean;
@@ -2492,8 +2543,10 @@ export type ReturnEligibilityQuery = {
 // an admin step , a rejection needs the note and received may put the items back in stock
 export type ReturnStatusBody = {
     status:'approved' | 'rejected' | 'received' | 'refunded';
+    // pickupDate is only read on approval
     adminNote?:string;
     restock?:boolean;
+    pickupDate?:string;
 }
 
 export type ReturnStatusQuery = {

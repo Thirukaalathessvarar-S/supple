@@ -4,7 +4,7 @@ import {RUPEES_PER_POINT} from '../../constants/rewardPoints.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
 import * as yup from 'yup'
 import {useDispatch , useSelector} from 'react-redux'
-import {useNavigate} from 'react-router'
+import {useNavigate , Link} from 'react-router'
 import type {AppDispatch , RootState} from '../../store/store.ts'
 import {registerUser} from '../../store/asyncThunk/authThunk.ts'
 import {resetRegisterStatus} from '../../store/slice/account/accountSlice.ts'
@@ -79,6 +79,7 @@ export function RegisterForm({from} : AuthFormProps){
             <Input label="Email" name="email" placeholder="you@example.com" autoComplete="email" isRequired={true} error={errors.email}></Input>
             <PasswordInput label="Password" name="password" autoComplete="new-password" isRequired={true} error={errors.password} note={<p className="text-muted-sm mt-[6px]">At least 8 characters with a letter and a number</p>}></PasswordInput>
             <Button type="submit" label="Create account"></Button>
+            <p className="small-text muted-soft text-center">By signing up you agree to the <Link to="/help/terms" target="_blank" className="link">Terms</Link> and <Link to="/help/privacy" target="_blank" className="link">Privacy Policy</Link>.</p>
         </form>
     )
 }

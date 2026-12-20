@@ -4,6 +4,7 @@ import {orderSteps} from '../../constants/orderSteps.ts'
 import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
 import {orderDate} from '../../utils/orderDate.ts'
 import {Button} from '../common/Button.tsx'
+import {orderLabel} from '../../utils/orderLabel.ts'
 
 export function OrderHistoryCard({order , isActive , onSelect} : OrderHistoryCardProps){
     const reached = orderSteps.indexOf(order.status);
@@ -23,7 +24,7 @@ export function OrderHistoryCard({order , isActive , onSelect} : OrderHistoryCar
     return(
         <Button onClick={onSelect} variant='order-history-card' className='group relative'>
             <div>
-                <p className={isActive ? 'order-history-id-active' : 'order-history-id'}>#{order._id.slice(-6).toUpperCase()}</p>
+                <p className={isActive ? 'order-history-id-active' : 'order-history-id'}>#{orderLabel(order)}</p>
                 <p className='order-history-total'>₹{order.total.toLocaleString('en-IN' , {maximumFractionDigits:0})}</p>
                 <p className='order-history-items'>{countText}</p>
             </div>

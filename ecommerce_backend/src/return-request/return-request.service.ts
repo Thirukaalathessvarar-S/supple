@@ -218,7 +218,7 @@ export class ReturnRequestService {
         };
     }
 
-    async updateStatus(id: string, { status, adminNote, restock }: updateReturnRequestStatusDto) {
+    async updateStatus(id: string, { status, adminNote, restock, pickupDate }: updateReturnRequestStatusDto) {
         const set: any = { status };
         // a rejection always has one , the schema makes it required
         if (adminNote) {
@@ -226,6 +226,9 @@ export class ReturnRequestService {
         }
         if (status === 'received') {
             set.restock = restock === true;
+        }
+        if (status === 'approved') {
+            set.pickupDate = pickupDate ?? '';
         }
         if (status === 'refunded') {
             set.refundedAt = new Date();
@@ -257,9 +260,10 @@ export class ReturnRequestService {
             throw err;
         }
 
-        const number = orderNumber(claimed.order);
+        const parent = await this.orderModel.findById(claimed.order).select('orderNumber').lean();
+        const number = orderNumber(claimed.order, parent?.orderNumber);
         const texts = {
-            approved: `Your return for order #${number} is approved , please send the items back`,
+            approved: claimed.status === 'requested' && pickupDate ? `Your return for order #${number} is approved , a courier will pick up the items on ${new Date(pickupDate).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })}` : `Your return for order #${number} is approved , please send the items back`,
             rejected: `Your return for order #${number} was not approved`,
             received: `We received the returned items for order #${number}`,
             refunded: `Your refund of ₹${claimed.refundAmount} for order #${number} is done`,

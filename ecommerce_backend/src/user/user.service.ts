@@ -1,5 +1,6 @@
 import { BadRequestException, ConflictException, HttpStatus, Injectable, NotFoundException } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
+import { openOrderStatuses } from '../common/utils/orderNumber.js';
 import mongoose from 'mongoose';
 import { User } from './schema/user.schema.js';
 import { updateUserDto } from './dto/updateUser.dto.js';
@@ -46,11 +47,11 @@ export class UserService {
     // shoppers only , newest first , each with their orders newest first and what they spent on orders that were not cancelled
     async findCustomers() {
         const users = await this.userModel.find({ role: { $ne: 'admin' } }).select('name email createdAt').sort({ createdAt: -1 }).lean();
-        const orders = await this.orderModel.find({ user: { $in: users.map((user: any) => user._id) } }).select('user total status createdAt items.quantity').sort({ createdAt: -1 }).lean();
+        const orders = await this.orderModel.find({ user: { $in: users.map((user: any) => user._id) } }).select('user orderNumber total status createdAt items.quantity').sort({ createdAt: -1 }).lean();
         const byUser = new Map<string, any[]>();
         for (const order of orders) {
             const key = String(order.user);
-            byUser.set(key, [...(byUser.get(key) ?? []), { _id: order._id, total: order.total, status: order.status, createdAt: order.createdAt, items: order.items.reduce((sum: number, item: any) => sum + item.quantity, 0) }]);
+            byUser.set(key, [...(byUser.get(key) ?? []), { _id: order._id, orderNumber: order.orderNumber, total: order.total, status: order.status, createdAt: order.createdAt, items: order.items.reduce((sum: number, item: any) => sum + item.quantity, 0) }]);
         }
         return {
             success: true,
@@ -171,7 +172,7 @@ export class UserService {
         }
         // a parcel or a refund still on its way needs the account to reach the shopper
         const [openOrder, openReturn] = await Promise.all([
-            this.orderModel.exists({ user: userId, status: { $in: ['placed', 'shipped'] } }),
+            this.orderModel.exists({ user: userId, status: { $in: openOrderStatuses } }),
             this.returnModel.exists({ user: userId, status: { $in: ['requested', 'approved', 'received'] } }),
         ]);
         if (openOrder || openReturn) {

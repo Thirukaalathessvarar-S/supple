@@ -116,8 +116,19 @@ export class Order {
     @Prop({ default: false })
     pointsCredited: boolean;
 
-    @Prop({ enum: ['placed', 'shipped', 'delivered', 'cancelled'], default: 'placed' })
+    @Prop({ enum: ['placed', 'packed', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'], default: 'placed' })
     status: string;
+
+    // the short number shoppers and the store read , SUP-10001 and up , older orders get theirs when the server starts
+    @Prop()
+    orderNumber: number;
+
+    // when the order was packed and when it went out with the delivery person , older orders have none
+    @Prop()
+    packedAt: Date;
+
+    @Prop()
+    outForDeliveryAt: Date;
 
     // when the order was marked delivered , the return window counts from here , orders delivered before this existed fall back to updatedAt
     @Prop()
@@ -152,3 +163,5 @@ OrderSchema.index({ 'items.product': 1 });
 
 // keeps the today's revenue date range fast
 OrderSchema.index({ createdAt: -1 });
+// one order per short number , orders from before numbers have none
+OrderSchema.index({ orderNumber: 1 }, { unique: true, sparse: true });

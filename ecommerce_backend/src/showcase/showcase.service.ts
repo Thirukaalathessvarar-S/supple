@@ -2,6 +2,7 @@ import { HttpStatus, Injectable } from '@nestjs/common';
 import { InjectModel } from '@nestjs/mongoose';
 import { Showcase } from './schema/showcase.schema.js';
 import { Product } from '../product/schema/product.schema.js';
+import { linkPrice } from '../common/utils/linkPrice.js';
 import { updateShowcaseDto } from './dto/updateShowcase.dto.js';
 
 @Injectable()
@@ -15,13 +16,9 @@ export class ShowcaseService {
     private async tilePrices(showcase: any) {
         const prices: Record<string, { price: number; discount: number }> = {};
         for (const field of ['link', 'link1', 'link2', 'link3']) {
-            const key = /^\/product\/([^/?#]+)$/.exec(showcase[field] ?? '')?.[1];
-            if (!key) {
-                continue;
-            }
-            const product = await this.productModel.findOne(/^[0-9a-fA-F]{24}$/.test(key) ? { _id: key } : { slug: key }).select('price discount').lean();
-            if (product) {
-                prices[field] = { price: product.price, discount: product.discount ?? 0 };
+            const price = await linkPrice(this.productModel, showcase[field]);
+            if (price) {
+                prices[field] = price;
             }
         }
         return prices;

@@ -10,6 +10,7 @@ import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {ShipOrderModalProps , ShipErrors , ShipField} from '../../interfaces/types.ts'
 import {Input} from '../common/Input.tsx'
 import {Button} from '../common/Button.tsx'
+import {orderLabel} from '../../utils/orderLabel.ts'
 
 // the courier and tracking number are optional , the shopper sees them on their order page
 export function ShipOrderModal({order , onClose} : ShipOrderModalProps){
@@ -56,7 +57,7 @@ export function ShipOrderModal({order , onClose} : ShipOrderModalProps){
                     <form onSubmit={(event)=>{event.preventDefault();handleShip(event.currentTarget)}} noValidate className="card my-auto w-[100%] max-w-[440px] flex flex-col items-center gap-[16px] p-[32px] max-sm:p-[24px] text-center text-[var(--ink)]">
                         <span className="icon-box bg-[var(--bg-soft)] text-[var(--ink)]"><i className="fa-solid fa-truck fa-fw"></i></span>
                         <h3>Mark as shipped?</h3>
-                        <p className="text-muted-sm">Order #{order._id.slice(-6).toUpperCase()} will be marked as shipped and the shopper gets an email.</p>
+                        <p className="text-muted-sm">Order #{orderLabel(order)} will be marked as shipped and the shopper gets an email.</p>
                         <div className="w-[100%] flex flex-wrap justify-between gap-y-[16px] text-left">
                             <div className="w-[48%] max-sm:w-[100%]">
                                 <Input label="Courier" labelVariant="label" name="courier" maxLength={40} placeholder="delhivery" error={errors.courier} onChange={()=>clearError('courier')}></Input>

@@ -11,6 +11,7 @@ import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {StatCardProps , TodoCardProps} from '../../interfaces/types.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {exactRupees} from '../../utils/rupees.ts'
+import {toShipStatuses} from '../../constants/orderSteps.ts'
 
 function stockBadge(stock:number){
     if(stock===0){
@@ -88,7 +89,7 @@ export function AdminDashBoard(){
     // the second line of each card , so all five cards have the same shape
     const lowStockCount = products.filter((product)=>product.stock < 10).length;
     const outOfStockCount = products.filter((product)=>product.stock===0).length;
-    const toShipCount = orders.filter((order)=>order.status==='placed').length;
+    const toShipCount = orders.filter((order)=>toShipStatuses.includes(order.status)).length;
     const returnCount = returnRequests.filter((request)=>request.status==='requested').length;
     const emptyCategoryCount = categories.filter((category)=>category.productCount===0).length;
     const pendingReviewCount = reviews.filter((review)=>review.status==='pending').length;
@@ -132,7 +133,7 @@ export function AdminDashBoard(){
             <section id="admin-todo" className="mb-[40px] max-lg:mb-[24px]">
                 <h2 className="panel-title mb-[16px]">To do today</h2>
                 <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="flex flex-wrap gap-[20px]">
-                    <TodoCard icon="fa-box-open" label="Orders to ship" count={toShipCount} to="/admin/orders?status=placed" variant="tint-green"></TodoCard>
+                    <TodoCard icon="fa-box-open" label="Orders to ship" count={toShipCount} to="/admin/orders?status=to_ship" variant="tint-green"></TodoCard>
                     <TodoCard icon="fa-rotate-left" label="Returns to review" count={returnCount} to="/admin/returns" variant="tint-gold"></TodoCard>
                     <TodoCard icon="fa-star" label="Reviews waiting" count={pendingReviewCount} to="/admin/reviews" variant="tint-sky"></TodoCard>
                     <TodoCard icon="fa-triangle-exclamation" label="Low stock" count={lowStockCount - outOfStockCount} to="/admin/products?status=low" variant="tint-violet"></TodoCard>

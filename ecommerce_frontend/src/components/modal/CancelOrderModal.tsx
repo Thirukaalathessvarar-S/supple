@@ -8,6 +8,7 @@ import type {CancelOrderModalProps , CancelReason} from '../../interfaces/types.
 import {cancelReasons} from '../../constants/cancelReasons.ts'
 import {Select} from '../common/Select.tsx'
 import {Button} from '../common/Button.tsx'
+import {orderLabel} from '../../utils/orderLabel.ts'
 
 // a store cancel always says why , the shopper reads it on their order page and in the notification
 export function CancelOrderModal({order , onClose} : CancelOrderModalProps){
@@ -35,7 +36,7 @@ export function CancelOrderModal({order , onClose} : CancelOrderModalProps){
                     <form onSubmit={(event)=>{event.preventDefault();handleCancel()}} noValidate className="card my-auto w-[100%] max-w-[440px] flex flex-col items-center gap-[16px] p-[32px] max-sm:p-[24px] text-center text-[var(--ink)]">
                         <span className="icon-box bg-[var(--bg-soft)] text-[var(--ink)]"><i className="fa-solid fa-ban fa-fw"></i></span>
                         <h3>Cancel order?</h3>
-                        <p className="text-muted-sm">Order #{order._id.slice(-6).toUpperCase()} will be cancelled and its stock goes back. {order.user?.name ?? 'The shopper'} reads the reason on their order page. This cannot be undone.</p>
+                        <p className="text-muted-sm">Order #{orderLabel(order)} will be cancelled and its stock goes back. {order.user?.name ?? 'The shopper'} reads the reason on their order page. This cannot be undone.</p>
                         <div className="w-[100%] text-left">
                             <label htmlFor="cancelReason" className="block label">Reason for the shopper <span className="red-text">*</span></label>
                             <div className="mt-[8px]">

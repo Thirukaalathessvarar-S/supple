@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { Counter, CounterSchema } from './schema/counter.schema.js';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AuthModule } from '../auth/auth.module.js';
 import { NotificationModule } from '../notification/notification.module.js';
@@ -28,6 +29,8 @@ import { User, UserSchema } from '../user/schema/user.schema.js';
       { name: Product.name, schema: ProductSchema },
       { name: Cart.name, schema: CartSchema },
       { name: Order.name, schema: OrderSchema },
+      // the running short order number
+      { name: Counter.name, schema: CounterSchema },
       { name: RewardPoint.name, schema: RewardPointSchema },
       { name: User.name, schema: UserSchema },
     ]),
