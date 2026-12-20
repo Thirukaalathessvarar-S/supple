@@ -45,7 +45,7 @@ export function AdminCustomers(){
                     <span className="w-[14%] max-md:hidden">Orders</span>
                     <span className="w-[16%] max-md:hidden">Spent</span>
                     <span className="w-[18%] max-sm:hidden">Last order</span>
-                    <span className="w-[12%] max-sm:w-[20%] text-right">Orders</span>
+                    <span className="w-[12%] max-sm:w-[20%] text-right">Details</span>
                 </div>
 
                 {loading && items.length===0 && <p className="text-muted-sm py-[20px] px-[24px]">Loading customers</p>}

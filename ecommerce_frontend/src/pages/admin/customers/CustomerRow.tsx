@@ -15,7 +15,7 @@ export function CustomerRow({customer , isOpen , onToggle} : CustomerRowProps){
                 <div className="flex-1 flex flex-col gap-[3px] overflow-hidden">
                     <p className="card-title truncate">{customer.name}</p>
                     <p className="text-muted-sm truncate">{customer.email}</p>
-                    <p className="text-muted-sm md:hidden">{customer.orderCount} {customer.orderCount===1 ? 'order' : 'orders'} , ₹{wholeRupees(customer.spent)}</p>
+                    <p className="text-muted-sm hidden max-md:block">{customer.orderCount} {customer.orderCount===1 ? 'order' : 'orders'} , ₹{wholeRupees(customer.spent)}</p>
                 </div>
                 <span className="label w-[14%] max-md:hidden">{customer.orderCount}</span>
                 <span className="label w-[16%] max-md:hidden">₹{wholeRupees(customer.spent)}</span>

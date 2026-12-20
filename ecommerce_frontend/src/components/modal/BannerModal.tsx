@@ -15,10 +15,10 @@ import type {BannerDraft , BannerModalProps , BannerErrors , BannerField , Banne
 import {Button} from '../common/Button.tsx'
 import {Input} from '../common/Input.tsx'
 import {ImageField} from '../common/ImageField.tsx'
-import {Select} from '../common/Select.tsx'
 import {DateInput} from '../common/DateInput.tsx'
 import {Checkbox} from '../button/Checkbox.tsx'
-import {shopPageOptions} from '../../utils/shopPages.ts'
+import {SearchSelect} from '../../components/common/SearchSelect.tsx'
+import {shopPageSearch} from '../../utils/shopPages.ts'
 import {BannerPreview} from '../card/BannerPreview.tsx'
 
 // the picked file is checked here , yup only checks the text fields
@@ -191,7 +191,8 @@ export function BannerModal({banner , onClose} : BannerModalProps){
                     </div>
 
                     <div className="flex flex-wrap gap-[16px] p-[24px] max-sm:p-[16px]">
-                        <div className="w-[100%] flex flex-col gap-[8px]">
+                        {/* stays at the top of the form while the fields below it scroll , phones keep it in the flow */}
+                        <div className="banner-preview-sticky">
                             <p className="eyebrow">Preview</p>
                             <BannerPreview draft={useDraft} previews={previews}></BannerPreview>
                         </div>
@@ -228,7 +229,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
                         <div className="w-[100%] flex flex-col gap-[12px] pt-[16px] border-solid border-t-[1px] border-[var(--line)]">
                             <div>
                                 <label htmlFor="link" className="block eyebrow">Shop now button opens <span className="red-text">*</span></label>
-                                <Select key={categories.length + products.length} name="link" options={shopPageOptions(categories , banner?.link ?? '' , products)} defaultValue={banner?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                                <div className="mt-[8px]"><SearchSelect key={categories.length + products.length} name="link" id="link" {...shopPageSearch(categories , banner?.link ?? '' , products)} defaultValue={banner?.link || '/#product-listing'} placeholder="Search a category or product" onChange={()=>clearError('link')}></SearchSelect></div>
                                 {errors.link && <p className="red-text">{errors.link}</p>}
                             </div>
                             <Checkbox label="Show on the home page" checked={isShown} onChange={()=>setShown(prev=>!prev)}></Checkbox>

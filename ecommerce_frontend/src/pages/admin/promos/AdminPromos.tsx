@@ -126,8 +126,8 @@ export function AdminPromos(){
                                     <p className="card-title truncate">{promo.code}</p>
                                     <p className="text-muted-sm">{discountText(promo)} , {promo.minOrder > 0 ? `min ${money(promo.minOrder)}` : 'no minimum'}</p>
                                     <p className="text-muted-sm">{datesText(promo)}</p>
-                                    <p className="text-muted-sm sm:hidden">{usedText(promo)}</p>
-                                    <p className="text-muted-sm md:hidden">{revenueText(promo)}</p>
+                                    <p className="text-muted-sm hidden max-sm:block">{usedText(promo)}</p>
+                                    <p className="text-muted-sm hidden max-md:block">{revenueText(promo)}</p>
                                 </div>
                                 <span className="label w-[14%] max-sm:hidden">{usedText(promo)}</span>
                                 <div className="w-[18%] max-md:hidden flex flex-col gap-[2px]">

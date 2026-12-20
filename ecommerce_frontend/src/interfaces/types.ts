@@ -151,6 +151,7 @@ export type SearchSelectProps = {
     defaultValue?:string;
     placeholder?:string;
     onChange?:(value:string)=>void;     // runs when a value is picked or cleared
+    sendValues?:Record<string , string>;   // label to the value sent , when the two differ , like a product name to its page
 }
 
 export type AddressFieldsProps = {
@@ -347,6 +348,19 @@ export type Showcase = {
     link2?:string;
     link3?:string;
     updatedAt:string;
+    prices?:ShowcasePrices;              // read only , the price of each tile that opens one product
+}
+
+export type TilePrice = {
+    price:number;
+    discount:number;
+}
+
+export type ShowcasePrices = {
+    link?:TilePrice;
+    link1?:TilePrice;
+    link2?:TilePrice;
+    link3?:TilePrice;
 }
 
 export type ShowcaseBody = {
@@ -1523,7 +1537,7 @@ export type BannerDraft = {
 }
 
 export type ShowcasePriceProps = {
-    product:AdminProduct | undefined;    // undefined when the tile opens a category
+    tile:TilePrice | undefined;          // undefined when the tile opens a category
     isLight?:boolean;                    // white text on the dark tile
 }
 
@@ -2301,6 +2315,10 @@ export type AdminTestimonial = {
     status:ReviewStatus;                 // a new testimonial is pending until the admin approves it
     createdAt:string;
     updatedAt:string;
+}
+
+export type TestimonialCardProps = {
+    testimonial:AdminTestimonial;
 }
 
 export type TestimonialState = {

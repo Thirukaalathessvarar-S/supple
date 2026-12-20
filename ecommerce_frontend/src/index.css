@@ -2884,6 +2884,43 @@ h3 {
     border-(color:--line);
 }
 
+/* the small home testimonials under the product reviews , three to a row , one on phones */
+.testimonial-card{
+    @apply
+    w-[32%]
+    max-lg:w-[48%]
+    max-md:w-[100%]
+    flex
+    flex-col
+    justify-between
+    gap-[12px]
+    p-[18px]
+    rounded-[16px]
+    bg-(color:--surface);
+}
+
+.testimonial-stars{
+    @apply
+    flex
+    gap-[2px]
+    text-[length:var(--text-muted-sm-size)]
+    text-[color:var(--tertiary)];
+}
+
+.banner-preview-sticky{
+    @apply
+    w-[100%]
+    flex
+    flex-col
+    gap-[8px]
+    sticky
+    top-[0px]
+    max-sm:static
+    z-10
+    pb-[8px]
+    bg-(color:--surface);
+}
+
 .banner-preview-title{
     @apply
     text-[length:var(--panel-title-size)]
