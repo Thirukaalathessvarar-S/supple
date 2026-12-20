@@ -23,6 +23,7 @@ import { Mailer } from '@nestjs/mail';
 import { orderEmail, OrderEmailKind } from '../mail/OrderEmail.js';
 import { orderNumber, orderUpdateText, openOrderStatuses, firstOrderNumber } from '../common/utils/orderNumber.js';
 import { Counter } from './schema/counter.schema.js';
+import { OrderLock, orderLockSeconds } from './schema/orderLock.schema.js';
 import { cancelReasonText } from '../common/utils/cancelReasons.js';
 import { updateOrderStatusDto } from './dto/updateOrderStatus.dto.js';
 
@@ -37,14 +38,10 @@ export const orderSteps: { [status: string]: string[] } = {
     cancelled: [],
 };
 
-// the same items and quantities , in any order
-function sameItems(a: { product: any; quantity: number }[], b: { product: any; quantity: number }[]) {
-    const key = (items: { product: any; quantity: number }[]) => items.map((item) => `${String(item.product)}:${item.quantity}`).sort().join(',');
-    return key(a) === key(b);
+// one key for a shopper and the items and quantities they order , in any order
+function lockKey(userId: string, items: { product: any; quantity: number }[]) {
+    return `${String(userId)}|${items.map((item) => `${String(item.product)}:${item.quantity}`).sort().join(',')}`;
 }
-
-// an identical order this soon after the last one is almost always a second tap
-const duplicateWindowMinutes = 5;
 
 @Injectable()
 export class OrderService implements OnModuleInit {
@@ -54,6 +51,7 @@ export class OrderService implements OnModuleInit {
         @InjectModel(Product.name) private productModel: any,
         @InjectModel(User.name) private userModel: any,
         @InjectModel(Counter.name) private counterModel: any,
+        @InjectModel(OrderLock.name) private orderLockModel: any,
         private notificationService: NotificationService,
         private promoService: PromoService,
         private settingService: SettingService,
@@ -82,6 +80,11 @@ export class OrderService implements OnModuleInit {
     private async nextOrderNumber() {
         const counter = await this.counterModel.findOneAndUpdate({ key: 'order' }, { $inc: { seq: 1 } }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true });
         return firstOrderNumber - 1 + counter.seq;
+    }
+
+    // a cancelled order no longer blocks the same items being ordered again
+    private async freeLock(order: any) {
+        await this.orderLockModel.deleteOne({ key: lockKey(order.user, order.items) }).catch(() => {});
     }
 
     async restoreStock(items: { product: any; quantity: number }[]) {
@@ -135,15 +138,35 @@ export class OrderService implements OnModuleInit {
     async placeOrder(dto: createOrderDto, currentUser: { userId: string; role: string }) {
         // before anything is read or taken , an order to a pin code we do not deliver to goes no further
         await this.pincodeService.check(dto.address.pincode, dto.address.state);
-        const { lines, items, subtotal } = await this.buildLines(dto, currentUser.userId);
+        const built = await this.buildLines(dto, currentUser.userId);
 
         // the same items from the same shopper a few minutes ago is a double tap , not a second order
-        const since = new Date(Date.now() - duplicateWindowMinutes * 60 * 1000);
-        const recent = await this.orderModel.find({ user: currentUser.userId, createdAt: { $gte: since }, status: { $ne: 'cancelled' } }).select('items orderNumber').lean();
-        const twin = recent.find((order: any) => sameItems(order.items, items));
-        if (twin) {
-            throw new ConflictException(`You placed this same order a few minutes ago (#${orderNumber(twin._id, twin.orderNumber)}) , check your orders before ordering again`);
+        // the lock is one insert with a unique key , so of two taps at once only one gets through
+        const key = lockKey(currentUser.userId, built.items);
+        try {
+            await this.orderLockModel.create({ key });
         }
+        catch (err: any) {
+            if (err?.code !== 11000) {
+                throw err;
+            }
+            const recent = await this.orderModel.find({ user: currentUser.userId, status: { $ne: 'cancelled' }, createdAt: { $gte: new Date(Date.now() - orderLockSeconds * 1000) } }).sort({ createdAt: -1 }).select('items orderNumber').lean();
+            const twin = recent.find((order: any) => lockKey(currentUser.userId, order.items) === key);
+            throw new ConflictException(twin ? `You placed this same order a few minutes ago (#${orderNumber(twin._id, twin.orderNumber)}). Check your orders before ordering again.` : 'This order is already being placed. Check your orders in a moment.');
+        }
+
+        // any failure frees the lock , so the shopper can try again straight away
+        try {
+            return await this.placeLocked(dto, currentUser, built);
+        }
+        catch (err) {
+            await this.orderLockModel.deleteOne({ key }).catch(() => {});
+            throw err;
+        }
+    }
+
+    // the order itself , only one request for the same items gets here at a time
+    private async placeLocked(dto: createOrderDto, currentUser: { userId: string; role: string }, { lines, items, subtotal }: { lines: { product: any; quantity: number }[]; items: any[]; subtotal: number }) {
 
         // the receiver's name from the address , the account name when it has none
         const buyer = await this.userModel.findById(currentUser.userId);
@@ -343,6 +366,7 @@ export class OrderService implements OnModuleInit {
             throw new BadRequestException(`A ${found.status} order can not be changed to ${status}`);
         }
         if (status === 'cancelled') {
+            await this.freeLock(found);
             await this.restoreStock(found.items);
             if (found.promoCode) {
                 await this.promoService.release(found.promoCode);
@@ -413,10 +437,12 @@ export class OrderService implements OnModuleInit {
             throw new NotFoundException('Order not found');
         }
         checkOwner(currentUser, found.user?.toString());
-        if (found.status !== 'placed') {
-            throw new BadRequestException('Only a placed order can be cancelled');
+        // the shopper can cancel until the parcel leaves with the courier
+        if (found.status !== 'placed' && found.status !== 'packed') {
+            throw new BadRequestException('This order has left the store and can no longer be cancelled');
         }
 
+        await this.freeLock(found);
         await this.restoreStock(found.items);
         if (found.promoCode) {
             await this.promoService.release(found.promoCode);

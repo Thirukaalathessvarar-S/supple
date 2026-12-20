@@ -5,6 +5,7 @@ import {returnReasons , returnStatusOptions , returnSteps , shopFaultReasons} fr
 import {cardImage} from '../../utils/cardImage.ts'
 import {orderDate} from '../../utils/orderDate.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {orderLabel} from '../../utils/orderLabel.ts'
 import {Button} from '../common/Button.tsx'
 
 // done steps are filled , the current one is a ring , a refunded return is all done
@@ -31,7 +32,7 @@ export function ReturnRequestCard({request , deliveryFee , isSaving , onCancel} 
         <div className="flex flex-col rounded-[3px] bg-white soft-shadow overflow-hidden">
             <div className={`card-head ${status.band} max-sm:px-[16px] max-sm:flex-wrap`}>
                 <div className="flex flex-col gap-[3px]">
-                    <p className="label">Return #{request._id.slice(-6).toUpperCase()}</p>
+                    <p className="label">Return for #{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
                     <p className="text-muted-sm">Requested on {orderDate(request.createdAt)}</p>
                 </div>
                 <span className={status.tone}>{status.label}</span>
@@ -54,7 +55,7 @@ export function ReturnRequestCard({request , deliveryFee , isSaving , onCancel} 
                             <p className="font-bold">What to do next</p>
                             {request.pickupDate ?
                                 <p>A courier will pick up the items on {new Date(request.pickupDate).toLocaleDateString('en-in' , {weekday:'short' , month:'short' , day:'numeric'})}. Keep them packed in their box.</p>
-                                : returnAddress!=='' ? <p className="wrap-anywhere">Pack the items and send them to {returnAddress}. Write #{request._id.slice(-6).toUpperCase()} on the parcel.</p>
+                                : returnAddress!=='' ? <p className="wrap-anywhere">Pack the items and send them to {returnAddress}. Write {orderLabel({_id:request.order , orderNumber:request.orderNumber})} on the parcel.</p>
                                 : <p>The store will share where to send the items.</p>
                             }
                         </div>

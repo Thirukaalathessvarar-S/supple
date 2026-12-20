@@ -9,6 +9,9 @@ export const openOrderStatuses: OrderStatus[] = ['placed' , 'packed' , 'shipped'
 // waiting to leave the store , the admin's to ship count
 export const toShipStatuses: OrderStatus[] = ['placed' , 'packed']
 
+// the shopper can cancel until the parcel leaves with the courier , the same as the server
+export const shopperCancelStatuses: OrderStatus[] = ['placed' , 'packed']
+
 // the statuses each status can move to , the same as the server
 export const nextOrderStatuses: {[status:string]:OrderStatus[]} = {
     placed:['packed' , 'shipped' , 'cancelled'],

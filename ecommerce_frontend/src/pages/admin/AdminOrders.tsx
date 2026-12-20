@@ -19,7 +19,8 @@ import {Button} from '../../components/common/Button.tsx'
 import {nextOrderStatuses , toShipStatuses} from '../../constants/orderSteps.ts'
 import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
 import {orderLabel} from '../../utils/orderLabel.ts'
-import {trackingLink} from '../../utils/trackingLink.ts'
+import {trackingLink , needsCopy} from '../../utils/trackingLink.ts'
+import {CopyNumber} from '../../components/common/CopyNumber.tsx'
 import {InvoiceModal} from '../../components/modal/InvoiceModal.tsx'
 
 const pageSize = 8;
@@ -189,6 +190,7 @@ export function AdminOrders(){
                                             {(order.discount ?? 0) > 0 && <p className="text-muted-sm">Promo : {order.promoCode} (− ₹ {wholeRupees(order.discount ?? 0)})</p>}
                                             {order.expectedDelivery && <p className="text-muted-sm">Arrives by {new Date(order.expectedDelivery).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>}
                                             {(order.courier || order.trackingNumber) && <p className="text-muted-sm">Courier : {order.courier || '-'}{order.trackingNumber ? ` , tracking ${order.trackingNumber}` : ''}{trackingLink(order.courier , order.trackingNumber)!=='' && <> , <a href={trackingLink(order.courier , order.trackingNumber)} target="_blank" rel="noreferrer" className="link">track it</a></>}</p>}
+                                            {needsCopy(order.courier , order.trackingNumber) && <div className="flex"><CopyNumber number={order.trackingNumber ?? ''}></CopyNumber></div>}
                                             <div className="flex flex-wrap gap-[8px] mt-[8px]">
                                                 <Button onClick={()=>setPrint({order , kind:'invoice'})} icon="fa-solid fa-file-invoice" label="Invoice" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>
                                                 <Button onClick={()=>setPrint({order , kind:'slip'})} icon="fa-solid fa-box" label="Packing slip" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>

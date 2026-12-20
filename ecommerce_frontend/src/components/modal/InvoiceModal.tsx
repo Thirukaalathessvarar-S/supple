@@ -101,7 +101,7 @@ export function InvoiceModal({order , kind , onClose} : InvoiceModalProps){
                                     {(order.pointsDiscount ?? 0) > 0 && <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Points used</span><span className="label">− ₹ {wholeRupees(order.pointsDiscount ?? 0)}</span></div>}
                                     <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Delivery</span><span className="label">{(order.deliveryFee ?? 0) > 0 ? `₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Free'}</span></div>
                                     <div className="flex justify-between gap-[16px] pt-[8px] border-solid border-[1px_0px_0px_0px] border-[var(--line)]"><span className="label">Total</span><span className="price">₹ {wholeRupees(order.total)}</span></div>
-                                    <p className="small-text muted-soft">Prices include GST.</p>
+                                    <p className="small-text muted-soft">Prices include all taxes.</p>
                                 </div>
                             }
                             {!isInvoice && <p className="small-text muted-soft">Tick each item as it goes in the box. No prices are shown on this slip.</p>}

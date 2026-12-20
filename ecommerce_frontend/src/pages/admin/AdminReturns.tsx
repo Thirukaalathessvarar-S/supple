@@ -5,6 +5,7 @@ import {returnNextSteps , returnReasons , returnStatusFilter , returnStatusOptio
 import {orderDate} from '../../utils/orderDate.ts'
 import {cardImage} from '../../utils/cardImage.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {orderLabel} from '../../utils/orderLabel.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {AdminReturnRequest , ReturnDecision} from '../../interfaces/types.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
@@ -38,7 +39,7 @@ export function AdminReturns(){
 
     const filteredRequests = requests.filter((request)=>{
         const text = search.trim().toLowerCase();
-        const words = `${request.user?.name ?? ''} ${request.user?.email ?? ''} ${request._id} ${request.items.map((item)=>item.title).join(' ')}`.toLowerCase();
+        const words = `${request.user?.name ?? ''} ${request.user?.email ?? ''} ${orderLabel({_id:request.order , orderNumber:request.orderNumber})} ${request.items.map((item)=>item.title).join(' ')}`.toLowerCase();
         const isStatusMatch = useStatus==='' || request.status===useStatus;
         return words.includes(text) && isStatusMatch;
     });
@@ -101,7 +102,7 @@ export function AdminReturns(){
             <section data-aos="fade-up" data-aos-once={true} data-aos-duration={1300} id="admin-returns" className="card overflow-hidden mb-[120px] max-lg:mb-[90px] max-sm:mb-[60px]">
                 <div className="flex flex-wrap gap-[12px] py-[20px] px-[24px] max-sm:px-[16px] border-solid border-[0px_0px_1px_0px] border-[var(--line)]">
                     <div className="flex-1 max-md:flex-none max-md:w-[100%]">
-                        <Input type="search" name="search" placeholder="search by shopper , product or return id" onChange={(field)=>handleSearch(field.value)}></Input>
+                        <Input type="search" name="search" placeholder="search by shopper , product or order number" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[26%] max-md:w-[100%]">
                         <Select name="statusFilter" title="Status" defaultValue="requested" options={returnStatusFilter} onChange={handleStatusFilter}></Select>
@@ -132,7 +133,7 @@ export function AdminReturns(){
                                     <div className="flex-1 flex items-center gap-[12px] overflow-hidden">
                                         <img src={cardImage(request.items[0]?.image)} alt={request.items[0]?.title ?? 'returned item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
                                         <div className="flex flex-col gap-[4px] overflow-hidden">
-                                            <p className="card-title truncate">#{request._id.slice(-6).toUpperCase()}</p>
+                                            <p className="card-title truncate">#{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
                                             <p className="text-muted-sm truncate">{count} {count===1 ? 'item' : 'items'} · {reason}</p>
                                         </div>
                                     </div>
@@ -163,7 +164,7 @@ export function AdminReturns(){
                                         <div className="w-[34%] max-md:w-[100%] flex flex-col gap-[4px]">
                                             <p className="eyebrow muted-color">Return details</p>
                                             <p className="label">{reason}</p>
-                                            <p className="text-muted-sm">Order : #{request.order.slice(-6).toUpperCase()}</p>
+                                            <p className="text-muted-sm">Order : #{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
                                             <p className="text-muted-sm">Requested : {orderDate(request.createdAt)}</p>
                                             <p className="text-muted-sm">{request.fullOrder ? 'Whole order returned' : 'Part of the order returned'}</p>
                                             {(request.status==='received' || request.status==='refunded') && <p className="text-muted-sm">{request.restock ? 'Items put back in stock' : 'Items kept out of stock'}</p>}
