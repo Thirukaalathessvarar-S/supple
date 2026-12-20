@@ -165,14 +165,14 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     return(
         <div className="container flex flex-wrap gap-[30px] items-start">
             {/* payment */}
-            <form data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} onSubmit={(event)=>{event.preventDefault();handlePlaceOrder(event.currentTarget)}} className="flex-1 max-md:flex-none max-md:w-[100%]">
+            <form data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} id="payment-form" onSubmit={(event)=>{event.preventDefault();handlePlaceOrder(event.currentTarget)}} className="flex-1 max-md:flex-none max-md:w-[100%]">
                 <h3 className="mb-[20px]">Payment</h3>
 
                 <PaymentMethods useMethod={useMethod} onMethod={handleMethod} cardErrors={cardErrors} onCardChange={(field)=>setCardErrors(prev => ({ ...prev, [field]: '' }))} upiError={upiError} onUpiChange={()=>setUpiError('')} total={total} codLimit={codLimit}></PaymentMethods>
 
                 <CheckoutBar total={total}>
                     <Button onClick={()=>setPage('shipping')} label="Back" variant="btn-outline"></Button>
-                    <Button type="submit" isDisabled={isLoading} label={useMethod==='cod' ? 'Place order' : `Pay ₹ ${wholeRupees(total)}`} className="disabled:opacity-40"></Button>
+                    <Button type="submit" form="payment-form" isDisabled={isLoading} label={useMethod==='cod' ? 'Place order' : `Pay ₹ ${wholeRupees(total)}`} className="disabled:opacity-40"></Button>
                 </CheckoutBar>
             </form>
 

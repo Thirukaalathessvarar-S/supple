@@ -2627,7 +2627,8 @@ h3 {
     [&::-webkit-scrollbar]:hidden
     flex
     flex-col
-    max-md:flex-row;
+    max-md:flex-row
+    max-md:[mask-image:linear-gradient(to_left,transparent_0px,black_48px)];
 }
 
 .account-tab{
@@ -3021,19 +3022,32 @@ h3 {
 .checkout-bar{
     @apply
     flex
+    max-lg:hidden
     justify-between
     items-center
     gap-[16px]
-    w-[100%]
-    max-lg:sticky
-    max-lg:bottom-[0px]
-    max-lg:z-40
-    max-lg:py-[12px]
-    max-lg:px-[16px]
-    max-lg:bg-(color:--surface)
-    max-lg:border-solid
-    max-lg:border-t-[1px]
-    max-lg:border-(color:--line);
+    w-[100%];
+}
+
+/* the same row pinned to the bottom of the screen on tablets and phones , short steps too */
+.checkout-bar-fixed{
+    @apply
+    hidden
+    max-lg:flex
+    fixed
+    bottom-[0px]
+    left-[0px]
+    right-[0px]
+    z-40
+    justify-between
+    items-center
+    gap-[16px]
+    py-[12px]
+    px-[16px]
+    bg-(color:--surface)
+    border-solid
+    border-t-[1px]
+    border-(color:--line);
 }
 
 /* the card drawn above the card fields , blank until the shopper types */
