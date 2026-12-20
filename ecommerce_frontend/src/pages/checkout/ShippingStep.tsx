@@ -11,6 +11,8 @@ import {fetchDeliveryEstimate} from '../../store/asyncThunk/deliveryEstimateThun
 import {estimateRange} from '../../utils/deliveryDate.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
 import {ChoiceInput} from '../../components/button/ChoiceInput.tsx'
+import {checkoutTotal} from '../../utils/checkoutTotal.ts'
+import {CheckoutBar} from './CheckoutBar.tsx'
 
 export function ShippingStep({setPage , address , delivery , setDelivery , orderItems} : ShippingStepProps){
     const dispatch = useDispatch<AppDispatch>();
@@ -20,6 +22,7 @@ export function ShippingStep({setPage , address , delivery , setDelivery , order
     const subtotal = (orderItems ?? []).reduce((sum , item)=>sum + item.price * item.quantity , 0);
     // free delivery is decided after the promo discount , like the server does
     const amount = Math.round((subtotal - (usePromo?.discount ?? 0)) * 100) / 100;
+    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom).total;
 
     // the date follows the pin code of the address picked in the step before
     useEffect(()=>{
@@ -55,10 +58,10 @@ export function ShippingStep({setPage , address , delivery , setDelivery , order
                 ))}
             </div>
 
-            <div className="flex justify-end gap-[12px]">
+            <CheckoutBar total={total}>
                 <Button onClick={()=>setPage('address')} label="Back" variant="btn-outline"></Button>
                 <Button onClick={()=>setPage('payment')} label="Next"></Button>
-            </div>
+            </CheckoutBar>
             </div>
 
             <CheckoutSummary orderItems={orderItems} delivery={delivery}></CheckoutSummary>

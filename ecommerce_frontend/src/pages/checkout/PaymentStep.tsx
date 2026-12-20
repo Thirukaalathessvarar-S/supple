@@ -18,6 +18,7 @@ import notFound from '../../assets/images/not-found.jpg'
 import {Button} from '../../components/common/Button.tsx'
 import {PromoCode} from '../../components/common/PromoCode.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {CheckoutBar} from './CheckoutBar.tsx'
 
 export function PaymentStep({setPage , address , delivery , isBuyNow , orderItems , setOrderItems} : PaymentStepProps){
     const auth = useSelector((state:RootState)=>state.auth);
@@ -31,7 +32,7 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     const [pointsChosen , setPointsChosen] = useState<number>(0);
     // the discount is what the server said , the client never works it out
     const discount = usePromo?.discount ?? 0;
-    const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    const {freeDeliveryFrom:freeFrom , codLimit} = useSelector((state:RootState)=>state.setting);
     // same rounding as the backend , so the amount shown is the amount charged
     const deliveryFee = deliveryFeeFor(deliveryChoice , Math.round((subtotal - discount) * 100) / 100 , freeFrom);
     // each point takes RUPEES_PER_POINT off the items after the promo , whole points only , at most the order limit , delivery is not paid with points
@@ -42,7 +43,9 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     const total = Math.round((subtotal - discount - pointsDiscount + deliveryFee) * 100) / 100;
     const [cardErrors , setCardErrors] = useState<CardErrors>({});
     const [upiError , setUpiError] = useState<string>('');
-    const [useMethod , setMethod] = useState<PaymentMethod>('card');
+    const [useMethod , setMethod] = useState<PaymentMethod>('upi');
+    // the admin's limit , a bigger order pays online , the server refuses it too
+    const isCodBlocked = codLimit > 0 && total > codLimit;
     const methodLabel = paymentOptions.find((option)=>option.value===useMethod)?.label ?? '';
 
     // an old 'saved' must not leave the page , the promo box checks a kept code again by itself
@@ -60,6 +63,13 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
             navigate('/order');
         }
     },[placeStatus])
+
+    // cash was picked , then the order grew past the limit
+    useEffect(()=>{
+        if(isCodBlocked && useMethod==='cod'){
+            setMethod('upi');
+        }
+    },[isCodBlocked])
 
     // the radios sit in one div , so their change events reach it
     function handleMethod(value:string){
@@ -157,12 +167,12 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
             <form data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} onSubmit={(event)=>{event.preventDefault();handlePlaceOrder(event.currentTarget)}} className="flex-1 max-md:flex-none max-md:w-[100%]">
                 <h3 className="mb-[20px]">Payment</h3>
 
-                <PaymentMethods useMethod={useMethod} onMethod={handleMethod} cardErrors={cardErrors} onCardChange={(field)=>setCardErrors(prev => ({ ...prev, [field]: '' }))} upiError={upiError} onUpiChange={()=>setUpiError('')} total={total}></PaymentMethods>
+                <PaymentMethods useMethod={useMethod} onMethod={handleMethod} cardErrors={cardErrors} onCardChange={(field)=>setCardErrors(prev => ({ ...prev, [field]: '' }))} upiError={upiError} onUpiChange={()=>setUpiError('')} total={total} codLimit={codLimit}></PaymentMethods>
 
-                <div className="flex justify-end gap-[12px]">
+                <CheckoutBar total={total}>
                     <Button onClick={()=>setPage('shipping')} label="Back" variant="btn-outline"></Button>
                     <Button type="submit" isDisabled={isLoading} label={useMethod==='cod' ? 'Place order' : `Pay ₹ ${wholeRupees(total)}`} className="disabled:opacity-40"></Button>
-                </div>
+                </CheckoutBar>
             </form>
 
             {/* summary */}
@@ -215,7 +225,7 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
                 <p className="label mb-[24px]">{methodLabel}</p>
 
                 <div className="flex justify-between mb-[12px]"><p className="label">Subtotal</p><p className="label">₹ {wholeRupees(subtotal)}</p></div>
-                <div className="flex justify-between items-center mb-[12px]"><p className="label">Delivery ({deliveryChoice.label})</p>{deliveryFee===0 ? <p className="green-text">Free</p> : <p className="label">₹ {wholeRupees(deliveryFee)}</p>}</div>
+                <div className="flex justify-between items-center mb-[12px]"><p className="label">Delivery</p>{deliveryFee===0 ? <p className="green-text">Free</p> : <p className="label">₹ {wholeRupees(deliveryFee)}</p>}</div>
                 {usePromo && <div className="flex justify-between items-center mb-[12px]"><p className="label">Discount ({usePromo.code})</p><p className="green-text">− ₹ {wholeRupees(usePromo.discount)}</p></div>}
                 {pointsOff > 0 && <div className="flex justify-between items-center mb-[12px]"><p className="label">Points ({pointsOff})</p><p className="green-text">− ₹ {wholeRupees(pointsDiscount)}</p></div>}
                 <div className="flex justify-between"><p className="label">Total</p><p className="label">₹ {wholeRupees(total)}</p></div>

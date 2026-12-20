@@ -12,6 +12,8 @@ import {AddressModal} from '../../components/modal/AddressModal.tsx'
 import {CheckoutSummary} from '../../components/card/CheckoutSummary.tsx'
 import {Button} from '../../components/common/Button.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
+import {checkoutTotal} from '../../utils/checkoutTotal.ts'
+import {CheckoutBar} from './CheckoutBar.tsx'
 
 // the same place , so going back to step 1 selects the saved address picked before
 function sameAddress(saved:SavedAddress , address:AddressDefaults){
@@ -25,6 +27,9 @@ export function AddressStep({setPage , address , setAddress , delivery , orderIt
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
     const saved = useSelector((state:RootState)=>state.address);
+    const usePromo = useSelector((state:RootState)=>state.order.promo);
+    const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    const total = orderItems===null ? null : checkoutTotal(orderItems , delivery , usePromo?.discount ?? 0 , freeFrom).total;
     const navigate = useNavigate();
     const [useSaved , setSaved] = useState<string>('');      // the picked saved address id
     const [isOpen , setOpen] = useState<boolean>(false);
@@ -75,28 +80,28 @@ export function AddressStep({setPage , address , setAddress , delivery , orderIt
             <h2 className="serif-title mb-[32px] max-lg:mb-[16px]">Address</h2>
 
             <div className="flex flex-wrap gap-[20px]">
-                {/* two cards per row , add address comes first and opens the modal */}
+                {/* two cards per row , the saved ones first with the default picked , add address opens the modal */}
                 {isLoadingSaved ?
                     <div className="w-[100%] flex flex-wrap gap-[12px]">
                         {Array.from({length:2}).map((_ , i)=>(<div key={i} className="w-[48%] max-sm:w-[100%] flex"><AddressCardSkeleton></AddressCardSkeleton></div>))}
                     </div>
                     : <div className="w-[100%] flex flex-wrap gap-[12px]">
                         <p className="w-[100%] text-muted-sm">Choose where this order goes</p>
-                        <div className="w-[48%] max-sm:w-[100%] flex">
-                            <AddAddressCard isDisabled={saved.items.length >= maxAddresses} onClick={handleAdd}></AddAddressCard>
-                        </div>
                         {saved.items.map((item)=>(
                             <div key={item._id} className="w-[48%] max-sm:w-[100%] flex">
                                 <AddressCard address={item} isSelected={item._id===pickedId} onSelect={(id)=>setSaved(id)} onEdit={handleEdit}></AddressCard>
                             </div>
                         ))}
+                        <div className="w-[48%] max-sm:w-[100%] flex">
+                            <AddAddressCard isDisabled={saved.items.length >= maxAddresses} onClick={handleAdd}></AddAddressCard>
+                        </div>
                     </div>
                 }
 
-                <div className="w-[100%] flex justify-end gap-[12px]">
+                <CheckoutBar total={total}>
                     <Button onClick={()=>navigate('/cart')} label="Back" variant="btn-outline"></Button>
                     <Button onClick={handleNext} isDisabled={isLoadingSaved} label="Next" className="disabled:opacity-40"></Button>
-                </div>
+                </CheckoutBar>
             </div>
             </div>
 

@@ -114,6 +114,7 @@ export class OrderService {
 
         // read before any stock moves , so a failed read can not leave stock taken
         const freeDeliveryFrom = await this.settingService.freeDeliveryFrom();
+        const codLimit = dto.paymentMethod === 'cod' ? await this.settingService.codLimit() : 0;
         const usablePoints = (dto.pointsToUse ?? 0) > 0 ? await this.rewardPoints.usable(currentUser.userId) : 0;
 
         // stock only goes down when enough is left , so two orders can't sell the same last piece
@@ -139,6 +140,11 @@ export class OrderService {
         const pointsUsed = Math.max(0, Math.min(dto.pointsToUse ?? 0, usablePoints, maxPointsPerOrder, Math.floor((round2(subtotal - discount)) / rupeesPerPointSpent)));
         const pointsDiscount = pointsUsed * rupeesPerPointSpent;
         const total = round2(subtotal - discount - pointsDiscount + deliveryFee);
+        // a big cash order is a risk the shop does not take , the shopper pays online instead
+        if (codLimit > 0 && total > codLimit) {
+            await this.restoreStock(taken);
+            throw new BadRequestException(`Cash on delivery is available on orders up to ₹${codLimit.toLocaleString('en-IN')} , please pay online`);
+        }
         const expectedDelivery = expectedDeliveryDate(new Date(), dto.address.pincode);
         // the points follow what was paid for the items , so no delivery fee , and the promo and the spent points are taken off
         const pointsEarned = pointsFor(subtotal - discount - pointsDiscount);

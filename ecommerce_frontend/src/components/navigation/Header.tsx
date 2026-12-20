@@ -21,6 +21,8 @@ import useShopperNotificationStream from '../../hooks/UseShopperNotificationStre
 export function Header(){
     const {pathname} = useLocation();
     const isHome = pathname==='/';
+    // checkout keeps only the logo , so nothing pulls the shopper back to browsing
+    const isCheckout = pathname==='/checkout';
     // on home the link of the section on screen is active , other pages have none
     const activeSection = useActiveSection(isHome);
     const [isOpen,setOpen] = useState<boolean>(false);
@@ -79,7 +81,14 @@ export function Header(){
         {/* aos sits on the header , not the inner div , so the menu button and the menu modal share one stacking context */}
         <header data-aos="fade-down" data-aos-once={true} className="sticky z-100 top-[0px] h-[84px] py-[10px] bg-[#000000]">
 
-                <div className="container relative w-[min(1100px,calc(100vw-96px))] flex gap-[20px] justify-between items-center max-md:justify-start max-md:gap-[30px] max-md:h-[10vh]">
+                {isCheckout &&
+                    <div className="container flex gap-[20px] justify-between items-center">
+                        <Logo variant="logo-header" isAdmin={false}></Logo>
+                        <p className="checkout-secure"><i className="fa-solid fa-lock"></i>Secure checkout</p>
+                    </div>
+                }
+
+                <div className={isCheckout ? 'hidden' : 'container relative w-[min(1100px,calc(100vw-96px))] flex gap-[20px] justify-between items-center max-md:justify-start max-md:gap-[30px] max-md:h-[10vh]'}>
                     <Logo variant="logo-header" isAdmin={false}></Logo>
 
                     {/* search , on every page */}
