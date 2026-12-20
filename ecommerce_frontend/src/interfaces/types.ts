@@ -2160,9 +2160,15 @@ export type AccountTab = {
     icon:string;
 }
 
+export type FooterLink = {
+    label:string;
+    to:string;
+    isGuestOnly?:boolean;                // only shown to a shopper who is not signed in
+}
+
 export type FooterGroup = {
     title:string;
-    links:{label:string; to:string}[];
+    links:FooterLink[];
 }
 
 export type UserSidebarProps = {

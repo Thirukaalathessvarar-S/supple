@@ -1,8 +1,10 @@
 import {Link , useLocation} from 'react-router'
 import notFound from '../assets/images/not-found.jpg'
+import usePageTitle from '../hooks/UsePageTitle.ts'
 
 // any url without a route lands here , inside the shop layout
 export function NotFound(){
+    usePageTitle('Page not found');
     const {pathname} = useLocation();
 
     return(

@@ -1,7 +1,9 @@
 import {useSearchParams} from 'react-router'
 import {ResetPasswordForm} from './ResetPasswordForm.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function ResetPassword(){
+    usePageTitle('Reset password');
     const [searchParams] = useSearchParams();
     const token = searchParams.get('token') ?? '';
 

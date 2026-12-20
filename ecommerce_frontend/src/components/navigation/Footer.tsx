@@ -1,22 +1,22 @@
 import {Link} from 'react-router'
+import {useSelector} from 'react-redux'
+import type {RootState} from '../../store/store.ts'
 import gPay from '../../assets/vector/g-pay.svg'
-import applePay from '../../assets/vector/apple-pay.svg'
-import paypal from '../../assets/vector/paypal.svg'
 import visa from '../../assets/vector/visa.svg'
 import mastercard from '../../assets/vector/mastercard.svg'
 import {Logo} from '../common/Logo.tsx'
-import {Button} from '../common/Button.tsx'
 import {footerGroups} from '../../constants/footerLinks.ts'
 
+// only what checkout takes : upi apps , visa and mastercard cards , cash is not a logo
 const paymentMethods = [
-    {src:gPay , alt:'Google Pay'},
-    {src:applePay , alt:'Apple Pay'},
-    {src:paypal , alt:'PayPal'},
+    {src:gPay , alt:'Google Pay and other UPI apps'},
     {src:visa , alt:'Visa'},
     {src:mastercard , alt:'Mastercard'}
 ]
 
 export function Footer(){
+    const isSignedIn = useSelector((state:RootState)=>state.auth.username!=='');
+
     return(
         <>
         <section className="bg-black p-[40px_0px] -mt-[10px]">
@@ -30,7 +30,7 @@ export function Footer(){
                 {footerGroups.map((group)=>(
                     <div key={group.title} data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="flex-1 max-sm:flex-none max-sm:w-[47%] flex flex-col gap-[10px]">
                         <h2 className="footer-title white-text">{group.title}</h2>
-                        {group.links.map((link)=>(
+                        {group.links.filter((link)=>!(link.isGuestOnly && isSignedIn)).map((link)=>(
                             <Link key={link.label} to={link.to} className="text-muted-sm link white-text">{link.label}</Link>
                         ))}
                     </div>
@@ -40,13 +40,14 @@ export function Footer(){
 
         <section id="copyright" className="bg-[#000000] p-[20px_0px] max-sm:p-[16px_0px]">
             <div className="container flex gap-[16px] max-sm:gap-[12px] items-center justify-between max-sm:flex-col">
-                <p className="font-satoshi text-[length:14px] max-sm:text-[length:12px] max-sm:text-center text-[#ffffff]">supple@2026-2027 .All Rights reserved</p>
+                <p className="font-satoshi text-[length:14px] max-sm:text-[length:12px] max-sm:text-center text-[#ffffff]">Copyright 2026 Supple. All rights reserved.</p>
 
                 <div className="flex gap-[8px] max-sm:gap-[6px] items-stretch max-md:flex-wrap max-sm:justify-center">
+                    {/* plain pictures , they are not buttons */}
                     {paymentMethods.map((item)=>(
-                        <Button key={item.alt} title={item.alt} variant="payment-badge">
+                        <span key={item.alt} title={item.alt} className="payment-logo">
                             <img src={item.src} alt={item.alt} className="block w-auto"></img>
-                        </Button>
+                        </span>
                     ))}
                 </div>
             </div>

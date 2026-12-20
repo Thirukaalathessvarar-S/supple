@@ -13,8 +13,10 @@ import {PromoCode} from '../../components/common/PromoCode.tsx'
 import {RelatedForItems} from '../../components/common/RelatedForItems.tsx'
 import {CartItemSkeleton} from '../../components/card/CartItemSkeleton.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function Cart(){
+    usePageTitle('Your cart');
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
     const {items:visibleItems , loading , savingId} = useSelector((state:RootState)=>state.cart);

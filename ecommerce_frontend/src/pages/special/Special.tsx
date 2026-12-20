@@ -13,6 +13,7 @@ import {Breadcrumb} from '../../components/common/Breadcrumb.tsx'
 import type {Crumb} from '../../interfaces/types.ts'
 import notFound from '../../assets/images/not-found.jpg'
 import {Button} from '../../components/common/Button.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function Special(){
     const {category} = useParams();
@@ -32,6 +33,7 @@ export function Special(){
     const isSmallCatalog = !loading && products.length < 6 && activeCount===0;
     // the category's own name , not the lower case url word
     const categoryName = !loading && products[0]?.category?.name ? products[0].category.name : (category ?? '');
+    usePageTitle(categoryName , `Shop ${categoryName} at Supple.`);
     const crumbs:Crumb[] = isBreadCrumb && products[0] ?
         [{label:products[0].category?.name ?? '' , to:`/special/${products[0].category?.name.toLowerCase()}`} , {label:category ?? '' , to:'/special/'}]
         : [{label:categoryName , to:`/special/${category}`}];
