@@ -69,7 +69,7 @@ export class OrderController {
     @UseGuards(AdminGuard)
     @Put(':id/status')
     updateStatus(@Param('id' , {schema:idSchema}) id: string, @Body({ schema: updateOrderStatusSchema }) dto: updateOrderStatusDto) {
-        return this.orderService.updateStatus(id, dto.status);
+        return this.orderService.updateStatus(id, dto);
     }
 
     @UseGuards(JwtAuthGuard)

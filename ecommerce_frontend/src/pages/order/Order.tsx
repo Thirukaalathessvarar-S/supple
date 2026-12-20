@@ -19,6 +19,11 @@ import {ReturnRequestCard} from '../../components/card/ReturnRequestCard.tsx'
 import {ReturnModal} from '../../components/modal/ReturnModal.tsx'
 import {OrderItemCard} from '../../components/card/OrderItemCard.tsx'
 import {isReturnOpen} from '../../utils/returnWindow.ts'
+import {isLate} from '../../utils/orderDelivery.ts'
+import {OrderTimeline} from '../../components/card/OrderTimeline.tsx'
+import {cancelReasons} from '../../constants/cancelReasons.ts'
+import {orderStatusFilter} from '../../constants/orderStatusOptions.ts'
+import {Select} from '../../components/common/Select.tsx'
 
 export function Order(){
     const dispatch = useDispatch<AppDispatch>();
@@ -28,9 +33,11 @@ export function Order(){
     const {items:additional , loading , error , savingId} = useSelector((state:RootState)=>state.order);
     const isReordering = useSelector((state:RootState)=>state.cart.isReordering);
     const [useCancel , setCancel] = useState<OrderType | null>(null);
-    const [searchParams] = useSearchParams();
-    const [useActive , setActive] = useState<string>(searchParams.get('id') ?? '');
-    const active = additional.find((order)=>order._id===useActive) ?? additional[0];
+    // the open order lives in the url , so each order has its own address and back works between them
+    const [searchParams , setSearchParams] = useSearchParams();
+    const active = additional.find((order)=>order._id===searchParams.get('id')) ?? additional[0];
+    const [useStatus , setStatus] = useState<string>('');
+    const listedOrders = additional.filter((order)=>useStatus==='' || order.status===useStatus);
     const {items:returns , savingId:returnSavingId} = useSelector((state:RootState)=>state.returnRequest);
     const [useReturnOrder , setReturnOrder] = useState<OrderType | null>(null);
     const [useCancelReturn , setCancelReturn] = useState<ReturnRequest | null>(null);
@@ -56,10 +63,28 @@ export function Order(){
     function deliveryText(order:OrderType){
         // an order with no delivery charge is free , whatever option it was placed with
         const label = (order.deliveryFee ?? 0)===0 ? 'Free delivery' : deliveryOptions.find((option)=>option.value===(order.deliveryOption ?? 'free'))?.label ?? 'Free';
-        if(!order.expectedDelivery || order.status==='delivered' || order.status==='cancelled'){
+        // a passed promise is not repeated , the delayed note above says what happened
+        if(!order.expectedDelivery || order.status==='delivered' || order.status==='cancelled' || isLate(order)){
             return label;
         }
         return `${label} · arrives by ${new Date(order.expectedDelivery).toLocaleDateString('en-US' , {month:'short' , day:'numeric'})}`;
+    }
+
+    function setActive(id:string){
+        setSearchParams({id} , {replace:true});
+    }
+
+    // who cancelled , when and why , in words the shopper understands
+    function cancelText(order:OrderType){
+        const day = order.cancelledAt ? ` on ${new Date(order.cancelledAt).toLocaleDateString('en-US' , {month:'short' , day:'numeric'})}` : '';
+        if(order.cancelledBy==='shopper'){
+            return `You cancelled this order${day}.`;
+        }
+        if(order.cancelledBy==='store'){
+            const reason = cancelReasons.find((option)=>option.value===order.cancelReason)?.label ?? '';
+            return `Cancelled by Supple${day}${reason!=='' && order.cancelReason!=='other' ? `: ${reason.toLowerCase()}` : ''}. Sorry about this.`;
+        }
+        return 'This order was cancelled.';
     }
 
     function handleCancel(order:OrderType){
@@ -166,9 +191,13 @@ export function Order(){
                     {active &&
                         <div className='flex items-start gap-[15px] max-md:flex-col max-md:items-stretch'>
                             <div className='flex flex-col w-[33%] max-lg:w-[38%] max-md:w-[100%] pt-[21px] pl-[22px] max-md:pr-[22px] max-sm:pt-[16px] max-sm:pl-[16px] max-sm:pr-[16px] rounded-[3px] bg-white soft-shadow overflow-hidden sticky top-[104px] max-md:static'>
-                                <h2 className='order-history-title max-md:mb-[14px]'>Orders History</h2>
+                                <div className='flex justify-between items-center gap-[12px] pr-[22px] max-md:pr-[0px] mb-[10px] max-md:mb-[14px]'>
+                                    <h2 className='order-history-title'>Orders History</h2>
+                                    <div className='w-[48%] max-md:w-[40%] max-sm:w-[50%]'><Select name="historyStatus" value={useStatus} onChange={(value)=>setStatus(value)} title="Show orders" options={orderStatusFilter}></Select></div>
+                                </div>
+                                {listedOrders.length===0 && <p className='text-muted-sm pb-[20px]'>No orders with this status</p>}
                                 <div className='order-history-strip'>
-                                    {additional.map((order)=>(
+                                    {listedOrders.map((order)=>(
                                         <OrderHistoryCard key={order._id} order={order} isActive={active._id===order._id} onSelect={()=>setActive(order._id)}></OrderHistoryCard>
                                     ))}
                                 </div>
@@ -182,12 +211,30 @@ export function Order(){
                                     </div>
 
                                     <div className='flex flex-col gap-[22px]'>
+                                        {/* a late order says so , with an apology , instead of showing a promise that has passed */}
+                                        {isLate(active) &&
+                                            <div className='order-note order-note-alert'>
+                                                <p className='font-bold'>Delayed</p>
+                                                <p>Sorry, this order is taking longer than the {new Date(active.expectedDelivery ?? '').toLocaleDateString('en-US' , {month:'short' , day:'numeric'})} we promised. {active.status==='placed' ? 'We will email you as soon as it ships.' : 'It is with the courier and on its way to you.'}</p>
+                                            </div>
+                                        }
+                                        {active.status==='cancelled' &&
+                                            <div className='order-note order-note-alert'>
+                                                <p className='font-bold'>{cancelText(active)}</p>
+                                                {active.paymentMethod==='cod' && <p>Nothing was charged, it was cash on delivery.</p>}
+                                                {(active.pointsUsed ?? 0) > 0 && <p>The {active.pointsUsed} points you used are back in your account.</p>}
+                                            </div>
+                                        }
+
                                         {active.items.map((item)=>(
                                             <OrderItemCard key={item.product} item={item}></OrderItemCard>
                                         ))}
 
                                         {/* the delivery line is for the whole order , so it shows once under the items */}
-                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order canceled, nothing will be delivered</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
+                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order cancelled</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
+
+                                        {active.status==='shipped' && (active.courier || active.trackingNumber) && <p className='order-note'><span>Courier: <span className='font-bold'>{active.courier || 'not named'}</span>{active.trackingNumber && <> · Tracking number: <span className='font-bold select-all'>{active.trackingNumber}</span></>}</span></p>}
+                                        {active.status!=='cancelled' && <OrderTimeline order={active}></OrderTimeline>}
                                     </div>
                                 </div>
 

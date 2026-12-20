@@ -1902,6 +1902,26 @@ h3 {
     text-[var(--ink)];
 }
 
+/* a short note on the order page , a delay or why it was cancelled */
+.order-note{
+    @apply
+    flex
+    flex-col
+    gap-[4px]
+    py-[12px]
+    px-[14px]
+    rounded-[10px]
+    bg-(color:--status-transit-tint)
+    text-[length:var(--order-meta-size)]
+    leading-[calc(var(--order-meta-size)+4px)]
+    text-[var(--order-ink)];
+}
+
+.order-note-alert{
+    @apply
+    bg-(color:--status-cancel-tint);
+}
+
 /* order tracker , a dot per step joined by lines */
 .track-dot{
     @apply

@@ -492,7 +492,54 @@ export type Order = {
     createdAt:string;
     updatedAt?:string;
     deliveredAt?:string;                 // orders delivered before this existed have none , updatedAt stands in
+    shippedAt?:string;                   // orders shipped before this existed have none
+    cancelledAt?:string;
+    cancelledBy?:'' | 'shopper' | 'store';
+    cancelReason?:CancelReason | '';
+    courier?:string;                     // filled by the admin when it ships , may be empty
+    trackingNumber?:string;
 }
+
+export type CancelReason = 'out_of_stock' | 'not_reachable' | 'address_issue' | 'payment_failed' | 'other'
+
+export type CancelReasonOption = {
+    value:CancelReason;
+    label:string;
+}
+
+// one step of the shopper's order timeline , the date is missing on older orders
+export type OrderTimelineStep = {
+    label:string;
+    date:string;
+    isDone:boolean;
+}
+
+export type OrderTimelineProps = {
+    order:Order;
+}
+
+// the admin picks why , the shopper reads it on their order page
+export type CancelOrderModalProps = {
+    order:AdminOrder;
+    onClose:()=>void;
+}
+
+export type ShipOrderModalProps = {
+    order:AdminOrder;
+    onClose:()=>void;
+}
+
+export type ShipValues = {
+    courier:string;
+    trackingNumber:string;
+}
+
+export type ShipErrors = {
+    courier?:string;
+    trackingNumber?:string;
+}
+
+export type ShipField = 'courier' | 'trackingNumber'
 
 // the shopper's reward points , credited are usable , pending wait for their orders to be delivered
 export type RewardPoints = {
@@ -536,6 +583,9 @@ export type OrderBody = {
 
 export type OrderStatusBody = {
     status:OrderStatus;
+    cancelReason?:CancelReason;
+    courier?:string;
+    trackingNumber?:string;
 }
 
 export type OrderUser = {
@@ -1648,6 +1698,9 @@ export type SaveAddressQuery = {
 export type OrderStatusQuery = {
     id:string;
     status:OrderStatus;
+    cancelReason?:CancelReason;
+    courier?:string;
+    trackingNumber?:string;
     token:string;
 }
 

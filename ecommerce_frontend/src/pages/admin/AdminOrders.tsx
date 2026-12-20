@@ -7,6 +7,9 @@ import type {AdminOrder , OrderStatus , OrderStatusChange} from '../../interface
 import {paymentOptions} from '../../constants/paymentOptions.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
+import {CancelOrderModal} from '../../components/modal/CancelOrderModal.tsx'
+import {ShipOrderModal} from '../../components/modal/ShipOrderModal.tsx'
+import {cancelReasons} from '../../constants/cancelReasons.ts'
 import {Pagination} from '../../components/common/Pagination.tsx'
 import usePagination from '../../hooks/UsePagination.ts'
 import {Input} from '../../components/common/Input.tsx'
@@ -104,10 +107,6 @@ export function AdminOrders(){
         dispatch(setOrderStatus({id:change.order._id , status:change.status , token:auth.accessToken ?? ''}));
     }
 
-    function cancelOrder(order:AdminOrder){
-        dispatch(setOrderStatus({id:order._id , status:'cancelled' , token:auth.accessToken ?? ''}));
-    }
-
     return(
         <>
             <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<Button onClick={handleToShip} aos="fade-left" aosDuration={1300} title={useStatus==='placed' ? 'Show all orders' : 'Show orders to ship'} icon={`fa-solid ${useStatus==='placed' ? 'fa-xmark' : 'fa-filter'} fa-fw`} label={`${placedCount} to ship`} variant="tag" className="gap-[6px] cursor-pointer"></Button>}></AdminPageHeader>
@@ -185,6 +184,8 @@ export function AdminOrders(){
                                             <p className="text-muted-sm">{(order.deliveryFee ?? 0) > 0 ? `Delivery fee : ₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Delivery : Free'}</p>
                                             {(order.discount ?? 0) > 0 && <p className="text-muted-sm">Promo : {order.promoCode} (− ₹ {wholeRupees(order.discount ?? 0)})</p>}
                                             {order.expectedDelivery && <p className="text-muted-sm">Arrives by {new Date(order.expectedDelivery).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>}
+                                            {(order.courier || order.trackingNumber) && <p className="text-muted-sm">Courier : {order.courier || '-'}{order.trackingNumber ? ` , tracking ${order.trackingNumber}` : ''}</p>}
+                                            {order.status==='cancelled' && order.cancelledBy && <p className="text-muted-sm">Cancelled by {order.cancelledBy==='shopper' ? 'the shopper' : 'the store'}{order.cancelReason ? ` : ${cancelReasons.find((option)=>option.value===order.cancelReason)?.label ?? ''}` : ''}</p>}
                                         </div>
                                     </div>
                                 }
@@ -196,8 +197,9 @@ export function AdminOrders(){
                 <Pagination currentPage={currentPage} totalPages={totalPages} start={start} shown={visibleOrders.length} total={filteredOrders.length} onPage={setPage}></Pagination>
             </section>
 
-            {useCancel && <ConfirmModal icon="fa-ban" title="Cancel order?" text={`Order #${useCancel._id.slice(-6).toUpperCase()} will be cancelled and its stock goes back. This cannot be undone.`} label="Yes, cancel order" variant="btn-danger" action={()=>cancelOrder(useCancel)} onClose={()=>setCancel(null)}></ConfirmModal>}
-            {useMove && <ConfirmModal icon={useMove.status==='shipped' ? 'fa-truck' : 'fa-check'} title={`Mark as ${useMove.status}?`} text={`Order #${useMove.order._id.slice(-6).toUpperCase()} will be marked as ${useMove.status}.`} label={`Yes, mark ${useMove.status}`} action={()=>moveOrder(useMove)} onClose={()=>setMove(null)}></ConfirmModal>}
+            {useCancel && <CancelOrderModal order={useCancel} onClose={()=>setCancel(null)}></CancelOrderModal>}
+            {useMove && useMove.status==='shipped' && <ShipOrderModal order={useMove.order} onClose={()=>setMove(null)}></ShipOrderModal>}
+            {useMove && useMove.status!=='shipped' && <ConfirmModal icon="fa-check" title={`Mark as ${useMove.status}?`} text={`Order #${useMove.order._id.slice(-6).toUpperCase()} will be marked as ${useMove.status}.`} label={`Yes, mark ${useMove.status}`} action={()=>moveOrder(useMove)} onClose={()=>setMove(null)}></ConfirmModal>}
         </>
     )
 }

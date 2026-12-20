@@ -18,7 +18,7 @@ export const fetchAdminOrders = createAsyncThunk<AdminOrder[] , string , {reject
 export const setOrderStatus = createAsyncThunk<void , OrderStatusQuery , {rejectValue:string}>('adminOrder/setOrderStatus' , async (query , {dispatch , rejectWithValue})=>{
     const isCancel = query.status==='cancelled';
     try{
-        await putOrderStatus(query.id , {status:query.status} , query.token);
+        await putOrderStatus(query.id , {status:query.status , cancelReason:query.cancelReason , courier:query.courier , trackingNumber:query.trackingNumber} , query.token);
         toast.success(isCancel ? 'order cancelled' : 'status updated');
         dispatch(fetchAdminOrders(query.token));
     }
