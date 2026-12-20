@@ -161,7 +161,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                     </div>
 
                     <div className="flex flex-col gap-[14px] max-lg:gap-[10px] pt-[12px] border-solid border-t-[1px] border-[var(--line)]">
-                        {[{label:'Brand' , content:<p className="overview-value">{productExtra.brand || item.brand || 'Generic'}</p>} , {label:'Availability' , content:<p className={isLoaded && productExtra.stock < 15 ? 'red-text' : 'green-text'}>{stockText}</p>} , {label:'Tags' , content:<div className="flex flex-wrap gap-[8px]">{productExtra.tags.map((tag)=>(<p key={tag} className="tag">{tag}</p>))}</div>} , {label:'Quantity' , content:<div className="flex items-center rounded-[6px] border-solid border-[2px] border-(color:--qty-line) overflow-hidden"><Button onClick={reduceQuantity} isDisabled={quantity <= 1} title="Remove one" label="-" variant="qty-btn-sm qty-btn-cart qty-btn-minus"></Button><p className="cart-qty border-solid border-x-[2px] border-(color:--qty-line)">{quantity}</p><Button onClick={addQuantity} isDisabled={!isLoaded || quantity >= productExtra.stock} title="Add one" label="+" variant="qty-btn-sm qty-btn-cart"></Button></div>}].filter((row)=>!(isSoldOut && row.label==='Quantity')).map((row)=>(
+                        {[{label:'Brand' , content:<p className="overview-value">{productExtra.brand || item.brand || 'Generic'}</p>} , {label:'Availability' , content:<p className={isLoaded && productExtra.stock < 15 ? 'red-text' : 'green-text'}>{stockText}</p>} , {label:'Tags' , content:<div className="flex flex-wrap gap-[8px]">{productExtra.tags.map((tag)=>(<p key={tag} className="tag">{tag}</p>))}</div>} , {label:'Quantity' , content:<div className="flex items-center rounded-[6px] border-solid border-[2px] border-(color:--qty-line) overflow-hidden"><Button onClick={reduceQuantity} isDisabled={quantity <= 1} title="Remove one" label="-" variant="qty-btn-sm qty-btn-cart qty-btn-minus"></Button><p className="cart-qty border-solid border-x-[2px] border-(color:--qty-line)">{quantity}</p><Button onClick={addQuantity} isDisabled={!isLoaded || quantity >= productExtra.stock} title="Add one" label="+" variant="qty-btn-sm qty-btn-cart"></Button></div>}].filter((row)=>!(isSoldOut && row.label==='Quantity') && !(row.label==='Tags' && productExtra.tags.length===0)).map((row)=>(
                             <div key={row.label} className="flex items-center gap-[16px]">
                                 <p className="overview-label">{row.label}:</p>
                                 {row.content}
@@ -190,7 +190,8 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                             }
                         </div>
 
-                        : <div className="flex justify-between gap-[16px]">
+                        // phones buy from the bar pinned at the bottom , so the buttons show once
+                        : <div className="flex justify-between gap-[16px] max-md:hidden">
                             {buttonState ?
                                 <Link to='/cart' className="btn-outline btn-outline-md w-[48%]">Go to Cart</Link>
                                 : <Button onClick={handleLink} label="Add to Cart" className="w-[48%]"></Button>
