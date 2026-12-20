@@ -16,6 +16,8 @@ export function CartItem({productId , image , title , price , quantity , stock ,
                 </div>
                 <div className="flex flex-col gap-[6px] overflow-hidden">
                     <p className="cart-item-title truncate" title={title}>{title}</p>
+                    {/* the price column is hidden below 1024px , so the row says the price of one */}
+                    <p className="hidden max-lg:block text-muted-sm">₹ {wholeRupees(price)} each</p>
                     {quantity >= stock && <p className="red-text">{isUnavailable ? 'Currently unavailable' : `Only ${stock} left in stock`}</p>}
                 </div>
             </div>

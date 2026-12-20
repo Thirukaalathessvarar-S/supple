@@ -1434,7 +1434,7 @@ h3 {
     border-transparent;
 }
 
-/* the cart check out button , square corners and capitals like the reference */
+/* the cart check out button , square corners , written Check out like everywhere else */
 .btn-checkout{
     @apply
     py-[14px]
@@ -1443,8 +1443,7 @@ h3 {
     text-[length:var(--cart-summary-title-size)]
     leading-[calc(var(--cart-summary-title-size)+4px)]
     font-helvetica
-    font-medium
-    uppercase;
+    font-medium;
 }
 
 .btn-danger{
@@ -2847,6 +2846,56 @@ h3 {
     leading-[calc(var(--label-size)+4px)]
     font-semibold
     text-[color:var(--ink)];
+}
+
+/* the stars and review count under the product title , a click opens the reviews */
+.rating-link{
+    @apply
+    flex
+    flex-wrap
+    items-center
+    gap-x-[12px]
+    gap-y-[4px]
+    cursor-pointer
+    hover:underline
+    text-left;
+}
+
+/* a small in stock product under notify me on a sold out product */
+.alt-product{
+    @apply
+    flex
+    flex-col
+    gap-[6px]
+    p-[8px]
+    rounded-[12px]
+    border-solid
+    border-[1px]
+    border-(color:--line)
+    bg-(color:--surface)
+    cursor-pointer
+    hover:border-(color:--line-strong)
+    overflow-hidden;
+}
+
+/* phones only , the price and buy button or the total and check out stay at the screen's bottom , sticky at the end of main so it stops above the footer */
+.buy-bar{
+    @apply
+    hidden
+    max-md:flex
+    sticky
+    bottom-[0px]
+    z-40
+    justify-between
+    items-center
+    gap-[16px]
+    py-[12px]
+    px-[20px]
+    max-sm:px-[16px]
+    bg-(color:--surface)
+    border-solid
+    border-t-[1px]
+    border-(color:--line);
 }
 
 /* product page tabs , on a phone the three share the row and their labels wrap */

@@ -134,7 +134,7 @@ export class ProductService {
         }
     }
 
-    // products like a group (a cart , an order) : the group's categories share the places , in stock , best rated first
+    // products like a group (a cart , an order) : the group's categories share the places , in stock , best rated first , never another category
     async findRelatedFor(ids: string, limit = 4){
         const groupIds = ids.split(',').map((id) => new mongoose.Types.ObjectId(id));
         const group = await this.productModel.find({ _id: { $in: groupIds } }).select('category');
@@ -161,11 +161,7 @@ export class ProductService {
             picked.push(...extra.map((product: any) => product._id));
         }
 
-        // still short , the best rated products of the shop fill the rest
-        if(picked.length < limit){
-            const extra = await this.productModel.find({ _id: { $nin: [...groupIds, ...picked] }, stock: { $gt: 0 } }).sort({ rating: -1, _id: 1 }).limit(limit - picked.length).select('_id');
-            picked.push(...extra.map((product: any) => product._id));
-        }
+        // still short , the places stay empty : a laptop beside a lipstick says the shop does not know what it sells
 
         // the same shape as the other product lists , kept in the picked order
         const products = await this.productModel.aggregate([

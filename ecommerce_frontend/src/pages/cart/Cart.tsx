@@ -11,6 +11,7 @@ import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
 import {CartItem} from './CartItem.tsx'
 import {PromoCode} from '../../components/common/PromoCode.tsx'
 import {RelatedForItems} from '../../components/common/RelatedForItems.tsx'
+import {CartItemSkeleton} from '../../components/card/CartItemSkeleton.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
 
 export function Cart(){
@@ -27,6 +28,8 @@ export function Cart(){
     const discount = usePromo?.discount ?? 0;
     const total = Math.round((subtotal - discount + shipping) * 100) / 100;
     const isSignedIn = Boolean(auth.accessToken);
+    // the heading counts pieces , 3 desks are 3 , not 1
+    const units = visibleItems.reduce((sum , cartItem)=>sum + cartItem.quantity , 0);
     const crumbs = [{label:'Your shopping cart' , to:'/cart'}];
 
     // below 1 drops the whole cart entry , the row stays busy until the cart is loaded again
@@ -53,7 +56,11 @@ export function Cart(){
         return(
             <>
                 <section id="cart-loading" className="bg-[#F5F6FA] pb-[120px] pt-[40px] max-lg:pb-[90px] max-sm:pb-[60px]">
-                    <p className="container text-muted-sm text-center"><i className="fa-solid fa-spinner"></i> loading your cart</p>
+                    <div className="container flex">
+                        <div className="w-[64%] max-lg:w-[58%] max-md:w-[100%] card overflow-hidden">
+                            {Array.from({length:3}).map((_ , i)=>(<CartItemSkeleton key={i}></CartItemSkeleton>))}
+                        </div>
+                    </div>
                 </section>
             </>
         )
@@ -81,7 +88,7 @@ export function Cart(){
             <section id="cart" className="bg-[#F5F6FA] pb-[120px] pt-[20px] max-lg:pb-[90px] max-sm:pb-[60px]">
                 <Breadcrumb crumbs={crumbs} isPlain={true}></Breadcrumb>
                 <div className="container mt-[20px] mb-[50px] max-md:mb-[30px]">
-                    <h1 data-aos="fade" data-aos-once={true} data-aos-duration={1300} className="serif-title text-center">My cart ({visibleItems.length})</h1>
+                    <h1 data-aos="fade" data-aos-once={true} data-aos-duration={1300} className="serif-title text-center">My cart ({units})</h1>
                 </div>
 
                 <div className="container flex flex-wrap justify-between gap-y-[24px]">
@@ -123,6 +130,18 @@ export function Cart(){
 
             {/* the grey cart ends right above , so this section needs its own top space */}
             <RelatedForItems ids={visibleItems.map((cartItem)=>cartItem.productId)} className="pt-[90px] max-md:pt-[60px]"></RelatedForItems>
+
+            {/* phones only , the total and check out stay on screen , it stops above the footer */}
+            <div className="buy-bar">
+                <div className="flex flex-col">
+                    <p className="text-muted-sm">Total</p>
+                    <p className="cart-total">₹ {wholeRupees(total)}</p>
+                </div>
+                {availableItems.length===0 ?
+                    <Button isDisabled={true} label="Check out" variant="btn btn-checkout" className="max-sm:w-[55%] disabled:opacity-40"></Button>
+                    : <Link to="/checkout" className="btn btn-checkout max-sm:w-[55%]">Check out</Link>
+                }
+            </div>
 
             {useRemoving && <ConfirmModal icon="fa-trash" title="Remove product?" text={`${useRemoving.title} will leave your cart.`} label="Remove" variant="btn-danger" action={()=>handleRemove(useRemoving)} onClose={()=>setRemoving(null)}></ConfirmModal>}
 

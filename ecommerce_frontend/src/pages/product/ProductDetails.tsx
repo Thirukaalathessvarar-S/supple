@@ -1,11 +1,9 @@
-import {useState} from 'react'
-import type {ProductDetailsProps , DetailTab} from '../../interfaces/types.ts'
+import type {ProductDetailsProps} from '../../interfaces/types.ts'
 import {detailTabs , returnFaqs} from '../../constants/productDetailTabs.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {ProductReviews} from './ProductReviews.tsx'
 
-export function ProductDetails({item , productExtra} : ProductDetailsProps){
-    const [activeTab , setActiveTab] = useState<DetailTab>('description');
+export function ProductDetails({item , productExtra , activeTab , onTab , detailsRef} : ProductDetailsProps){
     const {width , height , depth} = productExtra.dimensions;
 
     const infoRows = [
@@ -16,12 +14,12 @@ export function ProductDetails({item , productExtra} : ProductDetailsProps){
     ];
 
     return(
-        <section id="details" className="py-[90px] max-md:py-[60px]">
+        <section ref={detailsRef} id="details" className="py-[60px] px-[0px] max-md:py-[40px] max-md:px-[0px] scroll-mt-[100px]">
             <div data-aos="fade-up" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="container card overflow-hidden">
                 {/* the tabs are the card's header band */}
                 <div className="detail-tabs">
                     {detailTabs.map((tab)=>(
-                        <Button key={tab.tab} onClick={()=>setActiveTab(tab.tab)} variant={tab.tab===activeTab ? 'detail-tab detail-tab-active' : 'detail-tab'}>
+                        <Button key={tab.tab} onClick={()=>onTab(tab.tab)} variant={tab.tab===activeTab ? 'detail-tab detail-tab-active' : 'detail-tab'}>
                             <span className="max-md:hidden">{tab.label}</span>
                             <span className="hidden max-md:inline">{tab.shortLabel}</span>
                             {tab.tab==='reviews' && ` (${productExtra.reviews.length})`}
