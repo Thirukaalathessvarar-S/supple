@@ -337,13 +337,13 @@ export class OrderService {
 
     // credited points are the batches that have not expired , pending ones are on orders that are not delivered or cancelled yet
     async findPoints(currentUser: { userId: string; role: string }) {
-        const { usable, next } = await this.rewardPoints.summary(currentUser.userId);
+        const { usable, next, expiries } = await this.rewardPoints.summary(currentUser.userId);
         const open = await this.orderModel.find({ user: currentUser.userId, status: { $in: ['placed', 'shipped'] } }).select('pointsEarned');
         const pending = open.reduce((sum: number, order: any) => sum + (order.pointsEarned ?? 0), 0);
         return {
             success: true,
             statusCode: HttpStatus.OK,
-            data: { credited: usable, pending, nextExpiry: next },
+            data: { credited: usable, pending, nextExpiry: next, expiries },
         };
     }
 

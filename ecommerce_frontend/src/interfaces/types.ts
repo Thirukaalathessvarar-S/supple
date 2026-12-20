@@ -13,6 +13,9 @@ export type AccountState = {
     forgotStatus:SaveStatus;             // the forgot password page shows 'check your email' on 'saved'
     resetStatus:SaveStatus;              // the reset password page goes to login on 'saved'
     passwordError:string;                // the new password is the same as the old one , shown under the box
+    currentPasswordError:string;         // the current password is wrong , shown under its box
+    deleteStatus:SaveStatus;
+    deleteError:string;                  // a wrong password or an open order , shown in the delete window
     error:string;
 }
 
@@ -496,6 +499,7 @@ export type RewardPoints = {
     credited:number;
     pending:number;
     nextExpiry:PointsExpiry | null;      // the points that expire first , null when there are none
+    expiries:PointsExpiry[];             // every batch with its own date , the soonest first
 }
 
 export type PointsExpiry = {
@@ -931,6 +935,7 @@ export type WishlistState = {
 export type WishlistButtonProps = {
     productId:string;
     variant?:string;                   // the product page shows it as a round icon , not on a card
+    label?:string;                     // the wishlist page names what the filled heart does
 }
 
 // "notify me" answers with the ids of every product the shopper waits for
@@ -1451,6 +1456,7 @@ export type MyNameResponse = {
 }
 
 export type MyPasswordBody = {
+    currentPassword:string;
     newPassword:string;
     confirmPassword:string;
 }
@@ -1462,14 +1468,40 @@ export type MyPasswordResponse = {
 }
 
 export type PasswordErrors = {
+    currentPassword?:string;
     newPassword?:string;
     confirmPassword?:string;
 }
 
-export type PasswordField = 'newPassword' | 'confirmPassword'
+export type PasswordField = 'currentPassword' | 'newPassword' | 'confirmPassword'
 
 export type AccountModalProps = {
     onClose:()=>void;
+}
+
+export type DeleteMeBody = {
+    password:string;
+}
+
+export type DeleteMeResponse = {
+    message:string;
+}
+
+export type DeleteMeQuery = {
+    body:DeleteMeBody;
+    token:string;
+}
+
+// the account is gone , the page signs out like a logout
+export type DeleteAccountModalProps = {
+    onClose:()=>void;
+    onDeleted:()=>void;
+}
+
+// logout sits at the end of the profile on phones , the menu above stays short
+export type UserProfileProps = {
+    onLogout:()=>void;
+    onDeleted:()=>void;
 }
 
 // one shared admin feed , the message is saved as text when the order or review happens
@@ -1695,10 +1727,11 @@ export type PasswordQuery = {
     token:string;
 }
 
-// the same password shows under the box , any other refusal is a toast
+// the same password or a wrong current password shows under its box , any other refusal is a toast
 export type PasswordSaveError = {
     message:string;
     isSamePassword:boolean;
+    isWrongCurrent:boolean;
 }
 
 // what the dashboard needs from the user list
@@ -1778,6 +1811,7 @@ export type DateInputProps = {
 export type PasswordInputProps = {
     label:string;
     labelEnd?:ReactNode;
+    note?:ReactNode;                     // the password rules , shown before the shopper types
     name:string;
     placeholder?:string;
     autoComplete?:string;                // new-password on a field that sets a password , so the browser does not fill the saved one
@@ -2057,6 +2091,7 @@ export type HomeSection = 'banner' | 'product-listing' | 'special-category';
 export type SpecialProductCardProps = Product & {
     aos?:string;
     isRating?:boolean;
+    isWishlist?:boolean;                 // the account wishlist : says sold out , labels the heart remove and keeps the full button label
 }
 
 // a testimonial as the server sends it , the name comes from the logged in user
@@ -2307,6 +2342,7 @@ export type ReturnModalProps = {
 
 export type ReturnRequestCardProps = {
     request:ReturnRequest;
+    deliveryFee:number;                  // the order's fee , a full return the shop caused gets it back
     isSaving:boolean;
     onCancel:()=>void;
 }

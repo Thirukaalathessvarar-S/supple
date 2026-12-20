@@ -6,6 +6,7 @@ export const REVIEW = 'review';
 export const USER = 'user';
 export const USER_ME = 'user/me';
 export const USER_ME_PASSWORD = 'user/me/password';
+export const USER_ME_DELETE = 'user/me/delete';
 export const CATEGORY = 'category';
 export const CATEGORY_TRENDING = 'category/trending';
 export const CART = 'cart';

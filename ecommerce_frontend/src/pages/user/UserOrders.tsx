@@ -1,10 +1,14 @@
+import {useState} from 'react'
 import {Link} from 'react-router'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
+import {Select} from '../../components/common/Select.tsx'
 import {OrderRow} from './OrderRow.tsx'
 
 export function UserOrders(){
     const orders = useSelector((state:RootState)=>state.order);
+    const [useStatus , setStatus] = useState<string>('');
+    const shownOrders = orders.items.filter((order)=>useStatus==='' || order.status===useStatus);
 
     return(
         <div className="card overflow-hidden">
@@ -13,7 +17,7 @@ export function UserOrders(){
                     <h3 className="panel-title">Orders</h3>
                     <p className="row-meta mt-[2px]">{orders.items.length} {orders.items.length===1 ? 'order' : 'orders'} placed</p>
                 </div>
-                {orders.items.length > 0 && <Link to='/order' className="panel-link">Track orders</Link>}
+                {orders.items.length > 0 && <div className="w-[34%] max-sm:w-[50%]"><Select name="status" value={useStatus} onChange={(value)=>setStatus(value)} title="Show orders" options={[{value:'' , label:'All orders'} , {value:'placed' , label:'In Progress'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select></div>}
             </div>
 
             {orders.loading && orders.items.length===0 ?
@@ -27,8 +31,11 @@ export function UserOrders(){
                     <Link to="/" className="btn-outline mt-[8px]">Continue shopping</Link>
                 </div> :
 
+                shownOrders.length===0 ?
+                <p className="row-meta py-[24px] px-[24px]">No orders with this status</p> :
+
                 <div className="flex flex-col">
-                    {orders.items.map((order)=>(
+                    {shownOrders.map((order)=>(
                         <OrderRow key={order._id} order={order}></OrderRow>
                     ))}
                 </div>

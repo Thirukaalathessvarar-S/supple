@@ -1,7 +1,12 @@
-import {Link} from 'react-router'
+import {Link , useNavigate} from 'react-router'
+import {useSelector , useDispatch} from 'react-redux'
+import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {OrderRowProps , OrderStatus} from '../../interfaces/types.ts'
+import {reorderItems} from '../../store/asyncThunk/cartThunk.ts'
 import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
+import {arrivalText , isLate} from '../../utils/orderDelivery.ts'
+import {Button} from '../../components/common/Button.tsx'
 
 function statusPill(status:OrderStatus){
     if(status==='delivered'){
@@ -14,19 +19,43 @@ function statusPill(status:OrderStatus){
 }
 
 export function OrderRow({order} : OrderRowProps){
+    const dispatch = useDispatch<AppDispatch>();
+    const navigate = useNavigate();
+    const token = useSelector((state:RootState)=>state.auth.accessToken);
+    const isReordering = useSelector((state:RootState)=>state.cart.isReordering);
     const itemCount = order.items.reduce((sum , item)=>sum + item.quantity , 0);
     const placedOn = new Date(order.createdAt).toLocaleDateString('en-US' , {year:'numeric' , month:'short' , day:'2-digit'});
+    const arrival = arrivalText(order);
+    const isFinished = order.status==='delivered' || order.status==='cancelled';
+
+    // the cart opens only when something went in , otherwise the toast explains and the shopper stays here
+    async function handleBuyAgain(){
+        try{
+            const result = await dispatch(reorderItems({items:order.items , token:token ?? ''})).unwrap();
+            if(result.added > 0){
+                navigate('/cart');
+            }
+        }
+        catch{
+            // the thunk already showed the toast
+        }
+    }
 
     return(
-        <Link to='/order' title="See this order" className="order-row">
-            <img src={order.items[0]?.image} alt={order.items[0]?.title ?? 'Ordered product'} className="max-w-[56px] w-[100%] shrink-0 aspect-square object-cover rounded-[8px] bg-[var(--tint)]"></img>
-            <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
-                <p className="label truncate">#{order._id.slice(-6).toUpperCase()}</p>
-                <p className="row-meta">{placedOn} • {itemCount} {itemCount===1 ? 'item' : 'items'}</p>
-                <div className="hidden max-sm:flex mt-[6px]"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
-            </div>
-            <div className="w-[18%] max-sm:hidden shrink-0 flex justify-start"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
-            <p className="w-[9%] max-sm:w-[24%] shrink-0 label text-nowrap tabular-nums max-sm:text-right">₹{wholeRupees(order.total)}</p>
-        </Link>
+        <div className="order-row">
+            {/* each row opens its own order , the same address the notifications use */}
+            <Link to={`/order?id=${order._id}`} title="See this order" className="flex-1 flex items-center gap-[16px] max-sm:gap-[12px] overflow-hidden">
+                <img src={order.items[0]?.image} alt={order.items[0]?.title ?? 'Ordered product'} className="max-w-[56px] w-[100%] shrink-0 aspect-square object-cover rounded-[8px] bg-[var(--tint)]"></img>
+                <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
+                    <p className="label truncate">#{order._id.slice(-6).toUpperCase()}</p>
+                    <p className="row-meta">{placedOn} • {itemCount} {itemCount===1 ? 'item' : 'items'}</p>
+                    {arrival!=='' && <p className={isLate(order) ? 'row-meta row-meta-late' : 'row-meta'}>{arrival}</p>}
+                    <div className="hidden max-sm:flex mt-[6px]"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
+                </div>
+                <div className="w-[22%] max-sm:hidden shrink-0 flex justify-start"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
+                <p className="w-[12%] max-sm:w-[24%] shrink-0 label text-nowrap tabular-nums max-sm:text-right">₹{wholeRupees(order.total)}</p>
+            </Link>
+            {isFinished && <Button onClick={handleBuyAgain} isDisabled={isReordering} title="Add these items to the cart again" icon="fa-solid fa-rotate-right" label="Buy again" variant="profile-edit" className="max-sm:hidden disabled:opacity-40"></Button>}
+        </div>
     )
 }

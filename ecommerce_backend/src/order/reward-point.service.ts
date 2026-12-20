@@ -26,7 +26,9 @@ export class RewardPointService {
         const batches = await this.live(userId);
         const usable = batches.reduce((sum: number, batch: any) => sum + batch.remaining, 0) as number;
         const next = batches[0] ? { points: batches[0].remaining as number, expiresAt: batches[0].expiresAt as Date } : null;
-        return { usable, next };
+        // every batch with its own date , so the account page can say when each one goes
+        const expiries = batches.map((batch: any) => ({ points: batch.remaining as number, expiresAt: batch.expiresAt as Date }));
+        return { usable, next, expiries };
     }
 
     // a delivered order's points start their own clock

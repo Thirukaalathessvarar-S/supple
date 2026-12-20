@@ -57,6 +57,12 @@ export class ShopperNotificationController {
     }
 
     @UseGuards(JwtAuthGuard)
+    @Delete()
+    clearAll(@Req() req: any) {
+        return this.shopperNotificationService.clearAll(req.user.userId);
+    }
+
+    @UseGuards(JwtAuthGuard)
     @Patch(':id/read')
     markRead(@Param('id' , {schema:idSchema}) id: string, @Req() req: any) {
         return this.shopperNotificationService.markRead(req.user.userId, id);

@@ -1,6 +1,6 @@
 import { get, post, put, patch, del, upload } from './api_client';
 import * as url from './url_helper';
-import type { LoginBody, RegisterBody, ForgotPasswordBody, ForgotPasswordResponse, SettingBody, SettingResponse, SaleBody, SaleResponse, ShowcaseBody, ShowcaseResponse, ResetPasswordBody, LogoutBody, ProductBody, CategoryBody, PromoBody, PromoCheckBody, BannerBody, ReviewBody, ReviewStatusBody, ShippingExperienceBody, ReturnRequestBody, ReturnStatusBody, TestimonialBody, CartItemBody, CartQuantityBody, OrderBody, OrderStatusBody, SavedAddressBody, AddressResponse, PagedProducts, AdminProductPage,TodayStatsResponse, WishlistResponse, MyNameBody, MyNameResponse, MyPasswordBody, MyPasswordResponse, NotificationListResponse, UnreadCountResponse, ReadAllResponse, AuthResponse, ShopperNotificationListResponse, StockAlertResponse, PointsResponse } from '../interfaces/types';
+import type { LoginBody, RegisterBody, ForgotPasswordBody, ForgotPasswordResponse, SettingBody, SettingResponse, SaleBody, SaleResponse, ShowcaseBody, ShowcaseResponse, ResetPasswordBody, LogoutBody, ProductBody, CategoryBody, PromoBody, PromoCheckBody, BannerBody, ReviewBody, ReviewStatusBody, ShippingExperienceBody, ReturnRequestBody, ReturnStatusBody, TestimonialBody, CartItemBody, CartQuantityBody, OrderBody, OrderStatusBody, SavedAddressBody, AddressResponse, PagedProducts, AdminProductPage,TodayStatsResponse, WishlistResponse, MyNameBody, MyNameResponse, MyPasswordBody, MyPasswordResponse, DeleteMeBody, DeleteMeResponse, NotificationListResponse, UnreadCountResponse, ReadAllResponse, AuthResponse, ShopperNotificationListResponse, StockAlertResponse, PointsResponse } from '../interfaces/types';
 
 // Product
 export const getProductsByCategory = (category: string) => get(`/${url.PRODUCT}/category/${encodeURIComponent(category)}`);
@@ -78,6 +78,7 @@ export const deleteAddress = (id: string, token: string) => del(`/${url.ADDRESS}
 export const getUsers = (token: string) => get(`/${url.USER}`, { headers: { Authorization: `Bearer ${token}` } });
 export const putMyName = (data: MyNameBody, token: string) => put(`/${url.USER_ME}`, data, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): MyNameResponse => body);
 export const putMyPassword = (data: MyPasswordBody, token: string) => put(`/${url.USER_ME_PASSWORD}`, data, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): MyPasswordResponse => body);
+export const postDeleteMe = (data: DeleteMeBody, token: string) => post(`/${url.USER_ME_DELETE}`, data, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): DeleteMeResponse => body);
 
 // Auth
 export const postLogin = (data: LoginBody) => post(`/${url.AUTH}/login`, data).then((body: any): AuthResponse => body);
@@ -116,6 +117,7 @@ export const getShopperUnreadCount = (token: string) => get(`/${url.SHOPPER_NOTI
 export const getStockAlerts = (token: string) => get(`/${url.SHOPPER_NOTIFICATION_ALERT}`, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): StockAlertResponse => body);
 export const postStockAlert = (productId: string, token: string) => post(`/${url.SHOPPER_NOTIFICATION_ALERT}`, { productId }, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): StockAlertResponse => body);
 export const deleteStockAlert = (productId: string, token: string) => del(`/${url.SHOPPER_NOTIFICATION_ALERT}/${productId}`, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): StockAlertResponse => body);
+export const deleteShopperNotifications = (token: string) => del(`/${url.SHOPPER_NOTIFICATION}`, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): ReadAllResponse => body);
 export const patchShopperReadAll = (token: string) => patch(`/${url.SHOPPER_NOTIFICATION}/read-all`, {}, { headers: { Authorization: `Bearer ${token}` } }).then((body: any): ReadAllResponse => body);
 
 
