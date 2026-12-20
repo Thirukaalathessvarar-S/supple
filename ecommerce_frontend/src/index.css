@@ -112,6 +112,7 @@
   --btn-lg-py: 16px;
   --btn-outline-px: 16px;
   --btn-icon-py: 8px;
+  --btn-new-size: 16px;
   --btn-new-px: 56px;
   --btn-new-py: 16px;
 
@@ -938,12 +939,41 @@ h3 {
 
 .btn-new{
     @apply
-    py-[var(--btn-new-py)] px-[var(--btn-new-px)] rounded-[6px] border-[#000000] border-[1px] border-solid text-[length:16px] leading-[24px] font-inter font-medium text-[#000000] hover:bg-[#000000] hover:text-[#ffffff];
+    py-[var(--btn-new-py)]
+    cursor-pointer
+    px-[var(--btn-new-px)]
+    rounded-[6px]
+    border-[#000000]
+    border-[1px]
+    border-solid
+    text-[length:var(--btn-new-size)]
+    leading-[calc(var(--btn-new-size)+8px)]
+    font-inter
+    font-medium
+    text-[#000000]
+    hover:bg-[#000000]
+    hover:text-[#ffffff]
+    disabled:cursor-not-allowed;
 }
 
 .btn-reverse{
-   @apply
-    py-[var(--btn-new-py)] px-[var(--btn-new-px)] rounded-[6px] border-[#ffffff] border-[1px] border-solid text-[length:16px] leading-[24px] font-inter font-medium text-[#ffffff] hover:border-[#000000] hover:bg-[#ffffff] hover:text-[#000000];
+    @apply
+    py-[var(--btn-new-py)]
+    cursor-pointer
+    px-[var(--btn-new-px)]
+    rounded-[6px]
+    border-[#ffffff]
+    border-[1px]
+    border-solid
+    text-[length:var(--btn-new-size)]
+    leading-[calc(var(--btn-new-size)+8px)]
+    font-inter
+    font-medium
+    text-[#ffffff]
+    hover:border-[#000000]
+    hover:bg-[#ffffff]
+    hover:text-[#000000]
+    disabled:cursor-not-allowed;
 }
   
 .btn-outline {
@@ -1455,18 +1485,6 @@ h3 {
     @apply
     rounded-[10px]
     border-transparent;
-}
-
-/* the cart check out button , square corners , written Check out like everywhere else */
-.btn-checkout{
-    @apply
-    py-[14px]
-    rounded-[6px]
-    bg-[#000000]
-    text-[length:var(--cart-summary-title-size)]
-    leading-[calc(var(--cart-summary-title-size)+4px)]
-    font-helvetica
-    font-medium;
 }
 
 .btn-danger{
@@ -2287,12 +2305,12 @@ h3 {
     rounded-[10px]
     border-solid
     border-[2px]
-    border-[#000000]
+    border-(color:--ink)
     bg-(color:--surface)
     px-[12px]
     text-[length:22px]
     leading-[26px]
-    text-[#000000]
+    text-[color:var(--ink)]
     [-webkit-text-stroke:1px]
     hover:bg-(color:--summary-bg)
     disabled:cursor-not-allowed
@@ -3968,6 +3986,7 @@ h3 {
         --btn-lg-py: 12px;
         --btn-outline-px: 12px;
         --btn-icon-py: 7px;
+        --btn-new-size: 15px;
         --btn-new-px: 20px;
         --btn-new-py: 10px;
         --h1-big: 40px;
@@ -4031,6 +4050,7 @@ h3 {
         --btn-py: 9px;
         --btn-lg-py: 11px;
         --btn-icon-py: 6px;
+        --btn-new-size: 14px;
         --btn-new-px: 16px;
         --btn-new-py: 8px;
         --h1-big: 28px;
