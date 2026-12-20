@@ -1,4 +1,7 @@
 import {useState , useEffect , useRef} from 'react'
+import {fetchSetting} from '../../store/asyncThunk/settingThunk.ts'
+import {RUPEES_PER_POINT} from '../../constants/rewardPoints.ts'
+import {wholeRupees} from '../../utils/rupees.ts'
 import * as yup from 'yup'
 import {useDispatch , useSelector} from 'react-redux'
 import {useNavigate} from 'react-router'
@@ -18,6 +21,17 @@ export function RegisterForm({from} : AuthFormProps){
     const navigate = useNavigate();
     const formRef = useRef<HTMLFormElement | null>(null);
     const registerStatus = useSelector((state:RootState)=>state.account.registerStatus);
+    const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    // why join , the delivery amount is the one the admin sets
+    const benefits = [
+        {icon:'fa-coins' , text:`Earn 1 point for every ₹100 spent, each worth ₹${RUPEES_PER_POINT} off a later order`},
+        {icon:'fa-truck-fast' , text:freeFrom===null ? '' : `Free delivery on orders of ₹ ${wholeRupees(freeFrom)} or more`},
+        {icon:'fa-box' , text:'Track every order and return in one place'},
+    ].filter((item)=>item.text!=='');
+
+    useEffect(()=>{
+        dispatch(fetchSetting());
+    },[])
 
     // an old 'saved' must not send the user on , so the status is idle while the form is shown
     useEffect(()=>{
@@ -53,13 +67,18 @@ export function RegisterForm({from} : AuthFormProps){
     return(
         <form ref={formRef} onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} className="flex flex-col gap-[20px] mt-[30px] bg-[#ffffff] rounded-[24px] p-[30px] max-sm:p-[20px]">
             <div>
-                <h2 className="serif-title">Welcome</h2>
-                <p className="text-muted-sm">Register to order</p>
+                <h2 className="serif-title">Create your account</h2>
+                <p className="text-muted-sm">It takes a minute. Here is what you get</p>
             </div>
-            <Input label="Create Username" name="username" placeholder="name123" isRequired={true} error={errors.username}></Input>
-            <Input label="Email" name="email" placeholder="you@example.com" isRequired={true} error={errors.email}></Input>
-            <PasswordInput label="Create Password" name="password" isRequired={true} error={errors.password}></PasswordInput>
-            <Button type="submit" label="Register"></Button>
+            <div className="flex flex-col gap-[10px] py-[14px] px-[16px] rounded-[16px] bg-[var(--bg-soft)]">
+                {benefits.map((item)=>(
+                    <p key={item.icon} className="flex items-center gap-[10px] text-muted-sm"><i className={`fa-solid ${item.icon} fa-fw text-[color:var(--ink)]`}></i>{item.text}</p>
+                ))}
+            </div>
+            <Input label="Full name" name="username" placeholder="priya sharma" autoComplete="name" isRequired={true} error={errors.username} note={<p className="text-muted-sm mt-[6px]">We put this name on your deliveries</p>}></Input>
+            <Input label="Email" name="email" placeholder="you@example.com" autoComplete="email" isRequired={true} error={errors.email}></Input>
+            <PasswordInput label="Password" name="password" autoComplete="new-password" isRequired={true} error={errors.password} note={<p className="text-muted-sm mt-[6px]">At least 8 characters with a letter and a number</p>}></PasswordInput>
+            <Button type="submit" label="Create account"></Button>
         </form>
     )
 }

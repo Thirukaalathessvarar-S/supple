@@ -67,6 +67,9 @@ function App(){
                     <Route path="/" element={<Home/>}></Route>
                     <Route path="/product/:id" element={<ProductPage/>}></Route>
                     <Route path="/login" element={<Login/>}></Route>
+                    {/* sign up has its own address , the login page opens on its sign up tab */}
+                    <Route path="/signup" element={<Login/>}></Route>
+                    <Route path="/register" element={<Navigate to='/signup' replace/>}></Route>
                     <Route path="/forgot-password" element={<ForgotPassword/>}></Route>
                     <Route path="/reset-password" element={<ResetPassword/>}></Route>
                     <Route element={<UserRoute/>}>

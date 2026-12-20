@@ -1,8 +1,8 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
-import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postResetPassword , putMyName , putMyPassword , postDeleteMe} from '../../helpers/backend_helper.ts'
+import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postAdminForgotPassword , postResetPassword , putMyName , putMyPassword , postDeleteMe} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordBody , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError , DeleteMeQuery , DeleteMeResponse} from '../../interfaces/types.ts'
+import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordQuery , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError , DeleteMeQuery , DeleteMeResponse} from '../../interfaces/types.ts'
 
 export const EXPIRED_LINK = 'This link is invalid or has expired';
 
@@ -104,9 +104,9 @@ export const changePassword = createAsyncThunk<MyPasswordResponse , PasswordQuer
 })
 
 // the answer is the same for a known and an unknown email , so the page never says if the account exists
-export const sendResetLink = createAsyncThunk<ForgotPasswordResponse , ForgotPasswordBody , {rejectValue:string}>('auth/sendResetLink' , async (body , {rejectWithValue})=>{
+export const sendResetLink = createAsyncThunk<ForgotPasswordResponse , ForgotPasswordQuery , {rejectValue:string}>('auth/sendResetLink' , async (query , {rejectWithValue})=>{
     try{
-        return await postForgotPassword(body);
+        return query.isAdmin ? await postAdminForgotPassword({email:query.email}) : await postForgotPassword({email:query.email});
     }
     catch(err){
         const message = errorMessage(err , 'could not send the link , try again');

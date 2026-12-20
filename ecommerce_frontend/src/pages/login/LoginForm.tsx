@@ -59,6 +59,7 @@ export function LoginForm({from} : AuthFormProps){
             <Input label="Email" name="email" placeholder="you@example.com" isRequired={true} error={errors.email}></Input>
             <PasswordInput label="Password" labelEnd={<Link to="/forgot-password" className="label-link">Forgot password?</Link>} name="password" isRequired={true} error={errors.password}></PasswordInput>
             <Button type="submit" label="Login"></Button>
+            <p className="text-muted-sm text-center">New to Supple? <Link to="/signup" state={{from}} className="label-link">Create an account</Link></p>
         </form>
     )
 }

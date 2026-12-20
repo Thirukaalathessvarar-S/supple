@@ -86,6 +86,7 @@ export const postRegister = (data: RegisterBody) => post(`/${url.AUTH}/register`
 export const postForgotPassword = (data: ForgotPasswordBody) => post(`/${url.AUTH}/forgot-password`, data).then((body: any): ForgotPasswordResponse => body);
 export const postResetPassword = (data: ResetPasswordBody) => post(`/${url.AUTH}/reset-password`, data).then((body: any): ForgotPasswordResponse => body);
 export const postLogout = (data: LogoutBody) => post(`/${url.AUTH}/logout`, data);
+export const postAdminForgotPassword = (data: ForgotPasswordBody) => post(`/${url.AUTH}/admin/forgot-password`, data).then((body: any): ForgotPasswordResponse => body);
 export const postAdminLogin = (data: LoginBody) => post(`/${url.AUTH}/admin/login`, data).then((body: any): AuthResponse => body);
 
 // Upload (Cloudinary , resolves to the image url that the backend stores)
