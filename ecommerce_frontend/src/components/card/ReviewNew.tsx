@@ -19,7 +19,8 @@ export function ReviewNew({index , reviewCount , rating , reviewerName , comment
                 <div className='pl-[40px] max-sm:pl-[50px] flex flex-col items-start'>
                     {/* one line , a long name ends in … so every card stays as tall */}
                     <h3 className='review-name w-[100%] truncate' title={reviewerName}>{reviewerName}</h3>
-                    {to ? <Link to={to} title="Open this product" className='review-designation link mt-[4px]'>{designation}</Link> : <p className='review-designation mt-[4px]'>{designation}</p>}
+                    {/* one line , a long product name ends in … so every card stays as tall */}
+                    {to ? <Link to={to} title={designation} className='review-designation hover:underline mt-[4px] block w-[100%] truncate'>{designation}</Link> : <p className='review-designation mt-[4px] w-[100%] truncate' title={designation}>{designation}</p>}
                     {/* a light line with a darker start , the inner bar stretches to the line's height */}
                     <span className='mt-[10px] w-[55%] h-[3px] flex bg-[#E4E4E4] rounded-full'>
                         <span className='w-[32%] bg-[#BDBDBD] rounded-full'></span>

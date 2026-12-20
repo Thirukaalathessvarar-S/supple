@@ -11,8 +11,8 @@ import {imageError} from '../../../utils/imageFile.ts'
 import {collectErrors} from '../../../utils/collectErrors.ts'
 import type {ShowcaseFormProps , ShowcaseBody , ShowcaseErrors , ShowcaseField , ShowcaseImageSlot , ShowcaseFiles , ShowcasePreviews , ShowcaseImageKeys} from '../../../interfaces/types.ts'
 import {Input} from '../../../components/common/Input.tsx'
-import {Select} from '../../../components/common/Select.tsx'
-import {shopPageOptions} from '../../../utils/shopPages.ts'
+import {SearchSelect} from '../../../components/common/SearchSelect.tsx'
+import {shopPageSearch} from '../../../utils/shopPages.ts'
 import {ImageField} from '../../../components/common/ImageField.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {ConfirmModal} from '../../../components/modal/ConfirmModal.tsx'
@@ -104,7 +104,7 @@ export function ShowcaseForm({showcase} : ShowcaseFormProps){
                             <Input label="Description" name={tile.description} isTextarea={true} rows={3} maxLength={150} defaultValue={showcase?.[tile.description]} placeholder="An immersive way to experience entertainment" isRequired={true} error={errors[tile.description]} onChange={()=>clearError(tile.description)}></Input>
                             <div>
                                 <label htmlFor={tile.link} className="block eyebrow">Tile opens <span className="red-text">*</span></label>
-                                <Select key={categories.length + products.length} name={tile.link} options={shopPageOptions(categories , showcase?.[tile.link] ?? '' , products)} defaultValue={showcase?.[tile.link] || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError(tile.link)}></Select>
+                                <div className="mt-[8px]"><SearchSelect key={categories.length + products.length} name={tile.link} id={tile.link} {...shopPageSearch(categories , showcase?.[tile.link] ?? '' , products)} defaultValue={showcase?.[tile.link] || '/#product-listing'} placeholder="Search a category or product" onChange={()=>clearError(tile.link)}></SearchSelect></div>
                                 {errors[tile.link] && <p className="red-text">{errors[tile.link]}</p>}
                                 <p className="small-text muted-soft mt-[4px]">{tile.link==='link' ? 'The Shop now button opens this page' : 'A tap on the tile opens this page'}</p>
                             </div>

@@ -3,9 +3,11 @@ import type {SearchSelectProps} from '../../interfaces/types.ts'
 import {Button} from './Button.tsx'
 
 // a long list the user types to narrow , the hidden input carries the picked value to FormData
-export function SearchSelect({options , name , id , defaultValue , placeholder , onChange} : SearchSelectProps){
-    const [value , setValue] = useState<string>(defaultValue ?? '');
-    const [query , setQuery] = useState<string>(defaultValue ?? '');
+export function SearchSelect({options , name , id , defaultValue , placeholder , onChange , sendValues} : SearchSelectProps){
+    // with sendValues the box shows a label and sends its value , so a saved value starts as its label
+    const startLabel = sendValues ? (Object.keys(sendValues).find((label)=>sendValues[label]===defaultValue) ?? defaultValue ?? '') : (defaultValue ?? '');
+    const [value , setValue] = useState<string>(startLabel);
+    const [query , setQuery] = useState<string>(startLabel);
     const [isOpen , setOpen] = useState<boolean>(false);
     const [activeIndex , setActiveIndex] = useState<number>(0);
     const [isUp , setUp] = useState<boolean>(false);
@@ -135,7 +137,7 @@ export function SearchSelect({options , name , id , defaultValue , placeholder ,
         <>
             <div ref={boxRef} className="relative">
                 {/* nothing is sent until a value is picked , like a select on its placeholder */}
-                {value!=='' && <input type="hidden" name={name} value={value}></input>}
+                {value!=='' && <input type="hidden" name={name} value={sendValues?.[value] ?? value}></input>}
                 <i className="fa-solid fa-magnifying-glass absolute left-[14px] top-[50%] -translate-y-1/2 text-[var(--muted-soft)]"></i>
                 <input ref={inputRef} id={id} value={query} onChange={(event)=>handleType(event.target.value)} onFocus={handleOpen} onClick={handleOpen} onKeyDown={(event)=>{if(handleKey(event.key)){event.preventDefault();event.stopPropagation()}}} placeholder={placeholder} autoComplete="chrome-off" spellCheck={false} autoCorrect="off" autoCapitalize="off" className={`input input-icon ${query!=='' ? 'search-select-input-filled' : 'search-select-input'}`}></input>
                 <div className="absolute right-[12px] top-[50%] -translate-y-1/2 flex items-center gap-[4px]">

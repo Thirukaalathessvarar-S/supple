@@ -4,8 +4,8 @@ import * as yup from 'yup'
 import {saveSale} from '../../../store/asyncThunk/saleThunk.ts'
 import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
 import {fetchAdminProducts} from '../../../store/asyncThunk/adminProductThunk.ts'
-import {shopPageOptions} from '../../../utils/shopPages.ts'
-import {Select} from '../../../components/common/Select.tsx'
+import {SearchSelect} from '../../../components/common/SearchSelect.tsx'
+import {shopPageSearch} from '../../../utils/shopPages.ts'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
 import {saleSchema} from '../../../validation/saleSchema.ts'
 import {imageError} from '../../../utils/imageFile.ts'
@@ -120,7 +120,7 @@ export function SaleForm({sale} : SaleFormProps){
                         <Input label="Description" name="description" isTextarea={true} rows={3} maxLength={120} defaultValue={sale?.description} placeholder="Phones and laptops at their lowest prices of the season." isRequired={true} error={errors.description} onChange={()=>clearError('description')}></Input>
                         <div>
                             <label htmlFor="link" className="block eyebrow">Shop Now button opens <span className="red-text">*</span></label>
-                            <Select key={categories.length + products.length} name="link" options={shopPageOptions(categories , sale?.link ?? '' , products)} defaultValue={sale?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                            <div className="mt-[8px]"><SearchSelect key={categories.length + products.length} name="link" id="link" {...shopPageSearch(categories , sale?.link ?? '' , products)} defaultValue={sale?.link || '/#product-listing'} placeholder="Search a category or product" onChange={()=>clearError('link')}></SearchSelect></div>
                             {errors.link && <p className="red-text">{errors.link}</p>}
                         </div>
                         <ColorInput label="Background colour" name="bgColor" defaultValue={sale?.bgColor ?? '#000000'} isRequired={true} error={errors.bgColor} onChange={()=>clearError('bgColor')} note={<p className="small-text muted-soft mt-[4px]">Shows when there is no background image , the text turns dark on a light colour</p>}></ColorInput>

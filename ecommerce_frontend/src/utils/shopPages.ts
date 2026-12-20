@@ -14,3 +14,9 @@ export function shopPageOptions(categories:Category[] , saved:string , products:
     }
     return options;
 }
+
+// the same pages for the searchable box : the labels to type and pick , each with the address it sends
+export function shopPageSearch(categories:Category[] , saved:string , products:AdminProduct[]){
+    const options = shopPageOptions(categories , saved , products);
+    return {options:options.map((option)=>option.label) , sendValues:Object.fromEntries(options.map((option)=>[option.label , option.value]))};
+}
