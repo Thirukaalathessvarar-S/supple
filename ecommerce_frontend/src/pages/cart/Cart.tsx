@@ -121,8 +121,8 @@ export function Cart(){
                             <div className="cart-summary-row"><span className="cart-row">Estimated shipping &amp; Handling</span><span className="green-text">Free</span></div>
                             <div className="cart-total-row"><span className="cart-total">Total</span><span className="cart-total">₹ {wholeRupees(total)}</span></div>
                             {availableItems.length===0 ?
-                                <Button isDisabled={true} label="Check out" variant="btn btn-lg btn-block" className="mt-[16px] max-md:hidden disabled:opacity-40"></Button>
-                                : <Link to="/checkout" className="btn btn-lg btn-block mt-[16px] max-md:hidden">Check out</Link>
+                                <Button isDisabled={true} label="Check out" variant="btn btn-lg btn-block btn-hide-phone" className="mt-[16px] disabled:opacity-40"></Button>
+                                : <Link to="/checkout" className="btn btn-lg btn-block btn-hide-phone mt-[16px]">Check out</Link>
                             }
                             {hasUnavailable && <p className="text-muted-sm mt-[8px]">Unavailable items are not in this order</p>}
                         </div>
@@ -140,8 +140,8 @@ export function Cart(){
                     <p className="cart-total">₹ {wholeRupees(total)}</p>
                 </div>
                 {availableItems.length===0 ?
-                    <Button isDisabled={true} label="Check out" variant="btn" className="max-sm:w-[55%] disabled:opacity-40"></Button>
-                    : <Link to="/checkout" className="btn max-sm:w-[55%]">Check out</Link>
+                    <Button isDisabled={true} label="Check out" variant="btn btn-lg" className="max-sm:w-[55%] disabled:opacity-40"></Button>
+                    : <Link to="/checkout" className="btn btn-lg max-sm:w-[55%]">Check out</Link>
                 }
             </div>
 
