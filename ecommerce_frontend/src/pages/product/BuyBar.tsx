@@ -44,7 +44,7 @@ export function BuyBar({item , productExtra , quantity} : BuyBarProps){
     }
 
     return(
-        <div className="buy-bar">
+        <div className="buy-bar buy-bar-tablet">
             <div className="flex flex-col overflow-hidden">
                 <p className="product-price">₹{exactRupees(actualPrice)}</p>
                 {discount > 0 && <p className="price-was">₹{exactRupees(item.price)}</p>}
