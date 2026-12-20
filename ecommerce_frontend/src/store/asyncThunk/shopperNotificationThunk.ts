@@ -1,5 +1,6 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
-import {getShopperNotifications , getShopperUnreadCount , patchShopperReadAll} from '../../helpers/backend_helper.ts'
+import toast from 'react-hot-toast'
+import {getShopperNotifications , getShopperUnreadCount , patchShopperReadAll , deleteShopperNotifications} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
 import {SHOPPER_NOTIFICATION_PAGE_SIZE} from '../../constants/notifications.ts'
 import type {NotificationQuery , ReadAllResponse , ShopperNotificationListResponse} from '../../interfaces/types.ts'
@@ -35,5 +36,19 @@ export const readShopperNotifications = createAsyncThunk<ReadAllResponse , strin
     }
     catch(err){
         return rejectWithValue(errorMessage(err , 'could not mark the notifications as read'));
+    }
+})
+
+// the whole list goes , the tab and the bell are empty right after
+export const clearAllShopperNotifications = createAsyncThunk<ReadAllResponse , string , {rejectValue:string}>('shopperNotification/clearAllShopperNotifications' , async (token , {rejectWithValue})=>{
+    try{
+        const data = await deleteShopperNotifications(token);
+        toast.success(data.message);
+        return data;
+    }
+    catch(err){
+        const message = errorMessage(err , 'could not clear the notifications');
+        toast.error(message);
+        return rejectWithValue(message);
     }
 })

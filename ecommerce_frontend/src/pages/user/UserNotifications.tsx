@@ -1,9 +1,10 @@
-import {useEffect , useRef} from 'react'
+import {useState , useEffect , useRef} from 'react'
 import {Link} from 'react-router'
 import {useSelector , useDispatch} from 'react-redux'
-import {fetchShopperNotifications , readShopperNotifications} from '../../store/asyncThunk/shopperNotificationThunk.ts'
+import {fetchShopperNotifications , readShopperNotifications , clearAllShopperNotifications} from '../../store/asyncThunk/shopperNotificationThunk.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import {Button} from '../../components/common/Button.tsx'
+import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
 import {NotificationRow} from './NotificationRow.tsx'
 
 export function UserNotifications(){
@@ -11,6 +12,7 @@ export function UserNotifications(){
     const auth = useSelector((state:RootState)=>state.auth);
     const {items:notifications , unread , total , hasMore , loading , error , reconnects} = useSelector((state:RootState)=>state.shopperNotification);
     const openedReconnects = useRef<number>(reconnects);
+    const [isClear , setClear] = useState<boolean>(false);
 
     useEffect(()=>{
         const request = dispatch(fetchShopperNotifications({skip:0 , token:auth.accessToken ?? ''}));
@@ -43,6 +45,7 @@ export function UserNotifications(){
                     <h3 className="panel-title">Notifications</h3>
                     <p className="row-meta mt-[2px]">{total} {total===1 ? 'notification' : 'notifications'}</p>
                 </div>
+                {notifications.length > 0 && <Button onClick={()=>setClear(true)} icon="fa-solid fa-trash" label="Clear all" variant="profile-edit"></Button>}
             </div>
 
             {error!=='' && <p className="red-text py-[16px] px-[24px]">notifications could not load , try again later</p>}
@@ -71,6 +74,8 @@ export function UserNotifications(){
                     {hasMore && <Button onClick={handleLoadMore} isDisabled={loading} label={loading ? 'Loading…' : 'Load more'} variant="btn-outline" className="gap-[8px] disabled:opacity-40"></Button>}
                 </div>
             }
+
+            {isClear && <ConfirmModal icon="fa-trash" title="Clear all notifications?" text="Every notification is removed from this list. Your orders and wishlist stay as they are." label="Clear all" variant="btn-danger" action={()=>dispatch(clearAllShopperNotifications(auth.accessToken ?? ''))} onClose={()=>setClear(false)}></ConfirmModal>}
         </div>
     )
 }

@@ -65,14 +65,14 @@ export function EditUsernameModal({onClose} : AccountModalProps){
                 <form onSubmit={(event)=>{event.preventDefault();handleSave(event.currentTarget)}} noValidate className="flex flex-col">
                     <div className="card-head">
                         <div className="flex flex-col gap-[4px] min-w-0">
-                            <h3>Edit Username</h3>
-                            <p className="text-muted-sm">This name shows on your account</p>
+                            <h3>Edit Name</h3>
+                            <p className="text-muted-sm">This name shows on your account and your deliveries</p>
                         </div>
                         <Button onClick={onClose} title="Close" icon="fa-solid fa-xmark" variant="btn-icon"></Button>
                     </div>
 
                     <div className="p-[24px] max-sm:p-[16px]">
-                        <Input label="Username" name="username" placeholder="ravi kumar" defaultValue={auth.username} isRequired={true} error={usernameError} onChange={()=>setUsernameError('')}></Input>
+                        <Input label="Name" name="username" placeholder="ravi kumar" defaultValue={auth.username} isRequired={true} error={usernameError} onChange={()=>setUsernameError('')}></Input>
                     </div>
 
                     <div className="flex flex-wrap justify-end gap-[12px] py-[20px] px-[24px] max-sm:px-[16px] border-solid border-t-[1px] border-[var(--line)]">

@@ -810,6 +810,28 @@ h3 {
     text-[color:var(--ink)];
 }
 
+/* a saved product that sold out , its price greyed */
+.card-price-sold-out{
+    @apply
+    text-[color:var(--muted-soft)];
+}
+
+/* the out of stock label over a wishlist photo */
+.sold-out-tag{
+    @apply
+    absolute
+    top-[10px]
+    left-[10px]
+    py-[4px]
+    px-[10px]
+    rounded-full
+    bg-(color:--ink)
+    text-[length:var(--status-pill-size)]
+    leading-[calc(var(--status-pill-size)+4px)]
+    font-semibold
+    text-[color:var(--surface)];
+}
+
 .price {
     @apply 
     text-[length:var(--price-size)] 
@@ -2540,6 +2562,21 @@ h3 {
 }
 
 /* account page side menu , one row per panel */
+/* a side menu on desktop , one scrolling row of tabs on tablets and phones so the content starts right under it */
+.account-menu{
+    @apply
+    w-[20%]
+    max-lg:w-[26%]
+    max-md:w-[100%]
+    overflow-hidden
+    max-md:overflow-x-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
+    flex
+    flex-col
+    max-md:flex-row;
+}
+
 .account-tab{
     @apply
     flex
@@ -2547,13 +2584,15 @@ h3 {
     cursor-pointer
     items-center
     gap-[12px]
-    max-md:w-[33.33%]
-    max-sm:w-[50%]
+    max-md:shrink-0
+    max-md:gap-[8px]
     border-solid
     border-b-[1px]
+    max-md:border-b-[0px]
     border-[var(--line)]
     bg-(color:--surface)
     px-[20px]
+    max-md:px-[16px]
     text-[length:var(--label-size)]
     leading-[calc(var(--label-size)+4px)]
     font-medium
@@ -2574,6 +2613,12 @@ h3 {
     @apply
     border-b-[0px]
     text-[color:var(--status-cancel)];
+}
+
+/* the profile tab has logout on phones */
+.account-tab-logout{
+    @apply
+    max-md:hidden;
 }
 
 /* the account page uses the warm palette of its reference */
@@ -2630,6 +2675,13 @@ h3 {
     leading-[calc(var(--row-meta-size)+4px)]
     font-[400]
     text-[color:var(--muted)];
+}
+
+/* a promised day that is over , in the cancel colour */
+.row-meta-late{
+    @apply
+    font-medium
+    text-[color:var(--status-cancel)];
 }
 
 /* order status on the account page , colour says where it is */
@@ -2704,6 +2756,20 @@ h3 {
     text-[color:var(--ink)]
     hover:bg-(color:--bg-soft)
     disabled:cursor-not-allowed;
+}
+
+/* delete account and the phone logout , in the cancel colour */
+.profile-edit-danger{
+    @apply
+    text-[color:var(--status-cancel)];
+}
+
+/* logout at the end of the profile , only on phones where the side menu hides it */
+.profile-logout{
+    @apply
+    hidden
+    max-md:inline-flex
+    mt-[20px];
 }
 
 /* the account page sits a little inside the page width */
@@ -3170,6 +3236,15 @@ h3 {
     shadow-[0px_1px_2px_rgba(21,24,35,0.3),0px_2px_6px_2px_rgba(21,24,35,0.15)];
 }
 
+/* opens above its link , so it never covers the recent orders heading and its view all link */
+.rich-tooltip-up{
+    @apply
+    top-auto
+    bottom-full
+    mt-[0px]
+    mb-[4px];
+}
+
 /* the card heart , a plain icon in the ink colour , solid once saved */
 .wishlist-btn{
     @apply
@@ -3189,6 +3264,15 @@ h3 {
     hover:opacity-70
     disabled:opacity-40
     disabled:cursor-not-allowed;
+}
+
+/* the wishlist heart with its remove label beside it */
+.wishlist-btn-label{
+    @apply
+    gap-[6px]
+    text-[length:var(--row-meta-size)]
+    leading-[calc(var(--row-meta-size)+4px)]
+    font-medium;
 }
 
 /* the dotted line between two checkout steps , solid once the step before is done */

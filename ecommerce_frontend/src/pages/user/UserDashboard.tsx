@@ -4,6 +4,8 @@ import type {RootState} from '../../store/store.ts'
 import type {UserDashboardProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {OrderRow} from './OrderRow.tsx'
+import {RUPEES_PER_POINT , MAX_POINTS_PER_ORDER} from '../../constants/rewardPoints.ts'
+import {wholeRupees} from '../../utils/rupees.ts'
 
 export function UserDashboard({onSelect} : UserDashboardProps){
     const orders = useSelector((state:RootState)=>state.order);
@@ -11,22 +13,24 @@ export function UserDashboard({onSelect} : UserDashboardProps){
     const cartCount = useSelector((state:RootState)=>state.cart.items.length);
     const points = orders.points;
     const recentOrders = orders.items.slice(0 , 2);
+    // the good news first : what the points are worth and where they go , then when each batch expires
+    const pointsInfo = [`Each point takes ₹${RUPEES_PER_POINT} off at checkout , up to ${MAX_POINTS_PER_ORDER} points an order` , '1 point for every ₹100 you spend' , points.pending > 0 ? `${points.pending} pending until your orders are delivered` : '' , ...(points.expiries ?? []).map((batch)=>`${batch.points} ${batch.points===1 ? 'point expires' : 'points expire'} on ${new Date(batch.expiresAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}`)].filter((line)=>line!=='');
 
     return(
         <div className="flex flex-col gap-[24px] max-lg:gap-[20px]">
             <div className="flex flex-wrap justify-between gap-y-[16px]">
-                {[{label:'Total Orders' , count:orders.items.length , icon:'fa-box'} , {label:'Wishlist Items' , count:wishlistCount , icon:'fa-heart'} , {label:'Cart Items' , count:cartCount , icon:'fa-bag-shopping'} , {label:'Loyalty Points' , count:`${points.credited} pts` , icon:'fa-coins' , info:['1 point for every ₹100 you spend' , `${points.pending} pending until your orders are delivered` , points.nextExpiry ? `${points.nextExpiry.points} ${points.nextExpiry.points===1 ? 'point expires' : 'points expire'} on ${new Date(points.nextExpiry.expiresAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}` : ''].filter((line)=>line!=='')}].map((stat)=>(
+                {[{label:'Total Orders' , count:orders.items.length , icon:'fa-box'} , {label:'Wishlist Items' , count:wishlistCount , icon:'fa-heart'} , {label:'Cart Items' , count:cartCount , icon:'fa-bag-shopping'} , {label:'Loyalty Points' , count:`${points.credited} pts` , icon:'fa-coins' , worth:`Worth ₹${wholeRupees(points.credited * RUPEES_PER_POINT)} at checkout` , info:pointsInfo}].map((stat)=>(
                     <div key={stat.label} className="card stat-card">
                         <span className="stat-icon shrink-0"><i className={`fa-solid fa-fw ${stat.icon}`}></i></span>
                         <div className="flex flex-col gap-[2px]">
                             <p className="stat-count">{stat.count}</p>
-                            {/* the points card is the count and its link , the popup names it */}
                             {!stat.info && <p className="stat-label">{stat.label}</p>}
+                            {stat.worth && <p className="stat-label">{stat.worth}</p>}
                             {/* the points details open on hover , focus or tap , like a material rich tooltip */}
                             {stat.info &&
                                 <div className="relative group self-start mt-[2px]">
                                     <Button icon="fa-solid fa-circle-info" label="Know about this" variant="label-link" className="inline-flex items-center gap-[4px] whitespace-nowrap max-sm:whitespace-normal text-left"></Button>
-                                    <div className="rich-tooltip">
+                                    <div className="rich-tooltip rich-tooltip-up">
                                         <p className="label mb-[4px]">How loyalty points work</p>
                                         {stat.info.map((line)=>(
                                             <p key={line} className="text-muted-sm">{line}</p>

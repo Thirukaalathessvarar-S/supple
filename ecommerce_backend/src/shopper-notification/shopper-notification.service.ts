@@ -114,11 +114,13 @@ export class ShopperNotificationService {
     }
 
     // saves one notification per shopper and pushes it to their open tabs
+    // an older one of the same kind for the same product goes , so a product that keeps selling out sends one alert , not four
     private async notifyUsers(users: any[], productId: any, type: string, message: string) {
         const userIds = [...new Set(users.map((user) => user.toString()))];
         if (userIds.length === 0) {
             return;
         }
+        await this.shopperNotificationModel.deleteMany({ type, product: productId, user: { $in: userIds } });
         const notifications = await this.shopperNotificationModel.insertMany(userIds.map((userId) => ({
             type,
             message,
@@ -167,6 +169,17 @@ export class ShopperNotificationService {
             statusCode: HttpStatus.OK,
             data: { updated: result.modifiedCount },
             message: 'all notifications marked as read',
+        };
+    }
+
+    // the shopper's own list only , the bell goes back to 0 with it
+    async clearAll(userId: string) {
+        const result = await this.shopperNotificationModel.deleteMany({ user: userId });
+        return {
+            success: true,
+            statusCode: HttpStatus.OK,
+            data: { deleted: result.deletedCount },
+            message: 'notifications cleared',
         };
     }
 

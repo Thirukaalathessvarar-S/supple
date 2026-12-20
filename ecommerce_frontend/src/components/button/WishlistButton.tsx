@@ -7,7 +7,7 @@ import type {WishlistButtonProps} from '../../interfaces/types.ts'
 import {Button} from '../common/Button.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 
-export function WishlistButton({productId , variant = 'wishlist-btn'} : WishlistButtonProps){
+export function WishlistButton({productId , variant = 'wishlist-btn' , label} : WishlistButtonProps){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const {pathname , search} = useLocation();
@@ -28,7 +28,7 @@ export function WishlistButton({productId , variant = 'wishlist-btn'} : Wishlist
 
     return(
         <>
-            <Button onClick={(event)=>{event.preventDefault();event.stopPropagation();handleWishlist()}} isDisabled={savingId===productId} title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'} icon={`${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart fa-fw`} variant={variant}></Button>
+            <Button onClick={(event)=>{event.preventDefault();event.stopPropagation();handleWishlist()}} isDisabled={savingId===productId} title={isSaved ? 'Remove from wishlist' : 'Save to wishlist'} icon={`${isSaved ? 'fa-solid' : 'fa-regular'} fa-heart fa-fw`} label={label} variant={variant}></Button>
         </>
     )
 }

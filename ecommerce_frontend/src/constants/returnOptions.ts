@@ -1,4 +1,4 @@
-import type {ReturnNextSteps , ReturnReasonOption , ReturnStatus , ReturnStatusOptions , SelectOption} from '../interfaces/types.ts'
+import type {ReturnNextSteps , ReturnReason , ReturnReasonOption , ReturnStatus , ReturnStatusOptions , SelectOption} from '../interfaces/types.ts'
 
 // the same reasons the server accepts
 export const returnReasons: ReturnReasonOption[] = [
@@ -42,6 +42,9 @@ export const returnNextSteps: ReturnNextSteps = {
     refunded:[],
     cancelled:[],
 };
+
+// the same as the server : a full order return for these gives the delivery fee back too
+export const shopFaultReasons: ReturnReason[] = ['damaged' , 'wrong_item'];
 
 // a delivered order can be returned this many days after delivery , the same as the server
 export const returnWindowDays = 7;

@@ -15,7 +15,7 @@ function loadPromo(): PromoCheck | null {
 
 const initialState: OrderState = {
     items:[],
-    points:{credited:0 , pending:0 , nextExpiry:null},
+    points:{credited:0 , pending:0 , nextExpiry:null , expiries:[]},
     loading:false,
     error:'',
     saving:false,

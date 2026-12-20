@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {loginUser , registerUser , loginAdmin , changeUsername , changePassword , sendResetLink , resetPassword} from '../../asyncThunk/authThunk.ts'
+import {loginUser , registerUser , loginAdmin , changeUsername , changePassword , sendResetLink , resetPassword , deleteAccount} from '../../asyncThunk/authThunk.ts'
 import type {AccountState} from '../../../interfaces/types.ts'
 
 // the login , register and account forms wait here , auth and adminAuth only keep the session
@@ -12,6 +12,9 @@ const initialState: AccountState = {
     forgotStatus:'idle',
     resetStatus:'idle',
     passwordError:'',
+    currentPasswordError:'',
+    deleteStatus:'idle',
+    deleteError:'',
     error:''
 }
 
@@ -35,6 +38,7 @@ const accountSlice = createSlice({
         resetPasswordStatus(state){
             state.passwordStatus = 'idle';
             state.passwordError = '';
+            state.currentPasswordError = '';
         },
         resetForgotStatus(state){
             state.forgotStatus = 'idle';
@@ -46,6 +50,16 @@ const accountSlice = createSlice({
         // typing a new password clears the same password message
         clearPasswordError(state){
             state.passwordError = '';
+        },
+        clearCurrentPasswordError(state){
+            state.currentPasswordError = '';
+        },
+        resetDeleteStatus(state){
+            state.deleteStatus = 'idle';
+            state.deleteError = '';
+        },
+        clearDeleteError(state){
+            state.deleteError = '';
         }
     },
     // a form that closed before the answer set its status back to idle , so it stays idle
@@ -141,9 +155,25 @@ const accountSlice = createSlice({
                     state.resetStatus = 'failed';
                 }
             })
+            .addCase(deleteAccount.pending , (state)=>{
+                state.deleteStatus = 'saving';
+                state.deleteError = '';
+            })
+            .addCase(deleteAccount.fulfilled , (state)=>{
+                if(state.deleteStatus==='saving'){
+                    state.deleteStatus = 'saved';
+                }
+            })
+            .addCase(deleteAccount.rejected , (state , action)=>{
+                state.deleteError = action.payload ?? 'please try again';
+                if(state.deleteStatus==='saving'){
+                    state.deleteStatus = 'failed';
+                }
+            })
             .addCase(changePassword.pending , (state)=>{
                 state.passwordStatus = 'saving';
                 state.passwordError = '';
+                state.currentPasswordError = '';
                 state.error = '';
             })
             .addCase(changePassword.fulfilled , (state)=>{
@@ -154,6 +184,7 @@ const accountSlice = createSlice({
             .addCase(changePassword.rejected , (state , action)=>{
                 state.error = action.payload?.message ?? 'please try again';
                 state.passwordError = action.payload?.isSamePassword ? action.payload.message : '';
+                state.currentPasswordError = action.payload?.isWrongCurrent ? action.payload.message : '';
                 if(state.passwordStatus==='saving'){
                     state.passwordStatus = 'failed';
                 }
@@ -161,5 +192,5 @@ const accountSlice = createSlice({
     },
 })
 
-export const {resetLoginStatus , resetRegisterStatus , resetAdminLoginStatus , resetUsernameStatus , resetPasswordStatus , resetForgotStatus , resetResetStatus , clearPasswordError} = accountSlice.actions
+export const {resetLoginStatus , resetRegisterStatus , resetAdminLoginStatus , resetUsernameStatus , resetPasswordStatus , resetForgotStatus , resetResetStatus , clearPasswordError , clearCurrentPasswordError , resetDeleteStatus , clearDeleteError} = accountSlice.actions
 export default accountSlice.reducer

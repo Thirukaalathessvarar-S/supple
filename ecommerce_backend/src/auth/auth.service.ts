@@ -14,6 +14,7 @@ import { refreshDto } from './dto/refresh.dto.js';
 import { forgotPasswordDto } from './dto/forgotPassword.dto.js';
 import { resetPasswordDto } from './dto/resetPassword.dto.js';
 import { resetPasswordEmail } from '../mail/ResetPasswordEmail.js';
+import { passwordChangedEmail } from '../mail/PasswordChangedEmail.js';
 import { hashPassword, hashToken, verifyPassword } from '../common/utils/password.js';
 
 @Injectable()
@@ -220,6 +221,18 @@ export class AuthService {
         }
         catch {
             // the shopper can ask again
+        }
+    }
+
+    // the link opens forgot password , so whoever did not make the change can take the account back
+    async emailPasswordChanged(user: { name: string; email: string }) {
+        try {
+            const link = `${this.config.get<string>('SHOP_URL', 'http://localhost:5173')}/forgot-password`;
+            const mail = await passwordChangedEmail(user.name, link);
+            await this.mailer.send({ to: user.email, subject: mail.subject, html: mail.html });
+        }
+        catch {
+            // a failed email must never fail the change
         }
     }
 }

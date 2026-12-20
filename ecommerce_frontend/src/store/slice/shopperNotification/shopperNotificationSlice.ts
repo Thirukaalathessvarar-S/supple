@@ -1,5 +1,5 @@
 import {createSlice , type PayloadAction} from '@reduxjs/toolkit'
-import {fetchShopperNotifications , fetchShopperUnreadCount , readShopperNotifications} from '../../asyncThunk/shopperNotificationThunk.ts'
+import {fetchShopperNotifications , fetchShopperUnreadCount , readShopperNotifications , clearAllShopperNotifications} from '../../asyncThunk/shopperNotificationThunk.ts'
 import type {ShopperNotification , ShopperNotificationState} from '../../../interfaces/types.ts'
 
 const initialState: ShopperNotificationState = {
@@ -23,6 +23,13 @@ const shopperNotificationSlice = createSlice({
         addShopperNotification(state , action : PayloadAction<ShopperNotification>){
             if(state.items.some((note)=>note._id===action.payload._id)){
                 return;
+            }
+            // the server replaced the older alert of the same kind for this product , so the list drops it too
+            const product = action.payload.product;
+            if(product){
+                const older = state.items.filter((note)=>note.type===action.payload.type && note.product?._id===product._id).length;
+                state.items = state.items.filter((note)=>!(note.type===action.payload.type && note.product?._id===product._id));
+                state.total = state.total - older;
             }
             state.items.unshift(action.payload);
             state.total = state.total + 1;
@@ -61,6 +68,12 @@ const shopperNotificationSlice = createSlice({
             // the row keeps its highlight , only the bell goes back to 0
             .addCase(readShopperNotifications.fulfilled , (state)=>{
                 state.unread = 0;
+            })
+            .addCase(clearAllShopperNotifications.fulfilled , (state)=>{
+                state.items = [];
+                state.total = 0;
+                state.unread = 0;
+                state.hasMore = false;
             })
     },
 })

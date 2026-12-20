@@ -1,8 +1,8 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
-import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postResetPassword , putMyName , putMyPassword} from '../../helpers/backend_helper.ts'
+import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postResetPassword , putMyName , putMyPassword , postDeleteMe} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordBody , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError} from '../../interfaces/types.ts'
+import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordBody , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError , DeleteMeQuery , DeleteMeResponse} from '../../interfaces/types.ts'
 
 export const EXPIRED_LINK = 'This link is invalid or has expired';
 
@@ -95,10 +95,11 @@ export const changePassword = createAsyncThunk<MyPasswordResponse , PasswordQuer
     catch(err){
         const message = errorMessage(err , 'could not update the password');
         const isSamePassword = message==='New password must be different from the current one';
-        if(!isSamePassword){
+        const isWrongCurrent = message==='Current password is incorrect';
+        if(!isSamePassword && !isWrongCurrent){
             toast.error(message);
         }
-        return rejectWithValue({message , isSamePassword});
+        return rejectWithValue({message , isSamePassword , isWrongCurrent});
     }
 })
 
@@ -127,5 +128,17 @@ export const resetPassword = createAsyncThunk<ForgotPasswordResponse , ResetPass
             toast.error(message);
         }
         return rejectWithValue(message);
+    }
+})
+
+// the message shows in the delete window , a wrong password or an order on its way keeps the account
+export const deleteAccount = createAsyncThunk<DeleteMeResponse , DeleteMeQuery , {rejectValue:string}>('auth/deleteAccount' , async (query , {rejectWithValue})=>{
+    try{
+        const data = await postDeleteMe(query.body , query.token);
+        toast.success(data.message);
+        return data;
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not delete the account'));
     }
 })

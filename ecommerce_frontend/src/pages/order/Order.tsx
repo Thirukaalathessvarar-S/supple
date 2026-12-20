@@ -35,6 +35,9 @@ export function Order(){
     const [useReturnOrder , setReturnOrder] = useState<OrderType | null>(null);
     const [useCancelReturn , setCancelReturn] = useState<ReturnRequest | null>(null);
     const activeReturns = returns.filter((request)=>request.order===active?._id);
+    // every piece is already in a live return , so there is nothing left to return
+    const liveReturns = activeReturns.filter((request)=>request.status!=='rejected' && request.status!=='cancelled');
+    const isAllReturned = active ? active.items.every((item)=>liveReturns.reduce((sum , request)=>sum + (request.items.find((line)=>line.product===item.product)?.quantity ?? 0) , 0) >= item.quantity) : false;
 
     useEffect(()=>{
         if(!auth.accessToken){
@@ -184,12 +187,12 @@ export function Order(){
                                         ))}
 
                                         {/* the delivery line is for the whole order , so it shows once under the items */}
-                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order canceled, nothing will be delivered</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
+                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order canceled, nothing will be delivered</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
                                     </div>
                                 </div>
 
                                 {activeReturns.map((request)=>(
-                                    <ReturnRequestCard key={request._id} request={request} isSaving={returnSavingId===request._id} onCancel={()=>setCancelReturn(request)}></ReturnRequestCard>
+                                    <ReturnRequestCard key={request._id} request={request} deliveryFee={active.deliveryFee ?? 0} isSaving={returnSavingId===request._id} onCancel={()=>setCancelReturn(request)}></ReturnRequestCard>
                                 ))}
 
                                 {/* the key gives each delivered order its own rating */}

@@ -27,6 +27,7 @@ export function User(){
     const [searchParams , setSearchParams] = useSearchParams();
     const [isLogout , setLogout] = useState<boolean>(false);
     const [isLeaving , setLeaving] = useState<boolean>(false);
+    const [isDeleted , setDeleted] = useState<boolean>(false);
 
     // the open tab lives in the url , so /user?tab=wishlist links straight to it and back works between tabs
     const activeTab = accountTabs.find((item)=>item.tab===searchParams.get('tab'))?.tab ?? 'dashboard';
@@ -53,7 +54,10 @@ export function User(){
         }
         return ()=>{
             dispatch(clearUser());      // store.subscribe saves the empty user , so the session is gone from localStorage too
-            toast.success('Logged out');
+            // a deleted account already had its own toast
+            if(!isDeleted){
+                toast.success('Logged out');
+            }
         }
     } , [isLeaving])
 
@@ -67,6 +71,14 @@ export function User(){
             dispatch(logoutUser(admin.refreshToken));
         }
         dispatch(clearAdmin());
+        setLeaving(true);
+        navigate('/');
+    }
+
+    // the server already removed the account and its sessions , only the local sign out is left
+    function handleDeleted(){
+        dispatch(clearAdmin());
+        setDeleted(true);
         setLeaving(true);
         navigate('/');
     }
@@ -89,7 +101,7 @@ export function User(){
                             {activeTab==='wishlist' && <UserWishlist></UserWishlist>}
                             {activeTab==='notification' && <UserNotifications></UserNotifications>}
                             {activeTab==='addresses' && <UserAddresses></UserAddresses>}
-                            {activeTab==='profile' && <UserProfile></UserProfile>}
+                            {activeTab==='profile' && <UserProfile onLogout={()=>setLogout(true)} onDeleted={handleDeleted}></UserProfile>}
                         </div>
                     </div>
                 </div>
