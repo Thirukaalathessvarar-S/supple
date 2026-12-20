@@ -438,17 +438,24 @@ export class OrderService implements OnModuleInit {
         }
         checkOwner(currentUser, found.user?.toString());
         // the shopper can cancel until the parcel leaves with the courier
-        if (found.status !== 'placed' && found.status !== 'packed') {
-            throw new BadRequestException('This order has left the store and can no longer be cancelled');
+        // the status is checked inside the update , so of two cancels at once only one puts the stock back
+        const order = await this.orderModel.findOneAndUpdate(
+            { _id: id, status: { $in: ['placed', 'packed'] } },
+            { status: 'cancelled', cancelledAt: new Date(), cancelledBy: 'shopper' },
+            { returnDocument: 'after' },
+        );
+        if (!order) {
+            // read again , a second tap finds it cancelled by the first
+            const now = await this.orderModel.findById(id).select('status').lean();
+            throw new BadRequestException(now?.status === 'cancelled' ? 'This order is already cancelled' : 'This order has left the store and can no longer be cancelled');
         }
 
-        await this.freeLock(found);
-        await this.restoreStock(found.items);
-        if (found.promoCode) {
-            await this.promoService.release(found.promoCode);
+        await this.freeLock(order);
+        await this.restoreStock(order.items);
+        if (order.promoCode) {
+            await this.promoService.release(order.promoCode);
         }
-        await this.rewardPoints.refund(found.pointsSources ?? []);
-        const order = await this.orderModel.findByIdAndUpdate(id, { status: 'cancelled', cancelledAt: new Date(), cancelledBy: 'shopper' }, {returnDocument: 'after'});
+        await this.rewardPoints.refund(order.pointsSources ?? []);
         void this.emailOrder(order, 'cancelled');
         return {
             success: true,
