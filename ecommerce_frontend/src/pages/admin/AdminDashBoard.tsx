@@ -1,14 +1,14 @@
 import {useEffect , useRef} from 'react'
 import {Link} from 'react-router'
 import {useSelector , useDispatch} from 'react-redux'
-import {MovingLink} from '../../components/common/MovingLink.tsx'
 import {fetchCategories} from '../../store/asyncThunk/categoryThunk.ts'
 import {fetchAdminProducts} from '../../store/asyncThunk/adminProductThunk.ts'
 import {fetchReviews} from '../../store/asyncThunk/reviewThunk.ts'
+import {fetchAdminOrders} from '../../store/asyncThunk/adminOrderThunk.ts'
+import {fetchAdminReturns} from '../../store/asyncThunk/returnRequestThunk.ts'
 import {fetchUserCount , fetchTodayStats} from '../../store/asyncThunk/dashboardThunk.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
-import type {StatCardProps} from '../../interfaces/types.ts'
-import banner from '../../assets/images/new-banner.png'
+import type {StatCardProps , TodoCardProps} from '../../interfaces/types.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {exactRupees} from '../../utils/rupees.ts'
 
@@ -54,6 +54,24 @@ function StatCard({icon , label , value , variant , aos , note} : StatCardProps)
     )
 }
 
+// the work waiting for the owner , a card is a link to the page that clears it
+function TodoCard({icon , label , count , to , variant} : TodoCardProps){
+    return(
+        <>
+            <Link to={to} className="card w-[18%] max-xl:w-[31%] max-md:w-[48%] max-sm:w-[100%] p-[20px] max-sm:p-[16px] flex flex-col gap-[12px] cursor-pointer transition-colors hover:bg-(color:--bg-soft)">
+                <div className="flex justify-between items-center gap-[12px]">
+                    <span className="text-muted-sm">{label}</span>
+                    <span className={`icon-box ${variant}`}><i className={`fa-solid ${icon} fa-fw`}></i></span>
+                </div>
+                <div className="flex flex-col gap-[4px]">
+                    <span className="price-lg">{count}</span>
+                    <span className="text-muted-sm">{count===0 ? 'All clear' : 'Open the list'}</span>
+                </div>
+            </Link>
+        </>
+    )
+}
+
 export function AdminDashBoard(){
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.adminAuth);
@@ -63,10 +81,15 @@ export function AdminDashBoard(){
     const {items:categories , error:categoryError} = useSelector((state:RootState)=>state.category);
     const {items:products , error:productsError} = useSelector((state:RootState)=>state.adminProduct);
     const {items:reviews , error:reviewsError} = useSelector((state:RootState)=>state.review);
+    const orders = useSelector((state:RootState)=>state.adminOrder.items);
+    const returnRequests = useSelector((state:RootState)=>state.returnRequest.all);
     const {userCount , newUserCount , todayStats , error:usersError , statsError} = useSelector((state:RootState)=>state.dashboard);
     const reviewCount = reviews.length;
     // the second line of each card , so all five cards have the same shape
     const lowStockCount = products.filter((product)=>product.stock < 10).length;
+    const outOfStockCount = products.filter((product)=>product.stock===0).length;
+    const toShipCount = orders.filter((order)=>order.status==='placed').length;
+    const returnCount = returnRequests.filter((request)=>request.status==='requested').length;
     const emptyCategoryCount = categories.filter((category)=>category.productCount===0).length;
     const pendingReviewCount = reviews.filter((review)=>review.status==='pending').length;
     const isStatsFailed = statsError!=='';
@@ -82,6 +105,8 @@ export function AdminDashBoard(){
         const token = auth.accessToken ?? '';
         dispatch(fetchAdminProducts());
         dispatch(fetchReviews(token));
+        dispatch(fetchAdminOrders(token));
+        dispatch(fetchAdminReturns(token));
         dispatch(fetchUserCount(token));
         dispatch(fetchTodayStats(token));
     },[auth.accessToken])
@@ -93,6 +118,8 @@ export function AdminDashBoard(){
         }
         const token = auth.accessToken ?? '';
         dispatch(fetchReviews(token));
+        dispatch(fetchAdminOrders(token));
+        dispatch(fetchAdminReturns(token));
         dispatch(fetchTodayStats(token));
     },[arrivals])
 
@@ -102,20 +129,14 @@ export function AdminDashBoard(){
 
             {(isFailed || categoryError!=='') && <p className="red-text">some data could not load , try signing in again</p>}
 
-            <section id="admin-banner" className="mb-[40px] flex items-end gap-[32px] max-md:flex-col max-md:gap-[0px] pt-[48px] px-[48px] pb-[0px] max-md:pt-[24px] max-md:px-[24px] rounded-[16px] bg-[#000000] overflow-hidden max-lg:mb-[24px]">
-                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1600} className="w-[55%] max-md:w-[100%] self-center flex flex-col gap-[24px] pb-[48px] max-md:pb-[24px] max-lg:gap-[16px]">
-                    <p className="eyebrow text-[var(--tertiary)]">Admin dashboard</p>
-                    <h1 className="white-text max-w-[560px]">Welcome back, {auth.username}. Your store at a glance.</h1>
-                    <div className="flex gap-[32px]">
-                        <div className="flex flex-col"><span className="price-lg white-text">{products.length}</span><span className="text-muted-sm muted-soft">Products</span></div>
-                        <div className="flex flex-col"><span className="price-lg white-text">{categories.length}</span><span className="text-muted-sm muted-soft">Categories</span></div>
-                    </div>
-                    <MovingLink to='/admin/products' label="Manage products"></MovingLink>
-                </div>
-
-                <div data-aos="fade-up" data-aos-once={true} data-aos-duration={1600} className="w-[45%] min-w-0 flex justify-end max-md:hidden">
-                    {/* the photo has empty black space on top , so it is pulled up and clipped by the banner */}
-                    <img src={banner} alt="Chanel No 5 perfume bottle and box" className="w-[100%] max-w-[360px] -mt-[60px] aspect-square object-contain"></img>
+            <section id="admin-todo" className="mb-[40px] max-lg:mb-[24px]">
+                <h2 className="panel-title mb-[16px]">To do today</h2>
+                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="flex flex-wrap gap-[20px]">
+                    <TodoCard icon="fa-box-open" label="Orders to ship" count={toShipCount} to="/admin/orders?status=placed" variant="tint-green"></TodoCard>
+                    <TodoCard icon="fa-rotate-left" label="Returns to review" count={returnCount} to="/admin/returns" variant="tint-gold"></TodoCard>
+                    <TodoCard icon="fa-star" label="Reviews waiting" count={pendingReviewCount} to="/admin/reviews" variant="tint-sky"></TodoCard>
+                    <TodoCard icon="fa-triangle-exclamation" label="Low stock" count={lowStockCount - outOfStockCount} to="/admin/products?status=low" variant="tint-violet"></TodoCard>
+                    <TodoCard icon="fa-ban" label="Out of stock" count={outOfStockCount} to="/admin/products?status=out" variant="tint-gold"></TodoCard>
                 </div>
             </section>
 
@@ -162,7 +183,7 @@ export function AdminDashBoard(){
                             <div key={category._id} className="flex items-center gap-[12px] py-[10px] px-[12px]">
                                 <span className="icon-box bg-[var(--tint)]">{category.name[0]}</span>
                                 <p className="card-title flex-1 min-w-0 capitalize truncate">{category.name}</p>
-                                <span className="text-muted-sm">{category.productCount} items</span>
+                                <span className="text-muted-sm">{category.productCount} {category.productCount===1 ? 'item' : 'items'}</span>
                             </div>
                         ))}
                     </div>

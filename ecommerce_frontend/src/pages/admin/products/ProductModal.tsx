@@ -214,7 +214,7 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
                             </div>
 
                             <div className="w-[100%]">
-                                <Input label="Product name" name="title" maxLength={120} defaultValue={detail?.title} placeholder="chanel coco noir eau de parfum" isRequired={true} error={errors.title} onChange={()=>clearError('title')}></Input>
+                                <Input label="Product name" name="title" maxLength={120} defaultValue={detail?.title} placeholder="product name" isRequired={true} error={errors.title} onChange={()=>clearError('title')}></Input>
                             </div>
 
                             <div className="w-[48%] max-sm:w-[100%]">
@@ -225,7 +225,7 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
                             </div>
 
                             <div className="w-[48%] max-sm:w-[100%]">
-                                <Input label="Brand" name="brand" maxLength={60} defaultValue={detail?.brand} placeholder="chanel"></Input>
+                                <Input label="Brand" name="brand" maxLength={60} defaultValue={detail?.brand} placeholder="brand name"></Input>
                             </div>
 
                             <div className="w-[48%] max-sm:w-[100%]">

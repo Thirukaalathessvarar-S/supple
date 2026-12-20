@@ -130,7 +130,7 @@ export function PromoForm({promo , onCancel} : PromoFormProps){
 
                 <div className="flex flex-col gap-[20px] p-[24px] max-sm:p-[16px]">
                     <div>
-                        <Input label="Code" name="code" maxLength={20} defaultValue={promo?.code} placeholder="WELCOME10" autoComplete="off" isRequired={true} error={errors.code || codeError} onChange={handleCode}></Input>
+                        <Input label="Code" name="code" maxLength={20} defaultValue={promo?.code} placeholder="CODE10" autoComplete="off" isRequired={true} error={errors.code || codeError} onChange={handleCode}></Input>
                         <p className="small-text muted-soft mt-[4px]">4 to 20 capital letters or numbers</p>
                     </div>
 

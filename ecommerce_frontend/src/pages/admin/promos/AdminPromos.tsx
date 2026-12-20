@@ -24,6 +24,21 @@ function discountText(promo:Promo){
     return `${money(promo.value)} off`;
 }
 
+// the same rule as the server : before its start date it is scheduled , after its end date it has expired
+function promoStatus(promo:Promo){
+    if(!promo.isActive){
+        return {label:'Inactive' , badge:'badge-warning'};
+    }
+    const now = Date.now();
+    if(promo.endsAt && new Date(promo.endsAt).getTime() < now){
+        return {label:'Expired' , badge:'badge-danger'};
+    }
+    if(promo.startsAt && new Date(promo.startsAt).getTime() > now){
+        return {label:'Scheduled' , badge:'badge-warning'};
+    }
+    return {label:'Active' , badge:'badge-discount'};
+}
+
 function datesText(promo:Promo){
     if(promo.startsAt && promo.endsAt){
         return `${showDate(promo.startsAt)} to ${showDate(promo.endsAt)}`;
@@ -107,7 +122,7 @@ export function AdminPromos(){
                                     <p className="text-muted-sm sm:hidden">{usedText(promo)}</p>
                                 </div>
                                 <span className="label w-[14%] max-sm:hidden">{usedText(promo)}</span>
-                                <span className="w-[16%] max-sm:w-[24%]"><span className={promo.isActive ? 'badge-discount' : 'badge-warning'}>{promo.isActive ? 'Active' : 'Inactive'}</span></span>
+                                <span className="w-[16%] max-sm:w-[24%]"><span className={promoStatus(promo).badge}>{promoStatus(promo).label}</span></span>
                                 <div className="w-[18%] max-sm:w-[28%] flex justify-start gap-[4px]">
                                     <Button onClick={()=>setEdit(promo)} title="Edit" icon="fa-solid fa-pen" variant="btn-icon btn-icon-slim"></Button>
                                     <Button onClick={()=>setDelete(promo)} title="Delete" icon="fa-solid fa-trash" variant="btn-icon btn-icon-slim"></Button>

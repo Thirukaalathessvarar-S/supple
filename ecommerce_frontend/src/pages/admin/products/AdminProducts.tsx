@@ -1,5 +1,6 @@
 import {useState , useEffect} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
+import {useSearchParams} from 'react-router'
 import useDebounce from '../../../hooks/UseDebounce.ts'
 import {fetchAdminProductPage} from '../../../store/asyncThunk/adminProductThunk.ts'
 import {ADMIN_PRODUCT_PAGE_SIZE , ADMIN_SEARCH_DELAY_MS} from '../../../constants/adminProducts.ts'
@@ -49,7 +50,9 @@ export function AdminProducts(){
     // the typed text is sent once typing stops
     const searchQuery = useDebounce(search.trim() , ADMIN_SEARCH_DELAY_MS);
     const [useCategory , setCategory] = useState<string>('');
-    const [useStatus , setStatus] = useState<string>('');
+    // the dashboard opens this page with ?status=low or ?status=out
+    const [searchParams] = useSearchParams();
+    const [useStatus , setStatus] = useState<string>(searchParams.get('status') ?? '');
     const [page , setPage] = useState<number>(1);
     const [isOpen , setOpen] = useState<boolean>(false);
     const [useEdit , setEdit] = useState<AdminProduct | null>(null);
@@ -123,7 +126,7 @@ export function AdminProducts(){
                         <Select name="category" defaultValue="" onChange={(value)=>handleCategory(value)} title="Category" className="capitalize" options={[{value:'' , label:'All categories'} , ...categories.map((category)=>({value:category._id , label:category.name}))]}></Select>
                     </div>
                     <div className="w-[22%] max-[900px]:w-[48%] max-[400px]:w-[65%]">
-                        <Select name="status" defaultValue="" onChange={(value)=>handleStatus(value)} title="Stock status" options={[{value:'' , label:'Any status'} , {value:'in' , label:'In stock'} , {value:'low' , label:'Low stock'} , {value:'out' , label:'No stock'}]}></Select>
+                        <Select name="status" value={useStatus} onChange={(value)=>handleStatus(value)} title="Stock status" options={[{value:'' , label:'Any status'} , {value:'in' , label:'In stock'} , {value:'low' , label:'Low stock'} , {value:'out' , label:'No stock'}]}></Select>
                     </div>
                 </div>
 
@@ -146,12 +149,15 @@ export function AdminProducts(){
                             <div key={product._id} className="flex flex-col">
                                 <div onClick={()=>handleRow(product)} title="Show details" className={`product-row cursor-pointer ${isOpen ? 'bg-[var(--tint)]' : ''}`}>
                                     <div className="flex-1 min-w-0 flex items-center gap-[12px]">
-                                        <img src={product.images[0]} alt={product.title} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
-                                        <p className="card-title truncate min-w-0">{product.title}</p>
+                                        <img src={product.images[0]} alt={product.title} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></img>
+                                        <div className="flex flex-col gap-[4px] min-w-0">
+                                            <p className="card-title truncate">{product.title}</p>
+                                            <p className="text-muted-sm truncate hidden max-sm:block">{product.stock} in stock</p>
+                                        </div>
                                     </div>
                                     <span className="w-[16%] max-md:hidden overflow-hidden"><span className="tag capitalize">{product.category?.name ?? '-'}</span></span>
                                     <span className="label w-[12%] max-md:w-[18%] max-sm:w-[22%]">₹{exactRupees(product.price)}</span>
-                                    <span className="w-[14%] max-sm:hidden"><span className={`${stockBadge(product.stock)} whitespace-nowrap`}>{stockLabel(product.stock)}</span></span>
+                                    <span className="w-[14%] max-sm:hidden"><span className={`${stockBadge(product.stock)} whitespace-nowrap`}>{product.stock} , {stockLabel(product.stock).toLowerCase()}</span></span>
                                     {/* edit and delete stay on this row , so their clicks do not open the details */}
                                     <span onClick={(event)=>event.stopPropagation()} className="w-[14%] max-md:w-[24%] max-sm:w-[34%] flex justify-start gap-[4px]">
                                         <Button onClick={()=>handleEdit(product)} title="Edit" icon="fa-solid fa-pen" variant="btn-icon btn-icon-slim"></Button>

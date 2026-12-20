@@ -1,10 +1,10 @@
 import {useState , useEffect , useRef} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
+import {useSearchParams} from 'react-router'
 import {fetchAdminOrders , setOrderStatus} from '../../store/asyncThunk/adminOrderThunk.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import type {AdminOrder , OrderStatus , OrderStatusChange} from '../../interfaces/types.ts'
 import {paymentOptions} from '../../constants/paymentOptions.ts'
-import {deliveryOptions} from '../../constants/deliveryOptions.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
 import {Pagination} from '../../components/common/Pagination.tsx'
@@ -12,6 +12,7 @@ import usePagination from '../../hooks/UsePagination.ts'
 import {Input} from '../../components/common/Input.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
 import {Select} from '../../components/common/Select.tsx'
+import {Button} from '../../components/common/Button.tsx'
 
 const pageSize = 8;
 
@@ -36,7 +37,9 @@ export function AdminOrders(){
     const openedArrivals = useRef<number>(arrivals);
     const {items:orders , loading , error , savingId} = useSelector((state:RootState)=>state.adminOrder);
     const [search , setSearch] = useState<string>('');
-    const [useStatus , setStatus] = useState<string>('');
+    // the dashboard opens this page with ?status=placed
+    const [searchParams] = useSearchParams();
+    const [useStatus , setStatus] = useState<string>(searchParams.get('status') ?? '');
     const [useOrder , setOrder] = useState<string>('');
     const [useCancel , setCancel] = useState<AdminOrder | null>(null);
     const [useMove , setMove] = useState<OrderStatusChange | null>(null);
@@ -77,6 +80,11 @@ export function AdminOrders(){
         setPage(1);
     }
 
+    // the to ship badge is a filter : one tap lists the placed orders , a second tap shows all again
+    function handleToShip(){
+        handleStatusFilter(useStatus==='placed' ? '' : 'placed');
+    }
+
     function handleRow(order:AdminOrder){
         setOrder(useOrder===order._id ? '' : order._id);
     }
@@ -102,7 +110,7 @@ export function AdminOrders(){
 
     return(
         <>
-            <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<span data-aos="fade-left" data-aos-once={true} data-aos-duration={1300} className="tag">{placedCount} to ship</span>}></AdminPageHeader>
+            <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<Button onClick={handleToShip} aos="fade-left" aosDuration={1300} title={useStatus==='placed' ? 'Show all orders' : 'Show orders to ship'} icon={`fa-solid ${useStatus==='placed' ? 'fa-xmark' : 'fa-filter'} fa-fw`} label={`${placedCount} to ship`} variant="tag" className="gap-[6px] cursor-pointer"></Button>}></AdminPageHeader>
 
             {error!=='' && <p className="red-text mb-[16px]">orders could not load , try again later</p>}
 
@@ -112,7 +120,7 @@ export function AdminOrders(){
                         <Input type="search" name="search" placeholder="search by customer or order id" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[26%] max-md:w-[100%]">
-                        <Select name="status" defaultValue="" onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'' , label:'All statuses'} , {value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select>
+                        <Select name="status" value={useStatus} onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'' , label:'All statuses'} , {value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select>
                     </div>
                 </div>
 
@@ -139,6 +147,8 @@ export function AdminOrders(){
                                         <div className="flex flex-col gap-[4px] min-w-0">
                                             <p className="card-title truncate">#{order._id.slice(-6).toUpperCase()}</p>
                                             <p className="text-muted-sm truncate">{count} {count===1 ? 'item' : 'items'}</p>
+                                            {/* the customer and date columns are hidden on small screens , so they show here */}
+                                            <p className="text-muted-sm truncate hidden max-md:block">{order.user?.name ?? 'deleted user'} · {new Date(order.createdAt).toLocaleDateString('en-in' , {month:'short' , day:'numeric'})}</p>
                                         </div>
                                     </div>
                                     <div className="w-[24%] max-md:hidden flex flex-col gap-[4px] min-w-0">
@@ -171,8 +181,8 @@ export function AdminOrders(){
                                             {order.address.landmark && <p className="text-muted-sm break-words">Landmark : {order.address.landmark}</p>}
                                             <p className="text-muted-sm">{order.address.city}{order.address.state ? ` , ${order.address.state}` : ''} {order.address.pincode}</p>
                                             <p className="text-muted-sm">Payment : {paymentOptions.find((option)=>option.value===order.paymentMethod)?.label ?? 'Not recorded'}</p>
-                                            {/* orders placed before delivery options have none , they were free */}
-                                            <p className="text-muted-sm">Delivery : {deliveryOptions.find((option)=>option.value===(order.deliveryOption ?? 'free'))?.label}{(order.deliveryFee ?? 0) > 0 ? ` (₹ ${wholeRupees(order.deliveryFee ?? 0)})` : ''}</p>
+                                            {/* orders placed before delivery options have no fee , they were free */}
+                                            <p className="text-muted-sm">{(order.deliveryFee ?? 0) > 0 ? `Delivery fee : ₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Delivery : Free'}</p>
                                             {(order.discount ?? 0) > 0 && <p className="text-muted-sm">Promo : {order.promoCode} (− ₹ {wholeRupees(order.discount ?? 0)})</p>}
                                             {order.expectedDelivery && <p className="text-muted-sm">Arrives by {new Date(order.expectedDelivery).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>}
                                         </div>

@@ -890,6 +890,15 @@ export type StatCardProps = {
     note?:string;                        // a small line under the value
 }
 
+// one card of the dashboard to do row , it opens the page where the work is
+export type TodoCardProps = {
+    icon:string;
+    label:string;
+    count:number;
+    to:string;
+    variant:string;
+}
+
 // today's revenue on the admin dashboard , days are india time , cancelled orders not counted
 export type TodayStats = {
     date:string;                         // YYYY-MM-DD
