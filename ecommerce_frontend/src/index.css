@@ -105,6 +105,7 @@
   --cart-summary-size: 15px;
   --cart-summary-title-size: 16px;
   --coupon-input-size: 14px;
+  --card-preview-number-size: 20px;
 
   --btn-px: 20px;
   --btn-py: 12px;
@@ -1611,6 +1612,12 @@ h3 {
     border-[var(--line)];
 }
 
+/* a second head inside the same card , a line above it too */
+.card-head-split{
+    @apply
+    border-[1px_0px_1px_0px];
+}
+
 /* order history heading , the h2 size in black lato */
 .order-history-title{
     @apply
@@ -2984,6 +2991,65 @@ h3 {
     border-(color:--line);
 }
 
+/* checkout , the total beside the step's buttons , it stays at the bottom of the screen once the summary drops under the step */
+.checkout-bar{
+    @apply
+    flex
+    justify-between
+    items-center
+    gap-[16px]
+    w-[100%]
+    max-lg:sticky
+    max-lg:bottom-[0px]
+    max-lg:z-40
+    max-lg:py-[12px]
+    max-lg:px-[16px]
+    max-lg:bg-(color:--surface)
+    max-lg:border-solid
+    max-lg:border-t-[1px]
+    max-lg:border-(color:--line);
+}
+
+/* the card drawn above the card fields , blank until the shopper types */
+.card-preview{
+    @apply
+    flex
+    flex-col
+    gap-[20px]
+    w-[100%]
+    max-w-[340px]
+    p-[20px]
+    rounded-[16px]
+    bg-(color:--ink)
+    text-[color:var(--surface)];
+}
+
+.card-preview-chip{
+    @apply
+    text-[length:var(--card-preview-number-size)]
+    text-[color:var(--tertiary)];
+}
+
+.card-preview-number{
+    @apply
+    text-[length:var(--card-preview-number-size)]
+    leading-[calc(var(--card-preview-number-size)+4px)]
+    font-bold
+    tracking-[2px];
+}
+
+/* the header on checkout , the logo and this note only */
+.checkout-secure{
+    @apply
+    flex
+    items-center
+    gap-[8px]
+    text-[length:var(--label-size)]
+    leading-[calc(var(--label-size)+4px)]
+    font-bold
+    text-[color:var(--primary)];
+}
+
 /* product page tabs , on a phone the three share the row and their labels wrap */
 .detail-tabs{
     @apply
@@ -3804,6 +3870,7 @@ h3 {
 
 @media (max-width:767px){
     :root {
+        --card-preview-number-size: 18px;
         --serif-title-size: 26px;
         --panel-title-size: 16px;
         --detail-tab-size: 16px;
@@ -3858,6 +3925,7 @@ h3 {
 
 @media (max-width:590px){
     :root {
+        --card-preview-number-size: 16px;
         --category-label-size: 12px;
         --category-arrows-py: 8px;
         --category-arrows-px: 8px;

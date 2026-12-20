@@ -1,20 +1,16 @@
-import {deliveryOptions} from '../../constants/deliveryOptions.ts'
 import type {CheckoutSummaryProps} from '../../interfaces/types.ts'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
-import {deliveryFeeFor} from '../../utils/deliveryFee.ts'
+import {checkoutTotal} from '../../utils/checkoutTotal.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
 
 // read only , shown beside the address and shipping steps
 export function CheckoutSummary({orderItems , delivery} : CheckoutSummaryProps){
     const visibleItems = orderItems ?? [];
-    const subtotal = visibleItems.reduce((sum , item)=>sum + item.price * item.quantity , 0);
-    const deliveryChoice = deliveryOptions.find((option)=>option.value===delivery) ?? deliveryOptions[0];
     const usePromo = useSelector((state:RootState)=>state.order.promo);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
     const discount = usePromo?.discount ?? 0;
-    const deliveryFee = deliveryFeeFor(deliveryChoice , Math.round((subtotal - discount) * 100) / 100 , freeFrom);
-    const total = Math.round((subtotal - discount + deliveryFee) * 100) / 100;
+    const {subtotal , deliveryFee , total} = checkoutTotal(visibleItems , delivery , discount , freeFrom);
 
     return(
         <>
@@ -38,7 +34,7 @@ export function CheckoutSummary({orderItems , delivery} : CheckoutSummaryProps){
                         </div>
 
                         <div className="flex justify-between mb-[12px]"><p className="label">Subtotal</p><p className="label">₹ {wholeRupees(subtotal)}</p></div>
-                        <div className="flex justify-between items-center mb-[12px]"><p className="label">Delivery ({deliveryChoice.label})</p>{deliveryFee===0 ? <p className="green-text">Free</p> : <p className="label">₹ {wholeRupees(deliveryFee)}</p>}</div>
+                        <div className="flex justify-between items-center mb-[12px]"><p className="label">Delivery</p>{deliveryFee===0 ? <p className="green-text">Free</p> : <p className="label">₹ {wholeRupees(deliveryFee)}</p>}</div>
                         {usePromo && <div className="flex justify-between items-center mb-[12px]"><p className="label">Discount ({usePromo.code})</p><p className="green-text">− ₹ {wholeRupees(discount)}</p></div>}
                         <div className="flex justify-between"><p className="label">Total</p><p className="label">₹ {wholeRupees(total)}</p></div>
                     </>

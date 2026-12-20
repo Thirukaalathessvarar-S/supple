@@ -18,6 +18,12 @@ export class SettingService {
         return setting.freeDeliveryFrom as number;
     }
 
+    // the order service refuses cash on delivery above this , 0 means no limit
+    async codLimit() {
+        const setting = await this.findShop();
+        return (setting.codLimit ?? 0) as number;
+    }
+
     async getSetting() {
         return {
             success: true,
@@ -27,7 +33,15 @@ export class SettingService {
     }
 
     async updateSetting(dto: updateSettingDto) {
-        const setting = await this.settingModel.findOneAndUpdate({ key: 'shop' }, { $set: { freeDeliveryFrom: dto.freeDeliveryFrom } }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true });
+        // only the value that was sent changes
+        const changes: { freeDeliveryFrom?: number; codLimit?: number } = {};
+        if (dto.freeDeliveryFrom !== undefined) {
+            changes.freeDeliveryFrom = dto.freeDeliveryFrom;
+        }
+        if (dto.codLimit !== undefined) {
+            changes.codLimit = dto.codLimit;
+        }
+        const setting = await this.settingModel.findOneAndUpdate({ key: 'shop' }, { $set: changes }, { upsert: true, returnDocument: 'after', setDefaultsOnInsert: true });
         return {
             success: true,
             statusCode: HttpStatus.OK,

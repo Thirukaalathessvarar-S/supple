@@ -12,7 +12,6 @@ import type {Cart , AddressDefaults , DeliveryOption} from '../../interfaces/typ
 import {AddressStep} from './AddressStep.tsx'
 import {ShippingStep} from './ShippingStep.tsx'
 import {PaymentStep} from './PaymentStep.tsx'
-import {RelatedForItems} from '../../components/common/RelatedForItems.tsx'
 import location from '../../assets/images/location.png'
 import shipping from '../../assets/vector/shipping.svg'
 import payment from '../../assets/vector/payment.svg'
@@ -114,7 +113,7 @@ export function CheckOutNew(){
         <>
             <section id="new-checkout" className="relative pb-[120px] pt-[40px] max-lg:pb-[90px] max-sm:pyb-[60px]">
                 {/* steps */}
-                <div className="container flex justify-between items-center max-sm:items-start gap-[20px] max-sm:gap-[12px] pb-[72px] max-lg:pb-[30px] max-sm:pb-[24px]">
+                <div className="container flex justify-between items-center max-sm:items-start gap-[20px] max-sm:gap-[12px] pb-[40px] max-lg:pb-[30px] max-sm:pb-[24px]">
                     {/* aos sets opacity 1 on the element it animates , so the step opacity sits on the inner div */}
                     <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300}>
                         <div className={`flex max-sm:flex-col gap-[4px] max-sm:gap-[6px] items-center max-sm:text-center ${page!=='address' ? 'opacity-[50%]' : ''}`}>
@@ -155,9 +154,6 @@ export function CheckOutNew(){
                 {/* current step */}
                 {page==='address' ? <AddressStep setPage={setPage} address={address} setAddress={setAddress} delivery={delivery} orderItems={orderItems}/> : page==='shipping' ? <ShippingStep setPage={setPage} address={address} delivery={delivery} setDelivery={setDelivery} orderItems={orderItems}/> : <PaymentStep setPage={setPage} address={address} delivery={delivery} isBuyNow={buyId!==''} orderItems={orderItems} setOrderItems={setOrderItems}/>}
             </section>
-
-            {/* one section under all three steps , the products being ordered are left out */}
-            <RelatedForItems ids={(orderItems ?? []).map((item)=>item.productId)}></RelatedForItems>
         </>
     )
 }

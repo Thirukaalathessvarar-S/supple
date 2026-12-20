@@ -233,17 +233,21 @@ export type FreeDeliveryProgressProps = {
 // shop wide settings the admin changes
 export type ShopSetting = {
     freeDeliveryFrom:number;             // an order of this amount or more , after the promo discount , gets free delivery
+    codLimit:number;                     // cash on delivery only up to this total , 0 means no limit
 }
 
 export type SettingState = {
     freeDeliveryFrom:number | null;      // null until it is loaded , so nothing shows free by mistake
+    codLimit:number;                     // 0 until it is loaded , the server checks it again on every order
     loading:boolean;
     error:string;
     saving:boolean;
 }
 
+// each settings box saves its own value
 export type SettingBody = {
-    freeDeliveryFrom:number;
+    freeDeliveryFrom?:number;
+    codLimit?:number;
 }
 
 export type SettingResponse = {
@@ -1975,6 +1979,13 @@ export type PaymentMethodsProps = {
     upiError:string;
     onUpiChange:()=>void;
     total:number;
+    codLimit:number;                     // cash on delivery is off above this total , 0 means no limit
+}
+
+// the total beside the step's buttons , children are the buttons
+export type CheckoutBarProps = {
+    total:number | null;                 // null until the order is loaded
+    children:React.ReactNode;
 }
 
 // product page sections , item is the product from the list or the fetched one
