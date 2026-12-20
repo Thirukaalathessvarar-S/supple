@@ -8,6 +8,7 @@ import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
 import {wholeRupees} from '../../utils/rupees.ts'
 import {arrivalText , isLate} from '../../utils/orderDelivery.ts'
 import {Button} from '../../components/common/Button.tsx'
+import {orderLabel} from '../../utils/orderLabel.ts'
 
 function statusPill(status:OrderStatus){
     if(status==='delivered'){
@@ -54,7 +55,7 @@ export function OrderRow({order} : OrderRowProps){
                     : <img src={picture} alt={order.items[0]?.title ?? 'Ordered product'} onError={()=>setBroken(true)} className="max-w-[56px] w-[100%] shrink-0 aspect-square object-cover rounded-[8px] bg-[var(--tint)]"></img>
                 }
                 <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
-                    <p className="label truncate">#{order._id.slice(-6).toUpperCase()}</p>
+                    <p className="label truncate">#{orderLabel(order)}</p>
                     <p className="row-meta">{placedOn} • {itemCount} {itemCount===1 ? 'item' : 'items'}</p>
                     {arrival!=='' && <p className={isLate(order) ? 'row-meta row-meta-late' : 'row-meta'}>{arrival}</p>}
                     <div className="hidden max-sm:flex mt-[6px]"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>

@@ -1,11 +1,13 @@
 import { Button, Column, Hr, Img, Row, Text } from '@react-email/components';
 import { render } from '@react-email/render';
 import { EmailLayout } from './EmailLayout.js';
+import { orderNumber } from '../common/utils/orderNumber.js';
 
 export type OrderEmailKind = 'placed' | 'shipped' | 'cancelled';
 
 export type OrderEmailOrder = {
     _id: any;
+    orderNumber?: number;
     items: { title: string; image?: string; price: number; quantity: number }[];
     address: { name: string; address: string; landmark?: string; city: string; state: string; pincode: string };
     deliveryFee: number;
@@ -40,7 +42,7 @@ const texts: { [kind: string]: { subject: string; heading: string; intro: (order
 
 export function OrderEmail({ kind, name, order, shopUrl }: OrderEmailProps) {
     const text = texts[kind];
-    const number = `#${String(order._id).slice(-6).toUpperCase()}`;
+    const number = `#${orderNumber(order._id, order.orderNumber)}`;
     const address = order.address;
     return (
         <EmailLayout preview={`Order ${number} ${text.subject}`} footer="You get this because you have an order in our shop.">
@@ -81,7 +83,7 @@ export function OrderEmail({ kind, name, order, shopUrl }: OrderEmailProps) {
 // the subject and the finished html , ready for mailer.send
 export async function orderEmail(kind: OrderEmailKind, name: string, order: OrderEmailOrder, shopUrl: string) {
     return {
-        subject: `Order #${String(order._id).slice(-6).toUpperCase()} ${texts[kind].subject}`,
+        subject: `Order #${orderNumber(order._id, order.orderNumber)} ${texts[kind].subject}`,
         html: await render(<OrderEmail kind={kind} name={name} order={order} shopUrl={shopUrl} />),
     };
 }

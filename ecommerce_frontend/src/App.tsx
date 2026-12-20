@@ -17,6 +17,7 @@ import {CheckOutNew} from './pages/checkout/CheckoutNew.tsx'
 import {Special} from './pages/special/Special.tsx'
 import {SampleImage} from './pages/SampleImage.tsx'
 import {NotFound} from './pages/NotFound.tsx'
+import {HelpPage} from './pages/help/HelpPage.tsx'
 import {AdminLogin} from './pages/admin/AdminLogin.tsx'
 import {AdminDashBoard} from './pages/admin/AdminDashBoard.tsx'
 import {AdminProducts} from './pages/admin/products/AdminProducts.tsx'
@@ -72,6 +73,7 @@ function App(){
                     <Route path="/signup" element={<Login/>}></Route>
                     <Route path="/register" element={<Navigate to='/signup' replace/>}></Route>
                     <Route path="/forgot-password" element={<ForgotPassword/>}></Route>
+                    <Route path="/help/:page" element={<HelpPage/>}></Route>
                     <Route path="/reset-password" element={<ResetPassword/>}></Route>
                     <Route element={<UserRoute/>}>
                         <Route path="/user" element={<User/>}></Route>

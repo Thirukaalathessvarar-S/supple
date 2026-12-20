@@ -1,3 +1,5 @@
+import {useSelector} from 'react-redux'
+import type {RootState} from '../../store/store.ts'
 import type {ReturnRequestCardProps} from '../../interfaces/types.ts'
 import {returnReasons , returnStatusOptions , returnSteps , shopFaultReasons} from '../../constants/returnOptions.ts'
 import {cardImage} from '../../utils/cardImage.ts'
@@ -22,6 +24,8 @@ export function ReturnRequestCard({request , deliveryFee , isSaving , onCancel} 
     const itemsTotal = request.items.reduce((sum , item)=>sum + item.price * item.quantity , 0);
     const feeBack = request.fullOrder && shopFaultReasons.includes(request.reason) ? deliveryFee : 0;
     const shareOff = Math.max(0 , Math.round((itemsTotal + feeBack - request.refundAmount) * 100) / 100);
+    // after approval the shopper is told how the items come back , a pickup day or the store's address
+    const returnAddress = useSelector((state:RootState)=>state.setting.contactAddress);
 
     return(
         <div className="flex flex-col rounded-[3px] bg-white soft-shadow overflow-hidden">
@@ -45,6 +49,16 @@ export function ReturnRequestCard({request , deliveryFee , isSaving , onCancel} 
                         </div>
                     ))}
                     {request.note!=='' && <p className="text-muted-sm py-[10px] px-[12px] rounded-[10px] bg-[var(--bg-soft)] wrap-anywhere">“{request.note}”</p>}
+                    {request.status==='approved' &&
+                        <div className="order-note flex flex-col gap-[4px]">
+                            <p className="font-bold">What to do next</p>
+                            {request.pickupDate ?
+                                <p>A courier will pick up the items on {new Date(request.pickupDate).toLocaleDateString('en-in' , {weekday:'short' , month:'short' , day:'numeric'})}. Keep them packed in their box.</p>
+                                : returnAddress!=='' ? <p className="wrap-anywhere">Pack the items and send them to {returnAddress}. Write #{request._id.slice(-6).toUpperCase()} on the parcel.</p>
+                                : <p>The store will share where to send the items.</p>
+                            }
+                        </div>
+                    }
                 </div>
 
                 <div className="w-[45%] max-md:w-[100%] flex flex-col justify-center gap-[10px] p-[16px] rounded-[12px] bg-[var(--bg-soft)]">

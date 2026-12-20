@@ -3,7 +3,7 @@ import {useSelector , useDispatch} from 'react-redux'
 import {useSearchParams} from 'react-router'
 import {fetchAdminOrders , setOrderStatus} from '../../store/asyncThunk/adminOrderThunk.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
-import type {AdminOrder , OrderStatus , OrderStatusChange} from '../../interfaces/types.ts'
+import type {AdminOrder , OrderStatus , OrderStatusChange , PrintSheet , SelectOption} from '../../interfaces/types.ts'
 import {paymentOptions} from '../../constants/paymentOptions.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
@@ -16,21 +16,23 @@ import {Input} from '../../components/common/Input.tsx'
 import {wholeRupees} from '../../utils/rupees.ts'
 import {Select} from '../../components/common/Select.tsx'
 import {Button} from '../../components/common/Button.tsx'
+import {nextOrderStatuses , toShipStatuses} from '../../constants/orderSteps.ts'
+import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
+import {orderLabel} from '../../utils/orderLabel.ts'
+import {trackingLink} from '../../utils/trackingLink.ts'
+import {InvoiceModal} from '../../components/modal/InvoiceModal.tsx'
 
 const pageSize = 8;
+
+// every status with its shop label , the row select lists only the ones the order can move to
+const statusChoices: SelectOption[] = (Object.keys(orderStatusOptions) as OrderStatus[]).map((status)=>({value:status , label:orderStatusOptions[status].label}));
 
 // an order only moves forward , delivered and cancelled are final , the select lists only the statuses it allows
 function canMove(from:OrderStatus , to:OrderStatus){
     if(from===to){
         return true;
     }
-    if(from==='placed'){
-        return to==='shipped' || to==='cancelled';
-    }
-    if(from==='shipped'){
-        return to==='delivered' || to==='cancelled';
-    }
-    return false;
+    return (nextOrderStatuses[from] ?? []).includes(to);
 }
 
 export function AdminOrders(){
@@ -40,21 +42,23 @@ export function AdminOrders(){
     const openedArrivals = useRef<number>(arrivals);
     const {items:orders , loading , error , savingId} = useSelector((state:RootState)=>state.adminOrder);
     const [search , setSearch] = useState<string>('');
-    // the dashboard opens this page with ?status=placed
+    // the dashboard opens this page with ?status=to_ship
     const [searchParams] = useSearchParams();
     const [useStatus , setStatus] = useState<string>(searchParams.get('status') ?? '');
     const [useOrder , setOrder] = useState<string>('');
     const [useCancel , setCancel] = useState<AdminOrder | null>(null);
     const [useMove , setMove] = useState<OrderStatusChange | null>(null);
+    const [usePrint , setPrint] = useState<PrintSheet | null>(null);
 
-    const placedCount = orders.filter((order)=>order.status==='placed').length;
+    const placedCount = orders.filter((order)=>toShipStatuses.includes(order.status)).length;
 
     const filteredOrders = orders.filter((order)=>{
         const text = search.trim().toLowerCase();
         const name = order.user?.name.toLowerCase() ?? '';
         const email = order.user?.email.toLowerCase() ?? '';
-        const isSearchMatch = name.includes(text) || email.includes(text) || order._id.toLowerCase().includes(text);
-        const isStatusMatch = useStatus==='' || order.status===useStatus;
+        const isSearchMatch = name.includes(text) || email.includes(text) || order._id.toLowerCase().includes(text) || orderLabel(order).toLowerCase().includes(text);
+        // to ship covers placed and packed , both still have to leave the store
+        const isStatusMatch = useStatus==='' || order.status===useStatus || (useStatus==='to_ship' && toShipStatuses.includes(order.status));
         return isSearchMatch && isStatusMatch;
     });
     const {currentPage , totalPages , start , setPage} = usePagination(filteredOrders.length , pageSize);      // a status change can empty the last page
@@ -83,9 +87,9 @@ export function AdminOrders(){
         setPage(1);
     }
 
-    // the to ship badge is a filter : one tap lists the placed orders , a second tap shows all again
+    // the to ship badge is a filter : one tap lists the placed and packed orders , a second tap shows all again
     function handleToShip(){
-        handleStatusFilter(useStatus==='placed' ? '' : 'placed');
+        handleStatusFilter(useStatus==='to_ship' ? '' : 'to_ship');
     }
 
     function handleRow(order:AdminOrder){
@@ -109,7 +113,7 @@ export function AdminOrders(){
 
     return(
         <>
-            <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<Button onClick={handleToShip} aos="fade-left" aosDuration={1300} title={useStatus==='placed' ? 'Show all orders' : 'Show orders to ship'} icon={`fa-solid ${useStatus==='placed' ? 'fa-xmark' : 'fa-filter'} fa-fw`} label={`${placedCount} to ship`} variant="tag" className="gap-[6px] cursor-pointer"></Button>}></AdminPageHeader>
+            <AdminPageHeader crumb="Orders" title="Orders" subtitle="Follow every order and move it from placed to delivered." action={<Button onClick={handleToShip} aos="fade-left" aosDuration={1300} title={useStatus==='to_ship' ? 'Show all orders' : 'Show orders to ship'} icon={`fa-solid ${useStatus==='to_ship' ? 'fa-xmark' : 'fa-filter'} fa-fw`} label={`${placedCount} to ship`} variant="tag" className="gap-[6px] cursor-pointer"></Button>}></AdminPageHeader>
 
             {error!=='' && <p className="red-text mb-[16px]">orders could not load , try again later</p>}
 
@@ -119,7 +123,7 @@ export function AdminOrders(){
                         <Input type="search" name="search" placeholder="search by customer or order id" onChange={(field)=>handleSearch(field.value)}></Input>
                     </div>
                     <div className="w-[26%] max-md:w-[100%]">
-                        <Select name="status" value={useStatus} onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'' , label:'All statuses'} , {value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select>
+                        <Select name="status" value={useStatus} onChange={(value)=>handleStatusFilter(value)} title="Status" options={[{value:'' , label:'All statuses'} , {value:'to_ship' , label:'To ship'} , ...statusChoices]}></Select>
                     </div>
                 </div>
 
@@ -144,7 +148,7 @@ export function AdminOrders(){
                                     <div className="flex-1 min-w-0 flex items-center gap-[12px]">
                                         <img src={order.items[0]?.image} alt={order.items[0]?.title ?? 'order item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
                                         <div className="flex flex-col gap-[4px] min-w-0">
-                                            <p className="card-title truncate">#{order._id.slice(-6).toUpperCase()}</p>
+                                            <p className="card-title truncate">#{orderLabel(order)}</p>
                                             <p className="text-muted-sm truncate">{count} {count===1 ? 'item' : 'items'}</p>
                                             {/* the customer and date columns are hidden on small screens , so they show here */}
                                             <p className="text-muted-sm truncate hidden max-md:block">{order.user?.name ?? 'deleted user'} · {new Date(order.createdAt).toLocaleDateString('en-in' , {month:'short' , day:'numeric'})}</p>
@@ -158,7 +162,7 @@ export function AdminOrders(){
                                     <span className="label w-[14%] max-sm:w-[24%]">₹ {wholeRupees(order.total)}</span>
                                     {/* the status select stays on this row , so its clicks do not open the details */}
                                     <div onClick={(event)=>event.stopPropagation()} className="w-[20%] max-md:w-[26%] max-sm:w-[34%]">
-                                        <Select name="status" id={`status-${order._id}`} value={order.status} onChange={(value)=>handleStatus(order , value as OrderStatus)} isDisabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="disabled:opacity-40" options={[{value:'placed' , label:'Placed'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}].filter((option)=>canMove(order.status , option.value as OrderStatus))}></Select>
+                                        <Select name="status" id={`status-${order._id}`} value={order.status} onChange={(value)=>handleStatus(order , value as OrderStatus)} isDisabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="disabled:opacity-40" options={statusChoices.filter((option)=>canMove(order.status , option.value as OrderStatus))}></Select>
                                     </div>
                                 </div>
 
@@ -184,7 +188,11 @@ export function AdminOrders(){
                                             <p className="text-muted-sm">{(order.deliveryFee ?? 0) > 0 ? `Delivery fee : ₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Delivery : Free'}</p>
                                             {(order.discount ?? 0) > 0 && <p className="text-muted-sm">Promo : {order.promoCode} (− ₹ {wholeRupees(order.discount ?? 0)})</p>}
                                             {order.expectedDelivery && <p className="text-muted-sm">Arrives by {new Date(order.expectedDelivery).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>}
-                                            {(order.courier || order.trackingNumber) && <p className="text-muted-sm">Courier : {order.courier || '-'}{order.trackingNumber ? ` , tracking ${order.trackingNumber}` : ''}</p>}
+                                            {(order.courier || order.trackingNumber) && <p className="text-muted-sm">Courier : {order.courier || '-'}{order.trackingNumber ? ` , tracking ${order.trackingNumber}` : ''}{trackingLink(order.courier , order.trackingNumber)!=='' && <> , <a href={trackingLink(order.courier , order.trackingNumber)} target="_blank" rel="noreferrer" className="link">track it</a></>}</p>}
+                                            <div className="flex flex-wrap gap-[8px] mt-[8px]">
+                                                <Button onClick={()=>setPrint({order , kind:'invoice'})} icon="fa-solid fa-file-invoice" label="Invoice" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>
+                                                <Button onClick={()=>setPrint({order , kind:'slip'})} icon="fa-solid fa-box" label="Packing slip" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>
+                                            </div>
                                             {order.status==='cancelled' && order.cancelledBy && <p className="text-muted-sm">Cancelled by {order.cancelledBy==='shopper' ? 'the shopper' : 'the store'}{order.cancelReason ? ` : ${cancelReasons.find((option)=>option.value===order.cancelReason)?.label ?? ''}` : ''}</p>}
                                         </div>
                                     </div>
@@ -199,7 +207,8 @@ export function AdminOrders(){
 
             {useCancel && <CancelOrderModal order={useCancel} onClose={()=>setCancel(null)}></CancelOrderModal>}
             {useMove && useMove.status==='shipped' && <ShipOrderModal order={useMove.order} onClose={()=>setMove(null)}></ShipOrderModal>}
-            {useMove && useMove.status!=='shipped' && <ConfirmModal icon="fa-check" title={`Mark as ${useMove.status}?`} text={`Order #${useMove.order._id.slice(-6).toUpperCase()} will be marked as ${useMove.status}.`} label={`Yes, mark ${useMove.status}`} action={()=>moveOrder(useMove)} onClose={()=>setMove(null)}></ConfirmModal>}
+            {useMove && useMove.status!=='shipped' && <ConfirmModal icon="fa-check" title={`Mark as ${orderStatusOptions[useMove.status].label.toLowerCase()}?`} text={`Order #${orderLabel(useMove.order)} will be marked as ${orderStatusOptions[useMove.status].label.toLowerCase()}.`} label={`Yes, mark ${orderStatusOptions[useMove.status].label.toLowerCase()}`} action={()=>moveOrder(useMove)} onClose={()=>setMove(null)}></ConfirmModal>}
+            {usePrint && <InvoiceModal order={usePrint.order} kind={usePrint.kind} onClose={()=>setPrint(null)}></InvoiceModal>}
         </>
     )
 }

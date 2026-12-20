@@ -2,6 +2,7 @@ import type {CustomerRowProps} from '../../../interfaces/types.ts'
 import {orderStatusOptions} from '../../../constants/orderStatusOptions.ts'
 import {wholeRupees} from '../../../utils/rupees.ts'
 import {Button} from '../../../components/common/Button.tsx'
+import {orderLabel} from '../../../utils/orderLabel.ts'
 
 function showDate(date:string){
     return new Date(date).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'});
@@ -30,7 +31,7 @@ export function CustomerRow({customer , isOpen , onToggle} : CustomerRowProps){
                     {customer.orders.map((order)=>(
                         <div key={order._id} className="flex justify-between items-center gap-[12px] py-[10px] px-[14px] rounded-[10px] bg-(color:--surface)">
                             <div className="flex flex-col gap-[2px]">
-                                <p className="label">#{order._id.slice(-6).toUpperCase()}</p>
+                                <p className="label">#{orderLabel(order)}</p>
                                 <p className="text-muted-sm">{showDate(order.createdAt)} , {order.items} {order.items===1 ? 'item' : 'items'}</p>
                             </div>
                             <div className="flex flex-col items-end gap-[2px]">

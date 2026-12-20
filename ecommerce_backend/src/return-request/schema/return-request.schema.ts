@@ -49,6 +49,10 @@ export class ReturnRequest {
     @Prop({ default: '', maxlength: 300 })
     adminNote: string;
 
+    // set on approval when a courier picks the items up , yyyy-mm-dd , empty means the shopper sends them to the store's address
+    @Prop({ default: '' })
+    pickupDate: string;
+
     // every item and every unit of the order , decided by the server when the request is made
     @Prop({ default: false })
     fullOrder: boolean;

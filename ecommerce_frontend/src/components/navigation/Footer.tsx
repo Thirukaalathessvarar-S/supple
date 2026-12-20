@@ -11,6 +11,16 @@ import mastercard from '../../assets/vector/mastercard.svg'
 import {Logo} from '../common/Logo.tsx'
 import {footerGroups} from '../../constants/footerLinks.ts'
 
+// the store's own pages , they sit under the copyright so the three link columns stay one row on phones
+const helpLinks = [
+    {label:'About' , to:'/help/about'},
+    {label:'Contact' , to:'/help/contact'},
+    {label:'Shipping' , to:'/help/shipping'},
+    {label:'Returns' , to:'/help/returns'},
+    {label:'Privacy' , to:'/help/privacy'},
+    {label:'Terms' , to:'/help/terms'},
+]
+
 // only what checkout takes : upi apps , visa and mastercard cards , cash is not a logo
 const paymentMethods = [
     {src:gPay , alt:'Google Pay and other UPI apps'},
@@ -71,7 +81,15 @@ export function Footer(){
 
         <section id="copyright" className="bg-[#000000] p-[20px_0px] max-sm:p-[16px_0px]">
             <div className="container flex gap-[16px] max-sm:gap-[12px] items-center justify-between max-sm:flex-col">
-                <p className="font-satoshi text-[length:14px] max-sm:text-[length:12px] max-sm:text-center text-[#ffffff]">Copyright 2026 Supple. All rights reserved.</p>
+                <div className="flex flex-col gap-[8px] max-sm:items-center">
+                    <p className="font-satoshi text-[length:14px] max-sm:text-[length:12px] max-sm:text-center text-[#ffffff]">Copyright 2026 Supple. All rights reserved.</p>
+                    {/* the store's own pages , one line under the copyright */}
+                    <div className="flex flex-wrap gap-x-[14px] gap-y-[6px] max-sm:justify-center">
+                        {helpLinks.map((link)=>(
+                            <Link key={link.to} to={link.to} className="text-muted-sm link white-text">{link.label}</Link>
+                        ))}
+                    </div>
+                </div>
 
                 <div className="flex gap-[8px] max-sm:gap-[6px] items-stretch max-md:flex-wrap max-sm:justify-center">
                     {/* plain pictures , they are not buttons */}

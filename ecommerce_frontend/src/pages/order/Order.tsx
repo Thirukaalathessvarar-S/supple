@@ -26,6 +26,11 @@ import {cancelReasons} from '../../constants/cancelReasons.ts'
 import {orderStatusFilter} from '../../constants/orderStatusOptions.ts'
 import {Select} from '../../components/common/Select.tsx'
 import usePageTitle from '../../hooks/UsePageTitle.ts'
+import {orderLabel} from '../../utils/orderLabel.ts'
+import {trackingLink} from '../../utils/trackingLink.ts'
+import {fetchSetting} from '../../store/asyncThunk/settingThunk.ts'
+import {NeedHelp} from '../../components/card/NeedHelp.tsx'
+import {InvoiceModal} from '../../components/modal/InvoiceModal.tsx'
 
 export function Order(){
     usePageTitle('My orders');
@@ -48,6 +53,7 @@ export function Order(){
     const {items:returns , savingId:returnSavingId} = useSelector((state:RootState)=>state.returnRequest);
     const [useReturnOrder , setReturnOrder] = useState<OrderType | null>(null);
     const [useCancelReturn , setCancelReturn] = useState<ReturnRequest | null>(null);
+    const [useInvoice , setInvoice] = useState<OrderType | null>(null);
     const activeReturns = returns.filter((request)=>request.order===active?._id);
     // every piece is already in a live return , so there is nothing left to return
     const liveReturns = activeReturns.filter((request)=>request.status!=='rejected' && request.status!=='cancelled');
@@ -61,6 +67,8 @@ export function Order(){
         // the orders already rated keep their stars filled
         dispatch(fetchShippingExperiences(auth.accessToken));
         dispatch(fetchMyReturns(auth.accessToken));
+        // the store contact for need help and the return address
+        dispatch(fetchSetting());
         return ()=>{
             request.abort();      // skip a stale response
         };
@@ -136,7 +144,7 @@ export function Order(){
                                
                                 <div className="card-head bg-[var(--bg-soft)] max-md:flex-wrap max-sm:px-[16px]">
                                     <div className="flex flex-col gap-[3px]">
-                                        <p className="label">Order #{order._id.slice(-6).toUpperCase()}</p>
+                                        <p className="label">Order #{orderLabel(order)}</p>
                                         <p className="text-muted-sm">Placed on {new Date(order.createdAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</p>
                                     </div>
                                     {order.status==='cancelled' ?
@@ -217,7 +225,7 @@ export function Order(){
                             <div ref={detailRef} className='flex-1 flex flex-col gap-[14px] overflow-hidden scroll-mt-[100px]'>
                                 <div className='flex flex-col pt-[20px] pr-[21px] pb-[19px] pl-[21px] max-sm:pt-[16px] max-sm:pr-[16px] max-sm:pb-[16px] max-sm:pl-[16px] rounded-[3px] bg-white soft-shadow'>
                                     <div className='flex justify-between items-start gap-[16px] mb-[25px] max-sm:flex-col max-sm:gap-[4px] max-sm:mb-[20px]'>
-                                        <h2 className='order-history-title pt-[2px]'>Order #{active._id.slice(-6).toUpperCase()}</h2>
+                                        <h2 className='order-history-title pt-[2px]'>Order #{orderLabel(active)}</h2>
                                         <p className='order-detail-placed'>Placed on {orderDate(active.createdAt)}</p>
                                     </div>
 
@@ -226,7 +234,7 @@ export function Order(){
                                         {isLate(active) &&
                                             <div className='order-note order-note-alert'>
                                                 <p className='font-bold'>Delayed</p>
-                                                <p>Sorry, this order is taking longer than the {new Date(active.expectedDelivery ?? '').toLocaleDateString('en-US' , {month:'short' , day:'numeric'})} we promised. {active.status==='placed' ? 'We will email you as soon as it ships.' : 'It is with the courier and on its way to you.'}</p>
+                                                <p>Sorry, this order is taking longer than the {new Date(active.expectedDelivery ?? '').toLocaleDateString('en-US' , {month:'short' , day:'numeric'})} we promised. {active.status==='placed' || active.status==='packed' ? 'We will email you as soon as it ships.' : 'It is with the courier and on its way to you.'}</p>
                                             </div>
                                         }
                                         {active.status==='cancelled' &&
@@ -244,8 +252,11 @@ export function Order(){
                                         {/* the delivery line is for the whole order , so it shows once under the items */}
                                         <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order cancelled</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
 
-                                        {active.status==='shipped' && (active.courier || active.trackingNumber) && <p className='order-note'><span>Courier: <span className='font-bold'>{active.courier || 'not named'}</span>{active.trackingNumber && <> · Tracking number: <span className='font-bold select-all'>{active.trackingNumber}</span></>}</span></p>}
+                                        {(active.status==='shipped' || active.status==='out_for_delivery') && (active.courier || active.trackingNumber) && <p className='order-note'><span>Courier: <span className='font-bold'>{active.courier || 'not named'}</span>{active.trackingNumber && <> · Tracking number: <span className='font-bold select-all'>{active.trackingNumber}</span></>}{trackingLink(active.courier , active.trackingNumber)!=='' && <> · <a href={trackingLink(active.courier , active.trackingNumber)} target="_blank" rel="noreferrer" className='link'>Track your parcel</a></>}</span></p>}
                                         {active.status!=='cancelled' && <OrderTimeline order={active}></OrderTimeline>}
+
+                                        {active.status!=='cancelled' && <Button onClick={()=>setInvoice(active)} icon="fa-solid fa-file-invoice" label="Download invoice" variant="btn-outline btn-outline-sm" className="self-start gap-[8px]"></Button>}
+                                        {active.status!=='delivered' || isReturnOpen(active) ? <NeedHelp order={active}></NeedHelp> : null}
                                     </div>
                                 </div>
 
@@ -263,9 +274,10 @@ export function Order(){
                 </div>
             </section>
 
+            {useInvoice && <InvoiceModal order={useInvoice} kind="invoice" onClose={()=>setInvoice(null)}></InvoiceModal>}
             {useReturnOrder && <ReturnModal order={useReturnOrder} onClose={()=>setReturnOrder(null)}></ReturnModal>}
             {useCancelReturn && <ConfirmModal icon="fa-ban" title="Cancel return request?" text={`Return #${useCancelReturn._id.slice(-6).toUpperCase()} will be cancelled. You can ask again while the return window is open.`} label="Yes, cancel request" variant="btn-danger" action={()=>handleCancelReturn(useCancelReturn)} onClose={()=>setCancelReturn(null)}></ConfirmModal>}
-            {useCancel && <ConfirmModal icon="fa-ban" title="Cancel order?" text={`Order #${useCancel._id.slice(-6).toUpperCase()} will be cancelled. This cannot be undone.`} label="Yes, cancel order" variant="btn-danger" action={()=>handleCancel(useCancel)} onClose={()=>setCancel(null)}></ConfirmModal>}
+            {useCancel && <ConfirmModal icon="fa-ban" title="Cancel order?" text={`Order #${orderLabel(useCancel)} will be cancelled. This cannot be undone.`} label="Yes, cancel order" variant="btn-danger" action={()=>handleCancel(useCancel)} onClose={()=>setCancel(null)}></ConfirmModal>}
         </>
     )
 }

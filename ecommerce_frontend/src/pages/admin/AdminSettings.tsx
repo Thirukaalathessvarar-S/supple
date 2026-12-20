@@ -147,8 +147,11 @@ export function AdminSettings(){
                 {loading && freeDeliveryFrom===null ?
                     <p className="text-muted-sm py-[20px] px-[24px]"><i className="fa-solid fa-spinner"></i> loading settings</p>
                     : <form key={deliveryFee} onSubmit={(event)=>{event.preventDefault();handleFeeSubmit(event.currentTarget)}} noValidate className="flex flex-col gap-[20px] p-[24px] max-sm:p-[16px]">
-                        <div className="w-[25%] max-lg:w-[40%] max-sm:w-[60%]">
-                            <Input label="Delivery fee (₹)" name="deliveryFee" type="number" min={0} step={1} defaultValue={deliveryFee} isRequired={true} error={feeError} note={<p className="small-text muted-soft mt-[4px]">Shoppers see it at checkout . Use 0 to make delivery always free</p>} onChange={()=>setFeeError('')}></Input>
+                        <div className="flex flex-col gap-[4px]">
+                            <div className="w-[25%] max-lg:w-[40%] max-sm:w-[60%]">
+                                <Input label="Delivery fee (₹)" name="deliveryFee" type="number" min={0} step={1} defaultValue={deliveryFee} isRequired={true} error={feeError} onChange={()=>setFeeError('')}></Input>
+                            </div>
+                            <p className="small-text muted-soft">Shoppers see it at checkout . Use 0 to make delivery always free</p>
                         </div>
                         <div className="flex justify-end">
                             <Button type="submit" isDisabled={isSaving} label={isSaving ? 'Saving...' : 'Save'} className="disabled:opacity-40"></Button>
