@@ -1425,6 +1425,12 @@ export type ReviewStatusBody = {
     status:ReviewStatus;
 }
 
+// many reviews at once , from the admin list
+export type ReviewsStatusBody = {
+    ids:string[];
+    status:ReviewStatus;
+}
+
 // an approved review from /review/latest , the server leaves out the email
 export type LatestReview = {
     _id:string;
@@ -1778,6 +1784,12 @@ export type SendReviewQuery = {
 
 export type ReviewStatusQuery = {
     id:string;
+    status:ReviewStatus;
+    token:string;
+}
+
+export type ReviewsStatusQuery = {
+    ids:string[];
     status:ReviewStatus;
     token:string;
 }

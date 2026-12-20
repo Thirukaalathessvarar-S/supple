@@ -1,6 +1,6 @@
 import { get, post, put, patch, del, upload } from './api_client';
 import * as url from './url_helper';
-import type { LoginBody, RegisterBody, ForgotPasswordBody, ForgotPasswordResponse, SettingBody, SettingResponse, SaleBody, SaleResponse, ShowcaseBody, ShowcaseResponse, ResetPasswordBody, LogoutBody, ProductBody, CategoryBody, PromoBody, PromoCheckBody, BannerBody, ReviewBody, ReviewStatusBody, ShippingExperienceBody, ReturnRequestBody, ReturnStatusBody, TestimonialBody, CartItemBody, CartQuantityBody, OrderBody, OrderStatusBody, SavedAddressBody, AddressResponse, PagedProducts, AdminProductPage,TodayStatsResponse, WishlistResponse, MyNameBody, MyNameResponse, MyPasswordBody, MyPasswordResponse, DeleteMeBody, DeleteMeResponse, NotificationListResponse, UnreadCountResponse, ReadAllResponse, AuthResponse, ShopperNotificationListResponse, StockAlertResponse, PointsResponse } from '../interfaces/types';
+import type { LoginBody, RegisterBody, ForgotPasswordBody, ForgotPasswordResponse, SettingBody, SettingResponse, SaleBody, SaleResponse, ShowcaseBody, ShowcaseResponse, ResetPasswordBody, LogoutBody, ProductBody, CategoryBody, PromoBody, PromoCheckBody, BannerBody, ReviewBody, ReviewStatusBody, ReviewsStatusBody, ShippingExperienceBody, ReturnRequestBody, ReturnStatusBody, TestimonialBody, CartItemBody, CartQuantityBody, OrderBody, OrderStatusBody, SavedAddressBody, AddressResponse, PagedProducts, AdminProductPage,TodayStatsResponse, WishlistResponse, MyNameBody, MyNameResponse, MyPasswordBody, MyPasswordResponse, DeleteMeBody, DeleteMeResponse, NotificationListResponse, UnreadCountResponse, ReadAllResponse, AuthResponse, ShopperNotificationListResponse, StockAlertResponse, PointsResponse } from '../interfaces/types';
 
 // Product
 export const getProductsByCategory = (category: string) => get(`/${url.PRODUCT}/category/${encodeURIComponent(category)}`);
@@ -51,6 +51,7 @@ export const getLatestReviews = () => get(`/${url.REVIEW}/latest`);
 export const getReviews = (token: string) => get(`/${url.REVIEW}`, { headers: { Authorization: `Bearer ${token}` } });
 export const postReview = (data: ReviewBody, token: string) => post(`/${url.REVIEW}`, data, { headers: { Authorization: `Bearer ${token}` } });
 export const putReviewStatus = (id: string, data: ReviewStatusBody, token: string) => put(`/${url.REVIEW}/${id}/status`, data, { headers: { Authorization: `Bearer ${token}` } });
+export const putReviewsStatus = (data: ReviewsStatusBody, token: string) => put(`/${url.REVIEW}/status`, data, { headers: { Authorization: `Bearer ${token}` } });
 
 // Cart
 export const getCart = (token: string) => get(`/${url.CART}`, { headers: { Authorization: `Bearer ${token}` } });

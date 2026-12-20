@@ -3,6 +3,7 @@ import { ReviewService } from './review.service.js';
 import { createReviewDto, createReviewSchema } from './dto/createReview.dto.js';
 import { updateReviewDto, updateReviewSchema } from './dto/updateReview.dto.js';
 import { updateReviewStatusDto, updateReviewStatusSchema } from './dto/updateReviewStatus.dto.js';
+import { updateReviewsStatusDto, updateReviewsStatusSchema } from './dto/updateReviewsStatus.dto.js';
 import { idSchema } from '../common/schema/checkParameterId.js';
 import { JwtAuthGuard } from '../common/guards/jwt-auth.guard.js';
 import { AdminGuard } from '../common/guards/admin.guard.js';
@@ -35,6 +36,13 @@ export class ReviewController {
     @Post()
     postReview(@Body({ schema: createReviewSchema }) dto: createReviewDto, @Req() req: any) {
         return this.reviewService.createReview(dto, req.user);
+    }
+
+    // many at once , above ':id' , otherwise ':id' catches "status"
+    @UseGuards(AdminGuard)
+    @Put('status')
+    updateManyStatus(@Body({ schema: updateReviewsStatusSchema }) dto: updateReviewsStatusDto) {
+        return this.reviewService.updateManyStatus(dto.ids, dto.status);
     }
 
     @UseGuards(AdminGuard)

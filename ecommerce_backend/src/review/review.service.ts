@@ -73,6 +73,11 @@ export class ReviewService {
             throw new NotFoundException('User not found');
         }
 
+        // one review per shopper per product , so one account can not stack the rating
+        if (await this.reviewModel.exists({ user: currentUser.userId, productId: dto.productId })) {
+            throw new ConflictException('You have already reviewed this product');
+        }
+
         const verified = await this.hasBought(currentUser.userId, dto.productId);
 
         let review;
@@ -118,6 +123,16 @@ export class ReviewService {
             statusCode: HttpStatus.OK,
             data: review,
             message: 'updated successfully',
+        };
+    }
+
+    async updateManyStatus(ids: string[], status: 'approved' | 'rejected') {
+        const result = await this.reviewModel.updateMany({ _id: { $in: ids } }, { status });
+        return {
+            success: true,
+            statusCode: HttpStatus.OK,
+            data: { updated: result.modifiedCount },
+            message: 'status updated',
         };
     }
 
