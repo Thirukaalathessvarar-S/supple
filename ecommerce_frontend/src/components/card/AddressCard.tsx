@@ -25,10 +25,11 @@ function AddressLines({address} : {address:SavedAddress}){
             </div>
 
             <div className="flex flex-col gap-[4px] min-w-0">
+                {address.name && <p className="label break-words">{address.name}</p>}
                 <p className="label break-words">{address.address}</p>
                 {address.landmark!=='' && <p className="text-muted-sm break-words">{address.landmark}</p>}
                 <p className="text-muted-sm">{address.city}, {address.state} - {address.pincode}</p>
-                <p className="text-muted-sm"><i className="fa-solid fa-phone"></i> {address.phone}</p>
+                <p className="text-muted-sm"><i className="fa-solid fa-phone"></i> +91 {address.phone}</p>
             </div>
         </>
     )

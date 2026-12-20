@@ -55,6 +55,7 @@ export function AddressModal({address , onClose} : AddressModalProps){
             setErrors({});
             const body: SavedAddressBody = {
                 label:(values.label ?? 'home') as AddressLabel,
+                name:values.name,
                 phone:values.phone,
                 address:values.address,
                 landmark:values.landmark ?? '',

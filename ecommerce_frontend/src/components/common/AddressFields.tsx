@@ -1,15 +1,17 @@
 import {useState , useRef} from 'react'
-import {useDispatch} from 'react-redux'
+import {useDispatch , useSelector} from 'react-redux'
 import {fetchPincode} from '../../store/asyncThunk/pincodeThunk.ts'
 import {indianStates} from '../../constants/indianStates.ts'
 import {SearchSelect} from './SearchSelect.tsx'
 import {Input} from './Input.tsx'
-import type {AppDispatch} from '../../store/store.ts'
+import type {AppDispatch , RootState} from '../../store/store.ts'
 import type {AddressFieldsProps} from '../../interfaces/types.ts'
 
 // the checkout form and the saved address dialog show the same fields , checked by validation/addressSchema.ts
 export function AddressFields({defaults , errors , onFieldChange} : AddressFieldsProps){
     const dispatch = useDispatch<AppDispatch>();
+    // a new address starts with the account name , a gift can change it
+    const accountName = useSelector((state:RootState)=>state.auth.username);
     const [useCity , setCity] = useState<string>(defaults?.city ?? '');
     // the state box keeps its own value , so a new key is how a lookup puts the state in it
     const [useFill , setFill] = useState<{state:string , key:number}>({state:defaults?.state ?? '' , key:0});
@@ -55,9 +57,15 @@ export function AddressFields({defaults , errors , onFieldChange} : AddressField
 
     return(
         <>
-            {/* the order takes the account name , so only the phone is asked */}
-            <div className="w-[100%]">
-                <Input label="Phone number" name="phone" icon="fa-phone" maxLength={10} inputMode="numeric" defaultValue={defaults?.phone} placeholder="8788812341" isRequired={true} error={errors.phone} onChange={()=>onFieldChange('phone')}></Input>
+            {/* the courier asks for this person , so a gift can go to someone else */}
+            <div className="w-[100%] flex flex-wrap gap-[20px]">
+                <div className="flex-1">
+                    <Input label="Full name" name="name" icon="fa-user" maxLength={50} defaultValue={defaults?.name || accountName} placeholder="priya sharma" isRequired={true} error={errors.name} onChange={()=>onFieldChange('name')}></Input>
+                </div>
+
+                <div className="w-[40%] max-md:w-[100%]">
+                    <Input label="Phone number" name="phone" prefix="+91" maxLength={10} inputMode="numeric" defaultValue={defaults?.phone} placeholder="8788812341" isRequired={true} error={errors.phone} onChange={()=>onFieldChange('phone')}></Input>
+                </div>
             </div>
 
             <div className="w-[100%]">

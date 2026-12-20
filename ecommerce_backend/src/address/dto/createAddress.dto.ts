@@ -8,6 +8,7 @@ export const createAddressSchema = yup.object({
 
 export class createAddressDto {
     label: 'home' | 'work' | 'other';
+    name: string;
     phone: string;
     address: string;
     landmark: string;

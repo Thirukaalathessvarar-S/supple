@@ -12,6 +12,10 @@ export class Address {
     @Prop({ enum: addressLabels, default: 'home' })
     label: string;
 
+    // the person who receives the parcel , empty on addresses saved before this field
+    @Prop({ default: '' })
+    name: string;
+
     @Prop({ required: true })
     phone: string;
 

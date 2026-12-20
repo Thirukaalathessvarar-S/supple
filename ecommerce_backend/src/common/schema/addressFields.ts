@@ -3,6 +3,8 @@ import { indianStates } from '../utils/indianStates.js';
 
 // one set of address rules , an order's address and a saved address are checked the same way
 export const addressFields = {
+    // who receives it , empty means the account name
+    name: yup.string().trim().max(50).default(''),
     phone: yup.string().required().matches(/^[6-9]\d{9}$/, 'phone must be a valid 10 digit number'),
     address: yup.string().trim().required().min(10).max(250),
     landmark: yup.string().trim().max(100).default(''),

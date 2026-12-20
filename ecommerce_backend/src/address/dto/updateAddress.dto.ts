@@ -3,6 +3,7 @@ import { addressFields, addressLabels } from '../../common/schema/addressFields.
 
 // the same rules as create , every field optional , no defaults so a missing field is left as it is
 export const updateAddressSchema = yup.object({
+    name: addressFields.name.default(undefined),
     phone: addressFields.phone.optional(),
     address: addressFields.address.optional(),
     landmark: addressFields.landmark.default(undefined),
@@ -14,6 +15,7 @@ export const updateAddressSchema = yup.object({
 
 export class updateAddressDto {
     label?: 'home' | 'work' | 'other';
+    name?: string;
     phone?: string;
     address?: string;
     landmark?: string;
