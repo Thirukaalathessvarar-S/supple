@@ -114,6 +114,7 @@ export class OrderService {
 
         // read before any stock moves , so a failed read can not leave stock taken
         const freeDeliveryFrom = await this.settingService.freeDeliveryFrom();
+        const standardFee = await this.settingService.deliveryFee();
         const codLimit = dto.paymentMethod === 'cod' ? await this.settingService.codLimit() : 0;
         const usablePoints = (dto.pointsToUse ?? 0) > 0 ? await this.rewardPoints.usable(currentUser.userId) : 0;
 
@@ -135,7 +136,7 @@ export class OrderService {
         const deliveryOption = dto.deliveryOption ?? 'standard';
         const discount = promoUse?.discount ?? 0;
         // free delivery is decided on the amount after the promo discount
-        const deliveryFee = deliveryFeeFor(deliveryOption, round2(subtotal - discount), freeDeliveryFrom);
+        const deliveryFee = deliveryFeeFor(deliveryOption, round2(subtotal - discount), freeDeliveryFrom, standardFee);
         // the shopper picks how many , it is lowered to the points they have , the order limit , and what the items still cost after the promo , delivery is not paid with points
         const pointsUsed = Math.max(0, Math.min(dto.pointsToUse ?? 0, usablePoints, maxPointsPerOrder, Math.floor((round2(subtotal - discount)) / rupeesPerPointSpent)));
         const pointsDiscount = pointsUsed * rupeesPerPointSpent;

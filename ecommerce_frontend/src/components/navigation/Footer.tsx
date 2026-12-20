@@ -1,6 +1,10 @@
+import {useEffect} from 'react'
 import {Link , useLocation} from 'react-router'
-import {useSelector} from 'react-redux'
-import type {RootState} from '../../store/store.ts'
+import {useSelector , useDispatch} from 'react-redux'
+import type {RootState , AppDispatch} from '../../store/store.ts'
+import {fetchCategories} from '../../store/asyncThunk/categoryThunk.ts'
+import {fetchSetting} from '../../store/asyncThunk/settingThunk.ts'
+import type {FooterGroup , FooterLink} from '../../interfaces/types.ts'
 import gPay from '../../assets/vector/g-pay.svg'
 import visa from '../../assets/vector/visa.svg'
 import mastercard from '../../assets/vector/mastercard.svg'
@@ -15,8 +19,22 @@ const paymentMethods = [
 ]
 
 export function Footer(){
+    const dispatch = useDispatch<AppDispatch>();
     const isSignedIn = useSelector((state:RootState)=>state.auth.username!=='');
+    const categories = useSelector((state:RootState)=>state.category.items);
+    const {contactPhone , contactEmail , contactAddress} = useSelector((state:RootState)=>state.setting);
     const {pathname} = useLocation();
+
+    // the shop column and the contact lines come from the store's own data , so a rename shows here too
+    useEffect(()=>{
+        dispatch(fetchCategories());
+        dispatch(fetchSetting());
+    },[])
+
+    // up to four categories that have something to buy , each opens its own page
+    const shopLinks: FooterLink[] = categories.filter((category)=>category.productCount > 0).slice(0 , 4).map((category)=>({label:category.name , to:`/special/${category.name.toLowerCase()}`}));
+    const groups: FooterGroup[] = [{title:'Shop' , links:shopLinks} , ...footerGroups].filter((group)=>group.links.length > 0);
+    const hasContact = contactPhone!=='' || contactEmail!=='' || contactAddress!=='';
 
     // checkout keeps the shopper on the way to paying , so no footer links there
     if(pathname==='/checkout'){
@@ -33,12 +51,19 @@ export function Footer(){
                     <p className="text-muted-sm max-w-[250px] white-text">Discover what you love, shop what you deserve. Your next favorite thing is just a click away.</p>
                 </div>
 
-                {footerGroups.map((group)=>(
+                {groups.map((group)=>(
                     <div key={group.title} data-aos="fade-left" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="flex-1 max-sm:flex-none max-sm:w-[30%] flex flex-col gap-[10px]">
                         <h2 className="footer-title white-text">{group.title}</h2>
                         {group.links.filter((link)=>!(link.isGuestOnly && isSignedIn)).map((link)=>(
                             <Link key={link.label} to={link.to} className="text-muted-sm link white-text">{link.label}</Link>
                         ))}
+                        {group.title==='Orders and help' && hasContact &&
+                            <>
+                                {contactPhone!=='' && <a href={`tel:+91${contactPhone}`} className="text-muted-sm link white-text"><i className="fa-solid fa-phone fa-fw"></i> +91 {contactPhone}</a>}
+                                {contactEmail!=='' && <a href={`mailto:${contactEmail}`} className="text-muted-sm link white-text wrap-anywhere"><i className="fa-solid fa-envelope fa-fw"></i> {contactEmail}</a>}
+                                {contactAddress!=='' && <p className="text-muted-sm white-text"><i className="fa-solid fa-location-dot fa-fw"></i> {contactAddress}</p>}
+                            </>
+                        }
                     </div>
                 ))}
             </div>

@@ -11,7 +11,7 @@ export const getProductDetails = (id: string) => get(`/${url.PRODUCT}/${id}`);
 export const getProductBySlug = (slug: string) => get(`/${url.PRODUCT}/slug/${encodeURIComponent(slug)}`);
 export const getBoughtTogether = (id: string) => get(`/${url.PRODUCT}/${id}/bought-together`);
 export const getRelatedFor = (ids: string[]) => get(`/${url.PRODUCT}/related`, { params: { ids: ids.join(','), limit: 4 } });
-export const getAdminProducts = () => get(`/${url.PRODUCT}/select`, { params: { select: '_id,title,category,price,discount,stock,rating,weight,brand,sku,description,tags,dimensions,returnPolicy,warrantyInformation,shippingInformation,images,createdAt,updatedAt' } });
+export const getAdminProducts = () => get(`/${url.PRODUCT}/select`, { params: { select: '_id,title,slug,category,price,discount,stock,rating,weight,brand,sku,description,tags,dimensions,returnPolicy,warrantyInformation,shippingInformation,images,createdAt,updatedAt' } });
 export const getAdminProductPage = (page: number, limit: number, search: string, category: string, stock: string, token: string) => get(`/${url.PRODUCT_ADMIN}`, { params: { page, limit, search, category, stock }, headers: { Authorization: `Bearer ${token}` } }).then((body: any): AdminProductPage => body);
 export const postProduct =(data: ProductBody, token: string) => post(`/${url.PRODUCT}`, data, { headers: { Authorization: `Bearer ${token}` } });
 export const updateProduct = (id: string, data: ProductBody, token: string) => put(`/${url.PRODUCT}/${id}`, data, { headers: { Authorization: `Bearer ${token}` } });
@@ -25,6 +25,7 @@ export const putCategory = (id: string, data: CategoryBody, token: string) => pu
 export const deleteCategory = (id: string, token: string) => del(`/${url.CATEGORY}/${id}`, { headers: { Authorization: `Bearer ${token}` } });
 
 // Promo
+export const getCustomers = (token: string) => get(`/${url.USER}/customers`, { headers: { Authorization: `Bearer ${token}` } });
 export const getPromos = (token: string) => get(`/${url.PROMO}`, { headers: { Authorization: `Bearer ${token}` } });
 export const postPromo = (data: PromoBody, token: string) => post(`/${url.PROMO}`, data, { headers: { Authorization: `Bearer ${token}` } });
 export const putPromo = (id: string, data: PromoBody, token: string) => put(`/${url.PROMO}/${id}`, data, { headers: { Authorization: `Bearer ${token}` } });

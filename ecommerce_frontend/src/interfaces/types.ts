@@ -239,11 +239,19 @@ export type FreeDeliveryProgressProps = {
 export type ShopSetting = {
     freeDeliveryFrom:number;             // an order of this amount or more , after the promo discount , gets free delivery
     codLimit:number;                     // cash on delivery only up to this total , 0 means no limit
+    deliveryFee?:number;                 // the standard delivery fee , missing on an older record
+    contactPhone?:string;                // empty hides that line in the footer
+    contactEmail?:string;
+    contactAddress?:string;
 }
 
 export type SettingState = {
     freeDeliveryFrom:number | null;      // null until it is loaded , so nothing shows free by mistake
     codLimit:number;                     // 0 until it is loaded , the server checks it again on every order
+    deliveryFee:number;                  // the standard fee , 40 until it is loaded
+    contactPhone:string;
+    contactEmail:string;
+    contactAddress:string;
     loading:boolean;
     error:string;
     saving:boolean;
@@ -253,6 +261,17 @@ export type SettingState = {
 export type SettingBody = {
     freeDeliveryFrom?:number;
     codLimit?:number;
+    deliveryFee?:number;
+    contactPhone?:string;
+    contactEmail?:string;
+    contactAddress?:string;
+}
+
+// the store contact box , all three save together
+export type ContactErrors = {
+    contactPhone?:string;
+    contactEmail?:string;
+    contactAddress?:string;
 }
 
 export type SettingResponse = {
@@ -907,6 +926,7 @@ export type AuthHandlers = {
 export type AdminProduct = {
     _id:string;
     title:string;
+    slug?:string;
     category:ProductCategory | null;
     price:number;
     discount?:number;
@@ -1350,6 +1370,9 @@ export type Promo = {
     isActive:boolean;
     description:string;
     createdAt:string;
+    orders?:number;                      // orders with this code that were not cancelled
+    revenue?:number;                     // what those orders came to
+    discountGiven?:number;
 }
 
 export type PromoState = {
@@ -1441,6 +1464,7 @@ export type LatestReview = {
     verified?:boolean;
     images?:string[];
     createdAt:string;
+    product?:{_id:string , title:string , slug?:string , image?:string};
 }
 
 export type ReviewNewProps = {
@@ -1450,6 +1474,62 @@ export type ReviewNewProps = {
     reviewerName:string;
     comment:string;
     designation:string;                  // the small line under the name
+    image?:string;                       // the product's photo in the corner disc , empty shows the person icon
+    imageAlt?:string;
+    to?:string;                          // the product page , the card opens it
+}
+
+// a shopper on the admin customers page , with their orders newest first
+export type CustomerOrder = {
+    _id:string;
+    total:number;
+    status:OrderStatus;
+    createdAt:string;
+    items:number;
+}
+
+export type Customer = {
+    _id:string;
+    name:string;
+    email:string;
+    joinedAt:string;
+    orderCount:number;
+    spent:number;                        // orders that were not cancelled
+    lastOrderAt:string | null;
+    orders:CustomerOrder[];
+}
+
+export type CustomerState = {
+    items:Customer[];
+    loading:boolean;
+    error:string;
+}
+
+export type CustomerRowProps = {
+    customer:Customer;
+    isOpen:boolean;
+    onToggle:()=>void;
+}
+
+// the banner form's text , read on every change so the preview follows it
+export type BannerDraft = {
+    line1:string;
+    line2:string;
+    line3:string;
+    line4:string;
+    eyebrow:string;
+    description:string;
+    tagline:string;
+}
+
+export type ShowcasePriceProps = {
+    product:AdminProduct | undefined;    // undefined when the tile opens a category
+    isLight?:boolean;                    // white text on the dark tile
+}
+
+export type BannerPreviewProps = {
+    draft:BannerDraft;
+    previews:BannerPreviews;
 }
 
 // a shopper's words about supple , kept in constants/testimonials.ts

@@ -270,16 +270,17 @@ main:has(#user){
 }
 
 /* one colour per review card , by its place in the row */
+/* every card in the theme colour , one palette */
 .review-tone-0{
-    --review-color:#F8B236;
+    --review-color:var(--tertiary);
 }
 
 .review-tone-1{
-    --review-color:#8BC840;
+    --review-color:var(--tertiary);
 }
 
 .review-tone-2{
-    --review-color:#E38562;
+    --review-color:var(--tertiary);
 }
 
 /* review card text , sized from the reference */
@@ -662,6 +663,33 @@ h3 {
     text-[14px]
     leading-[24px]
     text-[#909090];
+}
+
+/* today's price on a showcase tile that opens one product */
+.showcase-price{
+    @apply
+    flex
+    items-baseline
+    gap-[8px]
+    mt-[6px]
+    font-inter
+    font-bold
+    text-[length:var(--price-size)]
+    leading-[calc(var(--price-size)+4px)]
+    text-[color:var(--ink)];
+}
+
+.showcase-price-light{
+    @apply
+    text-[color:var(--primary)];
+}
+
+.showcase-price-was{
+    @apply
+    font-medium
+    text-[length:var(--price-was-size)]
+    text-[#909090]
+    line-through;
 }
 
 /* the home page sale section , the admin picks its colour and an optional background image */
@@ -2839,6 +2867,30 @@ h3 {
 .profile-edit-danger{
     @apply
     text-[color:var(--status-cancel)];
+}
+
+/* the admin banner form's still preview of the home hero */
+.banner-preview{
+    @apply
+    flex
+    justify-between
+    items-center
+    gap-[16px]
+    p-[16px]
+    rounded-[16px]
+    bg-(color:--bg-soft)
+    border-solid
+    border-[1px]
+    border-(color:--line);
+}
+
+.banner-preview-title{
+    @apply
+    text-[length:var(--panel-title-size)]
+    leading-[calc(var(--panel-title-size)+6px)]
+    font-bold
+    uppercase
+    break-words;
 }
 
 /* the cart summary's check out , phones check out from the bar pinned at the bottom , unlayered so it beats .btn's display */

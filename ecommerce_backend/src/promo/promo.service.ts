@@ -18,12 +18,21 @@ export class PromoService {
         @InjectModel(Order.name) private orderModel: any,
     ) {}
 
+    // each code comes with what it brought in , counted from orders that were not cancelled
     async findAll() {
-        const promos = await this.promoModel.find().sort({ createdAt: -1 });
+        const promos = await this.promoModel.find().sort({ createdAt: -1 }).lean();
+        const totals = await this.orderModel.aggregate([
+            { $match: { promoCode: { $nin: ['', null] }, status: { $ne: 'cancelled' } } },
+            { $group: { _id: '$promoCode', orders: { $sum: 1 }, revenue: { $sum: '$total' }, discountGiven: { $sum: '$discount' } } },
+        ]);
+        const byCode = new Map(totals.map((row: any) => [row._id, row]));
         return {
             success: true,
             statusCode: HttpStatus.OK,
-            data: promos,
+            data: promos.map((promo: any) => {
+                const row: any = byCode.get(promo.code);
+                return { ...promo, orders: row?.orders ?? 0, revenue: Math.round((row?.revenue ?? 0) * 100) / 100, discountGiven: Math.round((row?.discountGiven ?? 0) * 100) / 100 };
+            }),
         };
     }
 

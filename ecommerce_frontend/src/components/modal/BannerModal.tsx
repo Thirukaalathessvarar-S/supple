@@ -4,13 +4,14 @@ import * as yup from 'yup'
 import useScrollLock from '../../hooks/UseScrollLock.ts'
 import {saveBanner} from '../../store/asyncThunk/bannerThunk.ts'
 import {fetchCategories} from '../../store/asyncThunk/categoryThunk.ts'
+import {fetchAdminProducts} from '../../store/asyncThunk/adminProductThunk.ts'
 import {resetSaveStatus} from '../../store/slice/banner/bannerSlice.ts'
 import {isPngOrJpeg , isSmallImage} from '../../utils/imageFile.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
 import {bannerSchema} from '../../validation/bannerSchema.ts'
 import {bannerImageProps} from '../../constants/heroBanner.ts'
 import {collectErrors} from '../../utils/collectErrors.ts'
-import type {BannerModalProps , BannerErrors , BannerField , BannerImageSlot , BannerFiles , BannerPreviews , BannerImageKeys} from '../../interfaces/types.ts'
+import type {BannerDraft , BannerModalProps , BannerErrors , BannerField , BannerImageSlot , BannerFiles , BannerPreviews , BannerImageKeys} from '../../interfaces/types.ts'
 import {Button} from '../common/Button.tsx'
 import {Input} from '../common/Input.tsx'
 import {ImageField} from '../common/ImageField.tsx'
@@ -18,6 +19,7 @@ import {Select} from '../common/Select.tsx'
 import {DateInput} from '../common/DateInput.tsx'
 import {Checkbox} from '../button/Checkbox.tsx'
 import {shopPageOptions} from '../../utils/shopPages.ts'
+import {BannerPreview} from '../card/BannerPreview.tsx'
 
 // the picked file is checked here , yup only checks the text fields
 function imageError(file:File){
@@ -28,6 +30,13 @@ function imageError(file:File){
         return 'Image must be 2 MB or smaller';
     }
     return '';
+}
+
+// the text boxes as they are now , the preview follows them
+function readDraft(formElement:HTMLFormElement): BannerDraft{
+    const form = new FormData(formElement);
+    const text = (name:string)=>String(form.get(name) ?? '');
+    return {line1:text('line1') , line2:text('line2') , line3:text('line3') , line4:text('line4') , eyebrow:text('eyebrow') , description:text('description') , tagline:text('tagline')};
 }
 
 // a picked file is shown from a blob url , free it once it is not shown anymore
@@ -43,10 +52,12 @@ export function BannerModal({banner , onClose} : BannerModalProps){
     const dispatch = useDispatch<AppDispatch>();
     const {saving:isSaving , saveStatus} = useSelector((state:RootState)=>state.banner);
     const categories = useSelector((state:RootState)=>state.category.items);
+    const products = useSelector((state:RootState)=>state.adminProduct.items);
     const [isShown , setShown] = useState<boolean>(banner?.isActive ?? true);
     const [useStart , setStart] = useState<string>(banner?.startsAt ?? '');
     const [useEnd , setEnd] = useState<string>(banner?.endsAt ?? '');
 
+    const [useDraft , setDraft] = useState<BannerDraft>({line1:banner?.line1 ?? '' , line2:banner?.line2 ?? '' , line3:banner?.line3 ?? '' , line4:banner?.line4 ?? '' , eyebrow:banner?.eyebrow ?? '' , description:banner?.description ?? '' , tagline:banner?.tagline ?? ''});
     const [errors , setErrors] = useState<BannerErrors>({});
     const [files , setFiles] = useState<BannerFiles>({topImage:null , midImage:null , boxImage:null});
     const [previews , setPreviews] = useState<BannerPreviews>({topImage:banner?.topImage ?? '' , midImage:banner?.midImage ?? '' , boxImage:banner?.boxImage ?? ''});
@@ -56,6 +67,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
     // the categories may have changed since the list was loaded
     useEffect(()=>{
         dispatch(fetchCategories());
+        dispatch(fetchAdminProducts());
     },[])
 
     // an old 'saved' must not close this one , so the status is idle while it is open
@@ -169,7 +181,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
     return(
         <>
             <div className="modal-overlay">
-                <form onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} noValidate className="card modal-scroll w-[100%] max-w-[560px] flex flex-col text-[var(--ink)]">
+                <form onSubmit={(event)=>{event.preventDefault();handleSubmit(event.currentTarget)}} onChange={(event)=>setDraft(readDraft(event.currentTarget))} noValidate className="card modal-scroll w-[100%] max-w-[560px] flex flex-col text-[var(--ink)]">
                     <div className="card-head">
                         <div className="flex flex-col gap-[4px]">
                             <h3 className="panel-title">{banner ? 'Edit banner' : 'Add banner'}</h3>
@@ -179,6 +191,11 @@ export function BannerModal({banner , onClose} : BannerModalProps){
                     </div>
 
                     <div className="flex flex-wrap gap-[16px] p-[24px] max-sm:p-[16px]">
+                        <div className="w-[100%] flex flex-col gap-[8px]">
+                            <p className="eyebrow">Preview</p>
+                            <BannerPreview draft={useDraft} previews={previews}></BannerPreview>
+                        </div>
+
                         <div className="w-[100%] flex flex-col gap-[4px]">
                             <p className="eyebrow">Headline</p>
                             <p className="small-text muted-soft">Written letter by letter in four lines. Line 2 is the widest one</p>
@@ -211,7 +228,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
                         <div className="w-[100%] flex flex-col gap-[12px] pt-[16px] border-solid border-t-[1px] border-[var(--line)]">
                             <div>
                                 <label htmlFor="link" className="block eyebrow">Shop now button opens <span className="red-text">*</span></label>
-                                <Select key={categories.length} name="link" options={shopPageOptions(categories , banner?.link ?? '')} defaultValue={banner?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
+                                <Select key={categories.length + products.length} name="link" options={shopPageOptions(categories , banner?.link ?? '' , products)} defaultValue={banner?.link || '/#product-listing'} className="mt-[8px]" onChange={()=>clearError('link')}></Select>
                                 {errors.link && <p className="red-text">{errors.link}</p>}
                             </div>
                             <Checkbox label="Show on the home page" checked={isShown} onChange={()=>setShown(prev=>!prev)}></Checkbox>

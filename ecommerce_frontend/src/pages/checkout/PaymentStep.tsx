@@ -32,9 +32,9 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     const [pointsChosen , setPointsChosen] = useState<number>(0);
     // the discount is what the server said , the client never works it out
     const discount = usePromo?.discount ?? 0;
-    const {freeDeliveryFrom:freeFrom , codLimit} = useSelector((state:RootState)=>state.setting);
+    const {freeDeliveryFrom:freeFrom , codLimit , deliveryFee:standardFee} = useSelector((state:RootState)=>state.setting);
     // same rounding as the backend , so the amount shown is the amount charged
-    const deliveryFee = deliveryFeeFor(deliveryChoice , Math.round((subtotal - discount) * 100) / 100 , freeFrom);
+    const deliveryFee = deliveryFeeFor(deliveryChoice , Math.round((subtotal - discount) * 100) / 100 , freeFrom , standardFee);
     // each point takes RUPEES_PER_POINT off the items after the promo , whole points only , at most the order limit , delivery is not paid with points
     const maxPoints = Math.max(0 , Math.min(points.credited , MAX_POINTS_PER_ORDER , Math.floor(Math.round((subtotal - discount) * 100) / 100 / RUPEES_PER_POINT)));
     // the shopper's pick , kept inside the limit when the order changes

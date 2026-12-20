@@ -17,11 +17,12 @@ export const orderableDeliveryOptions: DeliveryOption[] = ['standard'];
 
 // the fee for an order , only the standard delivery can become free
 // freeFrom is the amount the admin set , an order of that amount or more after the promo discount pays no fee
-export function deliveryFeeFor(option: DeliveryOption, amount: number, freeFrom: number) {
+// standardFee is the admin's fee for standard delivery , the other options keep their own
+export function deliveryFeeFor(option: DeliveryOption, amount: number, freeFrom: number, standardFee: number = deliveryOptions.standard.fee) {
     if (option === 'standard' && amount >= freeFrom) {
         return 0;
     }
-    return deliveryOptions[option].fee;
+    return option === 'standard' ? standardFee : deliveryOptions[option].fee;
 }
 
 // where orders are sent from , the distance to the shopper's pincode decides the days

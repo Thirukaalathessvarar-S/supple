@@ -9,8 +9,9 @@ export function CheckoutSummary({orderItems , delivery} : CheckoutSummaryProps){
     const visibleItems = orderItems ?? [];
     const usePromo = useSelector((state:RootState)=>state.order.promo);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
+    const standardFee = useSelector((state:RootState)=>state.setting.deliveryFee);
     const discount = usePromo?.discount ?? 0;
-    const {subtotal , deliveryFee , total} = checkoutTotal(visibleItems , delivery , discount , freeFrom);
+    const {subtotal , deliveryFee , total} = checkoutTotal(visibleItems , delivery , discount , freeFrom , standardFee);
 
     return(
         <>

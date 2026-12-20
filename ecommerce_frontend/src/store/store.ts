@@ -26,6 +26,7 @@ import showcaseReducer from './slice/showcase/showcaseSlice'
 import {addUser , updateTokens , clearUser} from './slice/auth/authSlice'
 import {addAdmin , updateAdminTokens , clearAdmin} from './slice/adminAuth/adminAuthSlice'
 import testimonialReducer from './slice/testimonial/testimonialSlice'
+import customerReducer from './slice/customer/customerSlice'
 import shippingExperienceReducer from './slice/shippingExperience/shippingExperienceSlice'
 import returnRequestReducer from './slice/returnRequest/returnRequestSlice'
 import deliveryEstimateReducer from './slice/deliveryEstimate/deliveryEstimateSlice'
@@ -59,6 +60,7 @@ export const store = configureStore({
     sale:saleReducer,
     showcase:showcaseReducer,
     testimonial:testimonialReducer,
+    customer:customerReducer,
     shippingExperience:shippingExperienceReducer,
     returnRequest:returnRequestReducer,
     deliveryEstimate:deliveryEstimateReducer
