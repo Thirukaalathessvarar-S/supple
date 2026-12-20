@@ -5,16 +5,16 @@ import {wholeRupees} from '../../utils/rupees.ts'
 export function OrderDetailsCard({order} : OrderDetailsCardProps){
     const address = order.address;
     const payment = paymentOptions.find((option)=>option.value===order.paymentMethod);
+    const itemsTotal = order.items.reduce((sum , item)=>sum + item.price * item.quantity , 0);
     const rows: OrderDetailRow[] = [
         {label:'Receiver' , value:address.name , icon:''},
         {label:'Phone Number' , value:address.phone , icon:''},
         {label:'Delivery Address' , value:`${address.address}${address.landmark ? `, ${address.landmark}` : ''}, ${address.city}${address.state ? `, ${address.state}` : ''} ${address.pincode}` , icon:''},
         {label:'Payment' , value:payment?.label ?? 'Not recorded' , icon:payment ? `fa-solid ${payment.icon}` : ''},
     ];
-    // the delivery option shows under the items , here only a paid delivery shows its fee
-    if((order.deliveryFee ?? 0) > 0){
-        rows.push({label:'Delivery fee' , value:`₹ ${wholeRupees(order.deliveryFee ?? 0)}` , icon:''});
-    }
+    // the whole bill , so a refund that adds the delivery fee back never looks wrong
+    rows.push({label:'Items' , value:`₹ ${wholeRupees(itemsTotal)}` , icon:''});
+    rows.push({label:'Delivery fee' , value:(order.deliveryFee ?? 0) > 0 ? `₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Free' , icon:''});
     if((order.discount ?? 0) > 0){
         rows.push({label:`Discount (${order.promoCode})` , value:`− ₹ ${wholeRupees(order.discount ?? 0)}` , icon:''});
     }
@@ -31,7 +31,7 @@ export function OrderDetailsCard({order} : OrderDetailsCardProps){
                 ))}
             </div>
             <div className='order-details-total'>
-                <span>Total</span>
+                <span>Total <span className='order-item-vat'>GST included</span></span>
                 <span className='order-details-total-value'>₹ {wholeRupees(order.total)}</span>
             </div>
         </div>

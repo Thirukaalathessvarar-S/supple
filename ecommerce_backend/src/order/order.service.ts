@@ -22,6 +22,8 @@ import { ConfigService } from '@nestjs/config';
 import { Mailer } from '@nestjs/mail';
 import { orderEmail, OrderEmailKind } from '../mail/OrderEmail.js';
 import { orderNumber, orderUpdateText } from '../common/utils/orderNumber.js';
+import { cancelReasonText } from '../common/utils/cancelReasons.js';
+import { updateOrderStatusDto } from './dto/updateOrderStatus.dto.js';
 
 // the statuses each status can move to
 export const orderSteps: { [status: string]: string[] } = {
@@ -274,7 +276,7 @@ export class OrderService {
         };
     }
 
-    async updateStatus(id: string, status: 'placed' | 'shipped' | 'delivered' | 'cancelled') {
+    async updateStatus(id: string, { status, cancelReason, courier, trackingNumber }: updateOrderStatusDto) {
         const found = await this.orderModel.findById(id);
         if (!found) {
             throw new NotFoundException('Order not found');
@@ -299,12 +301,19 @@ export class OrderService {
             await this.rewardPoints.refund(found.pointsSources ?? []);
         }
 
-        const order = await this.orderModel.findByIdAndUpdate(id, status === 'delivered' ? { status, deliveredAt: new Date() } : { status }, {returnDocument: 'after'});
+        // each step keeps its date , so the shopper's timeline can show when it happened
+        const stamps: { [status: string]: object } = {
+            shipped: { shippedAt: new Date(), courier: courier ?? '', trackingNumber: trackingNumber ?? '' },
+            delivered: { deliveredAt: new Date() },
+            cancelled: { cancelledAt: new Date(), cancelledBy: 'store', cancelReason: cancelReason ?? 'other' },
+        };
+        const order = await this.orderModel.findByIdAndUpdate(id, { status, ...stamps[status] }, {returnDocument: 'after'});
         if (status === 'shipped' || status === 'cancelled') {
             void this.emailOrder(order, status);
         }
         // a failed notification never fails the status change
-        await this.shopperNotificationService.notifyOrderUpdate(found.user, found._id, 'order', `Your order #${orderNumber(found._id)} ${orderUpdateText[status]}`).catch(() => {});
+        const why = status === 'cancelled' ? cancelReasonText[cancelReason ?? 'other'] ?? '' : '';
+        await this.shopperNotificationService.notifyOrderUpdate(found.user, found._id, 'order', `Your order #${orderNumber(found._id)} ${orderUpdateText[status]}${why}`).catch(() => {});
         if (status === 'delivered') {
             await this.creditPoints(order);
         }
@@ -362,7 +371,7 @@ export class OrderService {
             await this.promoService.release(found.promoCode);
         }
         await this.rewardPoints.refund(found.pointsSources ?? []);
-        const order = await this.orderModel.findByIdAndUpdate(id, { status: 'cancelled' }, {returnDocument: 'after'});
+        const order = await this.orderModel.findByIdAndUpdate(id, { status: 'cancelled', cancelledAt: new Date(), cancelledBy: 'shopper' }, {returnDocument: 'after'});
         void this.emailOrder(order, 'cancelled');
         return {
             success: true,

@@ -1,3 +1,4 @@
+import {useEffect , useRef} from 'react'
 import type {OrderHistoryCardProps} from '../../interfaces/types.ts'
 import {orderSteps} from '../../constants/orderSteps.ts'
 import {orderStatusOptions} from '../../constants/orderStatusOptions.ts'
@@ -10,6 +11,14 @@ export function OrderHistoryCard({order , isActive , onSelect} : OrderHistoryCar
     const products = order.items.length;
     // 2 products , 6 pieces : the product count first , the pieces only when they differ
     const countText = `${products} ${products===1 ? 'product' : 'products'}${pieces!==products ? ` · ${pieces} ${pieces===1 ? 'piece' : 'pieces'}` : ''}`;
+    const cardRef = useRef<HTMLDivElement | null>(null);
+
+    // the open order stays in view inside the list , also when it was opened from a link
+    useEffect(()=>{
+        if(isActive){
+            cardRef.current?.scrollIntoView({block:'nearest' , inline:'nearest'});
+        }
+    },[isActive])
 
     return(
         <Button onClick={onSelect} variant='order-history-card' className='group relative'>
@@ -18,13 +27,13 @@ export function OrderHistoryCard({order , isActive , onSelect} : OrderHistoryCar
                 <p className='order-history-total'>INR ₹{order.total.toLocaleString('en-IN' , {maximumFractionDigits:0})}</p>
                 <p className='order-history-items'>{countText}</p>
             </div>
-            <div className='flex flex-col items-end pt-[2px]'>
+            <div ref={cardRef} className='flex flex-col items-end pt-[2px]'>
                 <p className={orderStatusOptions[order.status].tone}><i className={`bi ${orderStatusOptions[order.status].icon}`}></i><span>{orderStatusOptions[order.status].label}</span></p>
+                {/* every row has its day , so two look alike ids are easy to tell apart */}
+                <p className='order-history-date'>{orderDate(order.createdAt)}</p>
 
-                {order.status==='delivered' || order.status==='cancelled' ?
-                    <p className='order-history-date'>{orderDate(order.createdAt)}</p>
-                    :
-                    <div className='flex items-center mt-[16px]'>
+                {order.status!=='delivered' && order.status!=='cancelled' &&
+                    <div className='flex items-center mt-[8px]'>
                         {orderSteps.map((step , index)=>(
                             <div key={step} className='flex items-center'>
                                 {index > 0 && <span className={index <= reached ? 'order-history-line-done' : 'order-history-line'}></span>}

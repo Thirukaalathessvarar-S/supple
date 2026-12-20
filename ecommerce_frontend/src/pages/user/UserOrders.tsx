@@ -3,6 +3,7 @@ import {Link} from 'react-router'
 import {useSelector} from 'react-redux'
 import type {RootState} from '../../store/store.ts'
 import {Select} from '../../components/common/Select.tsx'
+import {orderStatusFilter} from '../../constants/orderStatusOptions.ts'
 import {OrderRow} from './OrderRow.tsx'
 
 export function UserOrders(){
@@ -17,7 +18,7 @@ export function UserOrders(){
                     <h3 className="panel-title">Orders</h3>
                     <p className="row-meta mt-[2px]">{orders.items.length} {orders.items.length===1 ? 'order' : 'orders'} placed</p>
                 </div>
-                {orders.items.length > 0 && <div className="w-[34%] max-sm:w-[50%]"><Select name="status" value={useStatus} onChange={(value)=>setStatus(value)} title="Show orders" options={[{value:'' , label:'All orders'} , {value:'placed' , label:'In Progress'} , {value:'shipped' , label:'Shipped'} , {value:'delivered' , label:'Delivered'} , {value:'cancelled' , label:'Cancelled'}]}></Select></div>}
+                {orders.items.length > 0 && <div className="w-[34%] max-sm:w-[50%]"><Select name="status" value={useStatus} onChange={(value)=>setStatus(value)} title="Show orders" options={orderStatusFilter}></Select></div>}
             </div>
 
             {orders.loading && orders.items.length===0 ?

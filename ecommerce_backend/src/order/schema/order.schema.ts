@@ -3,6 +3,7 @@ import mongoose from 'mongoose';
 import { Product } from '../../product/schema/product.schema.js';
 import { indianStates } from '../../common/utils/indianStates.js';
 import { deliveryOptionValues } from '../../common/utils/deliveryOptions.js';
+import { cancelReasons } from '../../common/utils/cancelReasons.js';
 
 // title , image and price are copied at order time , so an old order keeps what was paid
 @Schema({ _id: false })
@@ -121,6 +122,27 @@ export class Order {
     // when the order was marked delivered , the return window counts from here , orders delivered before this existed fall back to updatedAt
     @Prop()
     deliveredAt: Date;
+
+    // when the order left , the shopper's timeline shows it , orders shipped before this existed have none
+    @Prop()
+    shippedAt: Date;
+
+    // who cancelled , when and why , so a shopper who did not cancel is told what happened
+    @Prop()
+    cancelledAt: Date;
+
+    @Prop({ enum: ['', 'shopper', 'store'], default: '' })
+    cancelledBy: string;
+
+    @Prop({ enum: ['', ...cancelReasons], default: '' })
+    cancelReason: string;
+
+    // filled by the admin when the order ships , both may stay empty
+    @Prop({ default: '', maxlength: 40 })
+    courier: string;
+
+    @Prop({ default: '', maxlength: 40 })
+    trackingNumber: string;
 }
 
 export const OrderSchema = SchemaFactory.createForClass(Order);
