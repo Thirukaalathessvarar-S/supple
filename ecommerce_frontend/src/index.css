@@ -2648,10 +2648,10 @@ h3 {
     max-md:[mask-image:linear-gradient(to_left,transparent_0px,black_48px)];
 }
 
-/* the row is scrolled to its end , so the last tab shows whole with no fade */
+/* the row is scrolled to its end , so the last tab shows whole with no fade , a data attribute so AOS keeps its classes */
 .account-menu-end{
     @apply
-    max-md:[mask-image:none];
+    max-md:data-[end=true]:[mask-image:none];
 }
 
 .account-tab{
@@ -2839,6 +2839,12 @@ h3 {
 .profile-edit-danger{
     @apply
     text-[color:var(--status-cancel)];
+}
+
+/* the cart summary's check out , phones check out from the bar pinned at the bottom , unlayered so it beats .btn's display */
+.btn-hide-phone{
+    @apply
+    max-md:hidden;
 }
 
 /* logout under the welcome line , only on tablets and phones where the tab row hides it */
