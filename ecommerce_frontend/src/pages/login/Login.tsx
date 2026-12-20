@@ -2,8 +2,10 @@ import {useLocation , useNavigate} from 'react-router'
 import {LoginForm} from './LoginForm.tsx'
 import {RegisterForm} from './RegisterForm.tsx'
 import {ChoiceInput} from '../../components/button/ChoiceInput.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function Login(){
+    usePageTitle('Sign in or create an account');
     const location = useLocation();
     const navigate = useNavigate();
     const from = location.state?.from ?? '/';      // checkout sends its own path , so the user goes back there

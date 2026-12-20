@@ -15,6 +15,7 @@ import {PaymentStep} from './PaymentStep.tsx'
 import location from '../../assets/images/location.png'
 import shipping from '../../assets/vector/shipping.svg'
 import payment from '../../assets/vector/payment.svg'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 // same rounding as the backend : 799 with 10 off is 719.1
 function discountedPrice(price:number , discount:number){
@@ -22,6 +23,7 @@ function discountedPrice(price:number , discount:number){
 }
 
 export function CheckOutNew(){
+    usePageTitle('Secure checkout');
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
     const navigate = useNavigate();

@@ -18,6 +18,6 @@ export const footerGroups: FooterGroup[] = [
         {label:'Track your order' , to:'/order'},
         {label:'My cart' , to:'/cart'},
         {label:'Notifications' , to:'/user?tab=notification'},
-        {label:'Forgot password' , to:'/forgot-password'},
+        {label:'Forgot password' , to:'/forgot-password' , isGuestOnly:true},
     ]},
 ];

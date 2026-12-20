@@ -9,8 +9,14 @@ import {wholeRupees} from '../../utils/rupees.ts'
 
 export function UserDashboard({onSelect} : UserDashboardProps){
     const orders = useSelector((state:RootState)=>state.order);
-    const wishlistCount = useSelector((state:RootState)=>state.wishlist.items.length);
-    const cartCount = useSelector((state:RootState)=>state.cart.items.length);
+    const wishlist = useSelector((state:RootState)=>state.wishlist);
+    const cart = useSelector((state:RootState)=>state.cart);
+    // units , like the cart page heading , so both say the same number
+    const cartUnits = cart.items.reduce((sum , item)=>sum + item.quantity , 0);
+    // a list still loading shows dots , never a 0 that jumps
+    const isOrdersLoading = orders.loading && orders.items.length===0;
+    const isWishlistLoading = wishlist.loading && wishlist.items.length===0;
+    const isCartLoading = cart.loading && cart.items.length===0;
     const points = orders.points;
     const recentOrders = orders.items.slice(0 , 2);
     // the good news first : what the points are worth and where they go , then when each batch expires
@@ -19,7 +25,7 @@ export function UserDashboard({onSelect} : UserDashboardProps){
     return(
         <div className="flex flex-col gap-[24px] max-lg:gap-[20px]">
             <div className="flex flex-wrap justify-between gap-y-[16px]">
-                {[{label:'Total Orders' , count:orders.items.length , icon:'fa-box'} , {label:'Wishlist Items' , count:wishlistCount , icon:'fa-heart'} , {label:'Cart Items' , count:cartCount , icon:'fa-bag-shopping'} , {label:'Loyalty Points' , count:`${points.credited} pts` , icon:'fa-coins' , worth:`Worth ₹${wholeRupees(points.credited * RUPEES_PER_POINT)} at checkout` , info:pointsInfo}].map((stat)=>(
+                {[{label:'Total Orders' , count:isOrdersLoading ? '...' : orders.items.length , icon:'fa-box'} , {label:'Wishlist Items' , count:isWishlistLoading ? '...' : wishlist.items.length , icon:'fa-heart'} , {label:'Items in Cart' , count:isCartLoading ? '...' : cartUnits , icon:'fa-bag-shopping'} , {label:'Loyalty Points' , count:`${points.credited} pts` , icon:'fa-coins' , worth:`Worth ₹${wholeRupees(points.credited * RUPEES_PER_POINT)} at checkout` , info:pointsInfo}].map((stat)=>(
                     <div key={stat.label} className="card stat-card">
                         <span className="stat-icon shrink-0"><i className={`fa-solid fa-fw ${stat.icon}`}></i></span>
                         <div className="flex flex-col gap-[2px]">

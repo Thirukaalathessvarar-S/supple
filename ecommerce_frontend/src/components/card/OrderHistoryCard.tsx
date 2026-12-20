@@ -24,7 +24,7 @@ export function OrderHistoryCard({order , isActive , onSelect} : OrderHistoryCar
         <Button onClick={onSelect} variant='order-history-card' className='group relative'>
             <div>
                 <p className={isActive ? 'order-history-id-active' : 'order-history-id'}>#{order._id.slice(-6).toUpperCase()}</p>
-                <p className='order-history-total'>INR ₹{order.total.toLocaleString('en-IN' , {maximumFractionDigits:0})}</p>
+                <p className='order-history-total'>₹{order.total.toLocaleString('en-IN' , {maximumFractionDigits:0})}</p>
                 <p className='order-history-items'>{countText}</p>
             </div>
             <div ref={cardRef} className='flex flex-col items-end pt-[2px]'>

@@ -18,8 +18,10 @@ import {UserWishlist} from './UserWishlist.tsx'
 import {UserNotifications} from './UserNotifications.tsx'
 import {UserAddresses} from './UserAddresses.tsx'
 import {UserProfile} from './UserProfile.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function User(){
+    usePageTitle('My account');
     const user = useSelector((state:RootState)=>state.auth);
     const admin = useSelector((state:RootState)=>state.adminAuth);
     const dispatch = useDispatch<AppDispatch>();

@@ -11,6 +11,7 @@ import {BoughtTogether} from './BoughtTogether.tsx'
 import {BuyBar} from './BuyBar.tsx'
 import {EmptyState} from '../../components/common/EmptyState.tsx'
 import {ProductPageSkeleton} from '../../components/card/ProductPageSkeleton.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 // shown until the product's details arrive
 const emptyExtra: ProductExtra = {tags:[] , stock:0 , warrantyInformation:'' , shippingInformation:'' , reviews:[] , description:'' , returnPolicy:'' , sku:'' , weight:0 , dimensions:{width:'' , height:'' , depth:''}};
@@ -48,6 +49,9 @@ export function ProductPage(){
     const item = storeItem ?? fetched;
     // reviews open first when there are some , they decide a purchase more than the description
     const activeTab = pickedTab ?? (productExtra.reviews.length > 0 ? 'reviews' : 'description');
+    // the tab and a shared link say which product this is and what it costs
+    const salePrice = item ? Math.round(item.price * (100 - (item.discount ?? 0)) / 100) : 0;
+    usePageTitle(item ? `${item.title} , ₹${salePrice.toLocaleString('en-IN')}` : 'Product' , item ? `Buy ${item.title} for ₹${salePrice.toLocaleString('en-IN')} at Supple.` : undefined);
 
     function handleShowReviews(){
         setPickedTab('reviews');

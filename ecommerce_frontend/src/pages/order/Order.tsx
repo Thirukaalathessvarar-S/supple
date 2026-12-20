@@ -1,4 +1,5 @@
-import {useState , useEffect} from 'react'
+import {useState , useEffect , useRef} from 'react'
+import {useMediaQuery} from 'react-responsive'
 import {useSelector , useDispatch} from 'react-redux'
 import {useNavigate , useSearchParams} from 'react-router'
 import type {RootState , AppDispatch} from '../../store/store'
@@ -24,8 +25,14 @@ import {OrderTimeline} from '../../components/card/OrderTimeline.tsx'
 import {cancelReasons} from '../../constants/cancelReasons.ts'
 import {orderStatusFilter} from '../../constants/orderStatusOptions.ts'
 import {Select} from '../../components/common/Select.tsx'
+import usePageTitle from '../../hooks/UsePageTitle.ts'
 
 export function Order(){
+    usePageTitle('My orders');
+    const detailRef = useRef<HTMLDivElement | null>(null);
+    const isStacked = useMediaQuery({
+        maxWidth:767
+    })
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     // a notification opens the page with the order it is about , /order?id=...
@@ -72,6 +79,10 @@ export function Order(){
 
     function setActive(id:string){
         setSearchParams({id} , {replace:true});
+        // the list sits above the details on phones , so the picked order scrolls into view
+        if(isStacked){
+            detailRef.current?.scrollIntoView({behavior:'smooth' , block:'start'});
+        }
     }
 
     // who cancelled , when and why , in words the shopper understands
@@ -192,7 +203,7 @@ export function Order(){
                         <div className='flex items-start gap-[15px] max-md:flex-col max-md:items-stretch'>
                             <div className='flex flex-col w-[33%] max-lg:w-[38%] max-md:w-[100%] pt-[21px] pl-[22px] max-md:pr-[22px] max-sm:pt-[16px] max-sm:pl-[16px] max-sm:pr-[16px] rounded-[3px] bg-white soft-shadow overflow-hidden sticky top-[104px] max-md:static'>
                                 <div className='flex justify-between items-center gap-[12px] pr-[22px] max-md:pr-[0px] mb-[10px] max-md:mb-[14px]'>
-                                    <h2 className='order-history-title'>Orders History</h2>
+                                    <h2 className='order-history-title'>Order history</h2>
                                     <div className='w-[48%] max-md:w-[40%] max-sm:w-[50%]'><Select name="historyStatus" value={useStatus} onChange={(value)=>setStatus(value)} title="Show orders" options={orderStatusFilter}></Select></div>
                                 </div>
                                 {listedOrders.length===0 && <p className='text-muted-sm pb-[20px]'>No orders with this status</p>}
@@ -203,7 +214,7 @@ export function Order(){
                                 </div>
                             </div>
 
-                            <div className='flex-1 flex flex-col gap-[14px] overflow-hidden'>
+                            <div ref={detailRef} className='flex-1 flex flex-col gap-[14px] overflow-hidden scroll-mt-[100px]'>
                                 <div className='flex flex-col pt-[20px] pr-[21px] pb-[19px] pl-[21px] max-sm:pt-[16px] max-sm:pr-[16px] max-sm:pb-[16px] max-sm:pl-[16px] rounded-[3px] bg-white soft-shadow'>
                                     <div className='flex justify-between items-start gap-[16px] mb-[25px] max-sm:flex-col max-sm:gap-[4px] max-sm:mb-[20px]'>
                                         <h2 className='order-history-title pt-[2px]'>Order #{active._id.slice(-6).toUpperCase()}</h2>
