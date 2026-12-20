@@ -2,7 +2,7 @@ import { BadRequestException, HttpStatus, Injectable, NotFoundException } from '
 import { InjectModel } from '@nestjs/mongoose';
 import { Wishlist } from './schema/wishlist.schema.js';
 import { Product } from '../product/schema/product.schema.js';
-import { categoryLookup, approvedReviewsLookup } from '../product/product.service.js';
+import { categoryLookup, approvedReviewsLookup, reviewRating } from '../product/product.service.js';
 
 const MAX_WISHLIST = 100;
 
@@ -24,6 +24,7 @@ export class WishlistService {
             { $match: { _id: { $in: wishlist.products } } },
             ...categoryLookup,
             approvedReviewsLookup,
+            reviewRating,
         ]);
         const byId = new Map(products.map((product: any) => [product._id.toString(), product]));
 

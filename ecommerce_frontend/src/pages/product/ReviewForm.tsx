@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {useNavigate} from 'react-router'
+import {Link , useNavigate , useLocation} from 'react-router'
 import {useSelector , useDispatch} from 'react-redux'
 import toast from 'react-hot-toast'
 import * as yup from 'yup'
@@ -16,6 +16,7 @@ import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 
 export function ReviewForm({product} : ReviewFormProps){
     const navigate = useNavigate();
+    const {pathname} = useLocation();
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
     const isSaving = useSelector((state:RootState)=>state.review.saving);
@@ -74,6 +75,17 @@ export function ReviewForm({product} : ReviewFormProps){
             }
             // a failed send already showed its toast from the thunk
         }
+    }
+
+    // a signed out visitor can't post , so they see how to start instead of a form that sends them away
+    if(!auth.accessToken){
+        return(
+            <div className="w-[50%] max-md:w-[100%] flex flex-col gap-[12px]">
+                <h3 className="panel-title">Add a review</h3>
+                <p className="text-muted-sm">Bought this product? Log in to rate it and add photos.</p>
+                <Link to="/login" state={{from:pathname}} className="btn-outline self-start">Log in to review</Link>
+            </div>
+        )
     }
 
     return(

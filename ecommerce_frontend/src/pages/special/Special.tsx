@@ -31,11 +31,14 @@ export function Special(){
     const activeCount = activeFilterCount(filters);
     // a filter panel taller than a handful of products only gets in the way , so a small category shows none
     const isSmallCatalog = !loading && products.length < 6 && activeCount===0;
-    // the category's own name , not the lower case url word
-    const categoryName = !loading && products[0]?.category?.name ? products[0].category.name : (category ?? '');
+    // a tag searched instead of a category reads with a capital letter , like the category names
+    const tagName = (category ?? '').charAt(0).toUpperCase() + (category ?? '').slice(1);
+    // the category's own name , not the lower case url word , a tag page is named after the tag
+    const categoryName = isBreadCrumb ? tagName : !loading && products[0]?.category?.name ? products[0].category.name : (category ?? '');
     usePageTitle(categoryName , `Shop ${categoryName} at Supple.`);
+    // the tag crumb is the page you are on , so it links back to this same page
     const crumbs:Crumb[] = isBreadCrumb && products[0] ?
-        [{label:products[0].category?.name ?? '' , to:`/special/${products[0].category?.name.toLowerCase()}`} , {label:category ?? '' , to:'/special/'}]
+        [{label:products[0].category?.name ?? '' , to:`/special/${products[0].category?.name.toLowerCase()}`} , {label:tagName , to:`/special/${category}`}]
         : [{label:categoryName , to:`/special/${category}`}];
 
     useEffect(()=>{

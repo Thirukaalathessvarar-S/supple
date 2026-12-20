@@ -61,7 +61,7 @@ export function DeliveryCheck(){
                 <p className="overview-value">{isShown && estimate ? <>Delivery by <span className="secondary-color">{estimateRange(estimate)}</span> <span className="text-muted-sm">to {defaultAddress?.city} {defaultPincode}</span></> : loading ? 'Checking delivery date' : error}</p>
                 : <>
                     <div className="flex items-start gap-[12px]">
-                        <div className="w-[40%] max-sm:w-[60%]">
+                        <div className="w-[40%] max-lg:w-[65%] max-sm:w-[60%]">
                             <Input name="pincode" placeholder="Enter your pin code" inputMode="numeric" maxLength={6} value={pincode} error={pincodeError} onChange={(field)=>{setPincode(field.value);setPincodeError('')}} onKeyDown={(event)=>{if(event.key==='Enter'){handleCheck()}}}></Input>
                         </div>
                         <Button onClick={handleCheck} isDisabled={loading} label="Check" variant="btn-outline btn-outline-md" className="disabled:opacity-40"></Button>

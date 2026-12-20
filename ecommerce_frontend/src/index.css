@@ -1424,11 +1424,14 @@ h3 {
     file:py-[6px]
     file:px-[12px]
     file:rounded-[8px]
-    file:border-0
-    file:bg-(color:--tint)
+    file:border
+    file:border-solid
+    file:border-(color:--ink)
+    file:bg-(color:--surface)
     file:font-bold
     file:text-[color:var(--ink)]
     file:cursor-pointer
+    file:hover:border-(color:--tertiary)
     placeholder:text-[color:var(--muted-soft)]
     selection:bg-(color:--tint)
     selection:text-[color:var(--ink)]
