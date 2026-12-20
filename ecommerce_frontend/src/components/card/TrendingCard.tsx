@@ -21,7 +21,7 @@ export function TrendingCard({eyebrow , title , image , alt , tone , to , isOpen
                 <motion.div layout="position" className={`relative z-[1] ${isOpen ? 'w-[45%] max-[820px]:w-[50%] max-sm:w-[55%] max-lg:self-center' : ''}`}>
                     <p className="trending-eyebrow">{eyebrow}</p>
                     <h2 className={`trending-title ${titleSize}`}>{title}</h2>
-                    {isOpen && <Link to={to} className="trending-btn animate-fade-in">SHOP NOW<i className="fa-solid fa-arrow-right trending-btn-icon"></i></Link>}
+                    {isOpen && <Link to={to} className="btn trending-btn animate-fade-in">SHOP NOW<i className="fa-solid fa-arrow-right trending-btn-icon"></i></Link>}
                 </motion.div>
 
                 {/* desktop rows take their height from the 8:9 closed cards */}

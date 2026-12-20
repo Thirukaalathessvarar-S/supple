@@ -75,7 +75,6 @@
   --trending-eyebrow-open-size: 18px;
   --trending-title-size: 31px;
   --trending-title-open-size: 42px;
-  --trending-btn-size: 11px;
   --trending-btn-mt: 30px;
   --trending-title-ink: #00000073;
 
@@ -2842,12 +2841,12 @@ h3 {
     text-[color:var(--status-cancel)];
 }
 
-/* logout at the end of the account page , only on tablets and phones where the tab row hides it */
+/* logout under the welcome line , only on tablets and phones where the tab row hides it */
 .profile-logout{
     @apply
     hidden
     max-md:inline-flex
-    self-start;
+    mt-[6px];
 }
 
 /* the account page sits a little inside the page width */
@@ -3811,31 +3810,18 @@ h3 {
 
 .trending-btn{
     @apply
-    inline-flex
-    py-[8px]
-    cursor-pointer
-    items-center
     gap-[12px]
-    rounded-[3px]
-    bg-[var(--trending-ink)]
-    px-[16px]
-    text-[length:var(--trending-btn-size)]
-    leading-[calc(var(--trending-btn-size)+3px)]
-    font-medium
-    text-[color:var(--surface)]
-    uppercase
     whitespace-nowrap
-    mt-[var(--trending-btn-mt)]
-    hover:opacity-[0.85];
+    mt-[var(--trending-btn-mt)];
 }
 
 /* the arrow is a bit bigger than the text , like the reference button */
 .trending-btn-icon{
     @apply
-    text-[length:calc(var(--trending-btn-size)*1.3)];
+    text-[length:var(--btn-size)];
 }
 
-/* --trending-ink colors the eyebrow and the button of each tone */
+/* --trending-ink colors the eyebrow of each tone , the button is the shared theme btn */
 .trending-tone-1{
     @apply
     bg-[#EFEFEF]

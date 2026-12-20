@@ -93,6 +93,8 @@ export function User(){
                     <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="account-wrap flex flex-col items-center gap-[6px] mb-[32px] max-md:mb-[24px] text-center">
                         <h1 className="serif-title">My Account</h1>
                         <p className="row-meta">Welcome back, <span className="font-semibold text-[color:var(--ink)]">{user.username || 'there'}</span></p>
+                        {/* the tab row hides logout on tablets and phones , so it sits under the welcome line on every tab */}
+                        <Button onClick={()=>setLogout(true)} icon="fa-solid fa-right-from-bracket" label="Logout" variant="profile-edit profile-edit-danger profile-logout"></Button>
                     </div>
 
                     <div className="account-wrap flex items-start gap-[24px] max-lg:gap-[20px] max-md:flex-col">
@@ -106,9 +108,6 @@ export function User(){
                             {activeTab==='addresses' && <UserAddresses></UserAddresses>}
                             {activeTab==='profile' && <UserProfile onDeleted={handleDeleted}></UserProfile>}
                         </div>
-
-                        {/* the tab row hides logout on tablets and phones , so it sits here at the end of every tab */}
-                        <Button onClick={()=>setLogout(true)} icon="fa-solid fa-right-from-bracket" label="Logout" variant="profile-edit profile-edit-danger profile-logout"></Button>
                     </div>
                 </div>
             </section>
