@@ -211,7 +211,7 @@ export type AddressField = 'label' | 'name' | 'phone' | 'city' | 'state' | 'pinc
 
 // an axios error , the backend sends one message or a list when several fields fail
 export type ApiError = {
-    response?:{data?:{message?:string | string[]}};
+    response?:{status?:number , data?:{message?:string | string[]}};    // 409 means the same order was just placed
 }
 
 export type PaymentMethod = 'card' | 'upi' | 'cod'
@@ -2467,6 +2467,7 @@ export type ReturnRequest = {
     _id:string;
     user:string;
     order:string;                        // the order id
+    orderNumber?:number | null;          // the order's short number , SUP-10001 , none on orders from before numbers
     items:ReturnItem[];
     reason:ReturnReason;
     note:string;
@@ -2486,6 +2487,7 @@ export type AdminReturnRequest = {
     _id:string;
     user:{_id:string; name:string; email:string};
     order:string;
+    orderNumber?:number | null;          // the order's short number
     items:ReturnItem[];
     reason:ReturnReason;
     note:string;
@@ -2669,4 +2671,9 @@ export type PincodeInfo = {
     pincode:string;
     district:string;
     state:string;
+}
+
+// a tracking number with a button that copies it , for courier pages that can't take the number in their address
+export type CopyNumberProps = {
+    number:string;
 }

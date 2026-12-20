@@ -3,7 +3,7 @@ import toast from 'react-hot-toast'
 import {getOrders , getPoints , postOrder , putOrderCancel , postPromoCheck} from '../../helpers/backend_helper.ts'
 import {fetchCart} from './cartThunk.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {Order , RewardPoints , PlaceOrderQuery , PlaceOrderError , PromoCheck , PromoCheckQuery , ItemQuery} from '../../interfaces/types.ts'
+import type {ApiError , Order , RewardPoints , PlaceOrderQuery , PlaceOrderError , PromoCheck , PromoCheckQuery , ItemQuery} from '../../interfaces/types.ts'
 
 export const fetchOrders = createAsyncThunk<Order[] , string , {rejectValue:string}>('order/fetchOrders' , async (token , {rejectWithValue})=>{
     try{
@@ -38,7 +38,9 @@ export const placeOrder = createAsyncThunk<void , PlaceOrderQuery , {rejectValue
     catch(err){
         const message = errorMessage(err , '');
         const isPromoRefused = Boolean(query.body.promoCode) && /code/i.test(message);
-        toast.error(isPromoRefused ? message : 'could not place the order , check your cart and try again');
+        // a 409 is the same order placed a few minutes ago , its message names that order
+        const isDuplicate = (err as ApiError).response?.status===409 && message!=='';
+        toast.error(isPromoRefused || isDuplicate ? message : 'could not place the order , check your cart and try again');
         return rejectWithValue({message , isPromoRefused});
     }
 })

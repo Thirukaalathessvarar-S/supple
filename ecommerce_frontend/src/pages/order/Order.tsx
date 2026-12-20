@@ -27,7 +27,9 @@ import {orderStatusFilter} from '../../constants/orderStatusOptions.ts'
 import {Select} from '../../components/common/Select.tsx'
 import usePageTitle from '../../hooks/UsePageTitle.ts'
 import {orderLabel} from '../../utils/orderLabel.ts'
-import {trackingLink} from '../../utils/trackingLink.ts'
+import {trackingLink , needsCopy} from '../../utils/trackingLink.ts'
+import {CopyNumber} from '../../components/common/CopyNumber.tsx'
+import {shopperCancelStatuses} from '../../constants/orderSteps.ts'
 import {fetchSetting} from '../../store/asyncThunk/settingThunk.ts'
 import {NeedHelp} from '../../components/card/NeedHelp.tsx'
 import {InvoiceModal} from '../../components/modal/InvoiceModal.tsx'
@@ -198,7 +200,7 @@ export function Order(){
                                         {(order.discount ?? 0) > 0 && <div className="flex justify-between items-center gap-[16px]"><span className="text-muted-sm">Discount ({order.promoCode})</span><span className="green-text">− ₹ {wholeRupees(order.discount ?? 0)}</span></div>}
                                         <div className="flex justify-between items-center gap-[16px] max-sm:flex-col max-sm:items-stretch">
                                             <div className="flex items-center gap-[16px] max-sm:justify-between"><span className="label">Total</span><span className="price">₹ {wholeRupees(order.total)}</span></div>
-                                            {order.status==='placed' && <Button onClick={()=>setCancel(order)} isDisabled={savingId===order._id} label="Cancel order" variant="btn-outline" className="disabled:opacity-40"></Button>}
+                                            {shopperCancelStatuses.includes(order.status) && <Button onClick={()=>setCancel(order)} isDisabled={savingId===order._id} label="Cancel order" variant="btn-outline" className="disabled:opacity-40"></Button>}
                                         </div>
                                     </div>
                                 </div>
@@ -250,9 +252,9 @@ export function Order(){
                                         ))}
 
                                         {/* the delivery line is for the whole order , so it shows once under the items */}
-                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order cancelled</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{active.status==='placed' && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
+                                        <p className='order-item-shipping'>{active.status==='cancelled' ? <><i className='bi bi-x-circle'></i> Order cancelled</> : active.status==='delivered' ? <><i className='bi bi-check2'></i> Delivered</> : <>Delivery: <i className='bi bi-truck'></i> {deliveryText(active)}</>}{shopperCancelStatuses.includes(active.status) && <Button onClick={()=>setCancel(active)} isDisabled={savingId===active._id} label="Cancel order" variant="btn-outline btn-outline-sm" className="ml-auto disabled:opacity-40"></Button>}{(active.status==='delivered' || active.status==='cancelled') && <span className="ml-auto flex flex-wrap items-center gap-[10px]">{isReturnOpen(active) && !isAllReturned && <Button onClick={()=>setReturnOrder(active)} icon="fa-solid fa-rotate-left" label="Return items" variant="btn-outline btn-outline-sm" className="gap-[8px]"></Button>}<Button onClick={()=>handleReorder(active)} isDisabled={isReordering} icon="fa-solid fa-rotate-right" label="Reorder" variant="btn-outline btn-outline-sm" className="gap-[8px] disabled:opacity-40"></Button></span>}</p>
 
-                                        {(active.status==='shipped' || active.status==='out_for_delivery') && (active.courier || active.trackingNumber) && <p className='order-note'><span>Courier: <span className='font-bold'>{active.courier || 'not named'}</span>{active.trackingNumber && <> · Tracking number: <span className='font-bold select-all'>{active.trackingNumber}</span></>}{trackingLink(active.courier , active.trackingNumber)!=='' && <> · <a href={trackingLink(active.courier , active.trackingNumber)} target="_blank" rel="noreferrer" className='link'>Track your parcel</a></>}</span></p>}
+                                        {(active.status==='shipped' || active.status==='out_for_delivery') && (active.courier || active.trackingNumber) && <div className='order-note'><span>Courier: <span className='font-bold'>{active.courier || 'not named'}</span>{active.trackingNumber && <> · Tracking number: <span className='font-bold select-all'>{active.trackingNumber}</span></>}{trackingLink(active.courier , active.trackingNumber)!=='' && <> · <a href={trackingLink(active.courier , active.trackingNumber)} target="_blank" rel="noreferrer" className='link'>Track your parcel</a></>}</span>{needsCopy(active.courier , active.trackingNumber) && <div className='flex flex-wrap items-center gap-[8px]'><span>Copy the number , then paste it on the courier's page.</span><CopyNumber number={active.trackingNumber ?? ''}></CopyNumber></div>}</div>}
                                         {active.status!=='cancelled' && <OrderTimeline order={active}></OrderTimeline>}
 
                                         {active.status!=='cancelled' && <Button onClick={()=>setInvoice(active)} icon="fa-solid fa-file-invoice" label="Download invoice" variant="btn-outline btn-outline-sm" className="self-start gap-[8px]"></Button>}
@@ -276,7 +278,7 @@ export function Order(){
 
             {useInvoice && <InvoiceModal order={useInvoice} kind="invoice" onClose={()=>setInvoice(null)}></InvoiceModal>}
             {useReturnOrder && <ReturnModal order={useReturnOrder} onClose={()=>setReturnOrder(null)}></ReturnModal>}
-            {useCancelReturn && <ConfirmModal icon="fa-ban" title="Cancel return request?" text={`Return #${useCancelReturn._id.slice(-6).toUpperCase()} will be cancelled. You can ask again while the return window is open.`} label="Yes, cancel request" variant="btn-danger" action={()=>handleCancelReturn(useCancelReturn)} onClose={()=>setCancelReturn(null)}></ConfirmModal>}
+            {useCancelReturn && <ConfirmModal icon="fa-ban" title="Cancel return request?" text={`Your return for #${orderLabel({_id:useCancelReturn.order , orderNumber:useCancelReturn.orderNumber})} will be cancelled. You can ask again while the return window is open.`} label="Yes, cancel request" variant="btn-danger" action={()=>handleCancelReturn(useCancelReturn)} onClose={()=>setCancelReturn(null)}></ConfirmModal>}
             {useCancel && <ConfirmModal icon="fa-ban" title="Cancel order?" text={`Order #${orderLabel(useCancel)} will be cancelled. This cannot be undone.`} label="Yes, cancel order" variant="btn-danger" action={()=>handleCancel(useCancel)} onClose={()=>setCancel(null)}></ConfirmModal>}
         </>
     )

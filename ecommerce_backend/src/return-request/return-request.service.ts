@@ -106,8 +106,18 @@ export class ReturnRequestService {
         };
     }
 
+    // each request carries its order's short number , so shoppers and the store read SUP-10001 and not an id
+    private async withOrderNumbers(found: any[]) {
+        const requests = found.filter((request) => request);
+        const orders = await this.orderModel.find({ _id: { $in: requests.map((request) => request.order) } }).select('orderNumber').lean();
+        return requests.map((request) => ({
+            ...request.toObject(),
+            orderNumber: orders.find((order: any) => String(order._id) === String(request.order))?.orderNumber ?? null,
+        }));
+    }
+
     async getMine(currentUser: CurrentUser) {
-        const data = await this.returnModel.find({ user: currentUser.userId }).sort({ createdAt: -1 });
+        const data = await this.withOrderNumbers(await this.returnModel.find({ user: currentUser.userId }).sort({ createdAt: -1 }));
         return {
             success: true,
             statusCode: HttpStatus.OK,
@@ -116,7 +126,7 @@ export class ReturnRequestService {
     }
 
     async getAll() {
-        const data = await this.returnModel.find().sort({ createdAt: -1 }).populate('user', 'name email');
+        const data = await this.withOrderNumbers(await this.returnModel.find().sort({ createdAt: -1 }).populate('user', 'name email'));
         return {
             success: true,
             statusCode: HttpStatus.OK,
@@ -192,7 +202,7 @@ export class ReturnRequestService {
         return {
             success: true,
             statusCode: HttpStatus.CREATED,
-            data: created,
+            data: (await this.withOrderNumbers([created]))[0],
             message: 'return requested',
         };
     }
@@ -213,7 +223,7 @@ export class ReturnRequestService {
         return {
             success: true,
             statusCode: HttpStatus.OK,
-            data,
+            data: (await this.withOrderNumbers([data]))[0],
             message: 'return request cancelled',
         };
     }
@@ -275,7 +285,7 @@ export class ReturnRequestService {
         return {
             success: true,
             statusCode: HttpStatus.OK,
-            data,
+            data: (await this.withOrderNumbers([data]))[0],
             message: 'status updated',
         };
     }

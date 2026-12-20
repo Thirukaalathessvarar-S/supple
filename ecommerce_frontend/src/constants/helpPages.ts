@@ -38,7 +38,7 @@ export function helpPages(values:HelpPageValues): HelpPage[]{
         ]},
         {slug:'terms' , title:'Terms of use' , intro:'The rules for shopping at Supple.' , sections:[
             {heading:'Orders' , text:'An order is accepted when we confirm it by email. If an item turns out to be out of stock , we cancel it and you pay nothing for it.'},
-            {heading:'Prices' , text:'Prices are in rupees and include GST. The price you pay is the one shown at checkout.'},
+            {heading:'Prices' , text:'Prices are in rupees and include all taxes. The price you pay is the one shown at checkout.'},
             {heading:'Promo codes and points' , text:'Each code has its own rules and end date. Points have no cash value and can not be moved to another account.'},
             {heading:'Returns' , text:`Returns follow our returns page , within ${values.returnWindowDays} days of delivery.`},
         ]},
