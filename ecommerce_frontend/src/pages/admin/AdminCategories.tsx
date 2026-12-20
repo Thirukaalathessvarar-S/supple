@@ -197,7 +197,10 @@ export function AdminCategories(){
                             <div key={category._id} onClick={()=>setView(category)} title="View products" className={`product-row cursor-pointer ${useEdit?._id===category._id ? 'bg-[var(--tint)]' : ''}`}>
                                 <div className="flex-1 min-w-0 flex items-center gap-[12px]">
                                     <img src={category.image} alt={category.name} className="max-w-[40px] shrink-0 aspect-square object-cover rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
-                                    <p className="card-title truncate min-w-0">{category.name}</p>
+                                    <div className="flex flex-col gap-[4px] min-w-0">
+                                        <p className="card-title truncate">{category.name}</p>
+                                        {category.productCount > 0 && <p className="text-muted-sm truncate">Move its products to delete it</p>}
+                                    </div>
                                 </div>
                                 <span className="label w-[16%] max-sm:w-[20%]">{category.productCount}</span>
                                 {/* edit and delete stay on this row , so their clicks do not open the view panel */}
