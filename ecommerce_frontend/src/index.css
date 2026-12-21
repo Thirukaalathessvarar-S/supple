@@ -857,6 +857,15 @@ h3 {
     duration-300;
 }
 
+/* the loyalty points "Know about this" link stays on one line , the stat card is narrow on phones so the text gets a little smaller there */
+.points-info-link {
+    @apply
+    whitespace-nowrap
+    max-sm:text-[length:10px]
+    max-sm:leading-[14px]
+    max-sm:gap-[3px];
+}
+
 .link-active{
     @apply
     cursor-pointer
@@ -2444,27 +2453,31 @@ h3 {
     px-[18px];
 }
 
-/* the arrow that applies a promo code in the cart */
+/* the Check button that applies a promo code in the cart , solid theme ink with a plain word so shoppers know what it does */
 .coupon-btn {
     @apply
     flex
+    gap-[8px]
     py-[0px]
+    min-w-[96px]
     cursor-pointer
     items-center
     justify-center
     rounded-[10px]
-    border-solid
-    border-[2px]
-    border-(color:--ink)
-    bg-(color:--surface)
-    px-[12px]
-    text-[length:22px]
-    leading-[26px]
-    text-[color:var(--ink)]
-    [-webkit-text-stroke:1px]
-    hover:bg-(color:--summary-bg)
+    border-0
+    bg-(color:--ink)
+    px-[20px]
+    text-[length:15px]
+    leading-[20px]
+    font-bold
+    font-helvetica
+    tracking-[0.3px]
+    text-white
+    transition-opacity
+    duration-200
+    hover:opacity-90
     disabled:cursor-not-allowed
-    disabled:opacity-40;
+    disabled:opacity-60;
 }
 
 /* cart summary text , same size as the cart items */

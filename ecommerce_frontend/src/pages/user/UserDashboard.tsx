@@ -33,7 +33,7 @@ export function UserDashboard({onSelect} : UserDashboardProps){
                             {/* the points details open on hover , focus or tap , like a material rich tooltip */}
                             {stat.info &&
                                 <div className="relative group self-start mt-[2px]">
-                                    <Button icon="fa-solid fa-circle-info" label="Know about this" variant="label-link" className="inline-flex items-center gap-[4px] whitespace-nowrap max-sm:whitespace-normal text-left"></Button>
+                                    <Button icon="fa-solid fa-circle-info" label="Know about this" variant="label-link points-info-link" className="inline-flex items-center gap-[4px] text-left"></Button>
                                     <div className="rich-tooltip rich-tooltip-up">
                                         <p className="label mb-[4px]">How loyalty points work</p>
                                         {stat.info.map((line)=>(
