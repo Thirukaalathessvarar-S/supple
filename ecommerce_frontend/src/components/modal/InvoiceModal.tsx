@@ -71,14 +71,6 @@ export function InvoiceModal({order , kind , onClose} : InvoiceModalProps){
                                 </div>
                             </div>
 
-                            <div className="flex flex-col gap-[4px] p-[16px] rounded-[12px] bg-[var(--bg-soft)]">
-                                <p className="eyebrow muted-color">{isInvoice ? 'Billed and shipped to' : 'Ship to'}</p>
-                                <p className="label">{order.address.name}</p>
-                                <p className="text-muted-sm">{order.address.address}{order.address.landmark ? ` , ${order.address.landmark}` : ''}</p>
-                                <p className="text-muted-sm">{order.address.city}{order.address.state ? ` , ${order.address.state}` : ''} {order.address.pincode}</p>
-                                <p className="text-muted-sm">Phone : +91 {order.address.phone}</p>
-                            </div>
-
                             <div className="flex flex-col">
                                 <div className="flex gap-[12px] py-[10px] eyebrow muted-color border-solid border-[0px_0px_1px_0px] border-[var(--line)]">
                                     <span className="flex-1">Item</span>
@@ -94,17 +86,27 @@ export function InvoiceModal({order , kind , onClose} : InvoiceModalProps){
                                 ))}
                             </div>
 
-                            {isInvoice &&
-                                <div className="flex flex-col gap-[8px] w-[50%] max-sm:w-[100%] self-end">
-                                    <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Items</span><span className="label">₹ {wholeRupees(subtotal)}</span></div>
-                                    {(order.discount ?? 0) > 0 && <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Promo {order.promoCode}</span><span className="label">− ₹ {wholeRupees(order.discount ?? 0)}</span></div>}
-                                    {(order.pointsDiscount ?? 0) > 0 && <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Points used</span><span className="label">− ₹ {wholeRupees(order.pointsDiscount ?? 0)}</span></div>}
-                                    <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Delivery</span><span className="label">{(order.deliveryFee ?? 0) > 0 ? `₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Free'}</span></div>
-                                    <div className="flex justify-between gap-[16px] pt-[8px] border-solid border-[1px_0px_0px_0px] border-[var(--line)]"><span className="label">Total</span><span className="price">₹ {wholeRupees(order.total)}</span></div>
-                                    <p className="small-text muted-soft">Prices include all taxes.</p>
+                            {/* the address and the totals sit side by side , no empty half */}
+                            <div className="flex justify-between items-start gap-[16px] max-sm:flex-col">
+                                <div className="flex flex-col gap-[4px] w-[48%] max-sm:w-[100%] p-[16px] rounded-[12px] bg-[var(--bg-soft)]">
+                                    <p className="eyebrow muted-color">{isInvoice ? 'Billed and shipped to' : 'Ship to'}</p>
+                                    <p className="label">{order.address.name}</p>
+                                    <p className="text-muted-sm">{order.address.address}{order.address.landmark ? ` , ${order.address.landmark}` : ''}</p>
+                                    <p className="text-muted-sm">{order.address.city}{order.address.state ? ` , ${order.address.state}` : ''} {order.address.pincode}</p>
+                                    <p className="text-muted-sm">Phone : +91 {order.address.phone}</p>
                                 </div>
-                            }
-                            {!isInvoice && <p className="small-text muted-soft">Tick each item as it goes in the box. No prices are shown on this slip.</p>}
+                                {isInvoice &&
+                                    <div className="flex flex-col gap-[8px] w-[48%] max-sm:w-[100%]">
+                                        <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Items</span><span className="label">₹ {wholeRupees(subtotal)}</span></div>
+                                        {(order.discount ?? 0) > 0 && <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Promo {order.promoCode}</span><span className="label">− ₹ {wholeRupees(order.discount ?? 0)}</span></div>}
+                                        {(order.pointsDiscount ?? 0) > 0 && <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Points used</span><span className="label">− ₹ {wholeRupees(order.pointsDiscount ?? 0)}</span></div>}
+                                        <div className="flex justify-between gap-[16px]"><span className="text-muted-sm">Delivery</span><span className="label">{(order.deliveryFee ?? 0) > 0 ? `₹ ${wholeRupees(order.deliveryFee ?? 0)}` : 'Free'}</span></div>
+                                        <div className="flex justify-between gap-[16px] pt-[8px] border-solid border-[1px_0px_0px_0px] border-[var(--line)]"><span className="label">Total</span><span className="price">₹ {wholeRupees(order.total)}</span></div>
+                                        <p className="small-text muted-soft">Prices include all taxes.</p>
+                                    </div>
+                                }
+                                {!isInvoice && <p className="small-text muted-soft w-[48%] max-sm:w-[100%]">Tick each item as it goes in the box. No prices are shown on this slip.</p>}
+                            </div>
                         </div>
                     </div>
                 </div>

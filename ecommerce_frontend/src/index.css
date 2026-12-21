@@ -1576,7 +1576,7 @@ h3 {
     @apply
     fixed
     inset-0
-    z-50
+    z-[110]
     flex
     justify-center
     p-[16px]
@@ -2282,6 +2282,37 @@ h3 {
     px-[16px];
 }
 
+/* a button with a feeling , red for stop , green for go again , blue for trust , the hover fills it */
+.btn-tone-danger{
+    @apply
+    border-[var(--status-cancel)]
+    bg-(color:--status-cancel-tint)
+    text-[color:var(--status-cancel)]
+    hover:border-[var(--status-cancel)]
+    hover:bg-(color:--status-cancel)
+    hover:text-[#ffffff];
+}
+
+.btn-tone-success{
+    @apply
+    border-[var(--status-done)]
+    bg-(color:--status-done-tint)
+    text-[color:var(--status-done)]
+    hover:border-[var(--status-done)]
+    hover:bg-(color:--status-done)
+    hover:text-[#ffffff];
+}
+
+.btn-tone-trust{
+    @apply
+    border-[var(--status-transit)]
+    bg-(color:--status-transit-tint)
+    text-[color:var(--status-transit)]
+    hover:border-[var(--status-transit)]
+    hover:bg-(color:--status-transit)
+    hover:text-[#ffffff];
+}
+
 .btn-outline-md{
     @apply
     py-[11px];
@@ -2852,6 +2883,7 @@ h3 {
     leading-[calc(var(--stat-count-size)+4px)]
     font-playfair
     font-[400]
+    lining-nums
     text-[color:var(--ink)];
 }
 

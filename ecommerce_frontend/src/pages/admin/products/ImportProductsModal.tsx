@@ -65,7 +65,7 @@ export function ImportProductsModal({onClose , onImported} : ImportProductsModal
         <>
             {createPortal(
                 <div className="modal-overlay">
-                    <div className="card modal-scroll w-[100%] max-w-[760px] flex flex-col text-[var(--ink)]">
+                    <div className="card modal-scroll my-auto w-[100%] max-w-[760px] flex flex-col text-[var(--ink)]">
                         <div className="card-head">
                             <div className="flex flex-col gap-[4px]">
                                 <h3 className="panel-title">Import products from a CSV</h3>

@@ -9,7 +9,7 @@ export function CartItem({productId , image , title , price , quantity , stock ,
     const isUnavailable = stock===0;
 
     return(
-        <div onClick={()=>navigate(`/product/${productId}`)} title="View product" className="cart-table-row">
+        <div onClick={()=>navigate(`/product/${productId}?qty=${quantity}`)} title="View product" className="cart-table-row">
             <div className="w-[42%] max-lg:w-[100%] flex items-center gap-[16px] max-sm:gap-[12px] pr-[16px] max-lg:pr-[0px]">
                 <div className={isUnavailable ? 'cart-table-img opacity-50' : 'cart-table-img'}>
                     <img src={image} alt={title} className="block w-[100%] aspect-square object-contain"></img>
