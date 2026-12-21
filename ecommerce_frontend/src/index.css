@@ -493,7 +493,7 @@ h3 {
     duration-400;
 }
 
-/* the admin sidebar content stays in place while the page scrolls , a short window scrolls it by itself , below 1024px it is the top bar again */
+/* the admin sidebar content stays in place while the page scrolls , a short window scrolls it by itself with no second scrollbar showing , below 1024px it is the top bar again */
 .admin-sidebar-fixed{
     @apply
     fixed
@@ -501,6 +501,8 @@ h3 {
     bottom-0
     w-[240px]
     overflow-y-auto
+    [scrollbar-width:none]
+    [&::-webkit-scrollbar]:hidden
     flex
     flex-col
     gap-[32px]
