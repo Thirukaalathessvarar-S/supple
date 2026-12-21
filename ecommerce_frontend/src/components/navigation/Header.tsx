@@ -31,7 +31,8 @@ export function Header(){
     const userName = useSelector((state:RootState)=>state.auth.username);
     const dispatch = useDispatch<AppDispatch>();
     const auth = useSelector((state:RootState)=>state.auth);
-    const cartCount = useSelector((state:RootState)=>state.cart.items.length);
+    // pieces , not products , so it matches the cart page heading
+    const cartCount = useSelector((state:RootState)=>state.cart.items.reduce((sum , cartItem)=>sum + cartItem.quantity , 0));
     const wishlistCount = useSelector((state:RootState)=>state.wishlist.items.length);
     const unreadCount = useSelector((state:RootState)=>state.shopperNotification.unread);
     useShopperNotificationStream(auth.accessToken ?? '');
@@ -83,7 +84,7 @@ export function Header(){
 
                 {isCheckout &&
                     <div className="container flex gap-[20px] justify-between items-center">
-                        <Logo variant="logo-header" isAdmin={false}></Logo>
+                        <Logo isAdmin={false}></Logo>
                         <p className="checkout-secure"><i className="fa-solid fa-lock"></i>Secure checkout</p>
                     </div>
                 }

@@ -25,9 +25,9 @@ export function CheckoutSummary({orderItems , delivery} : CheckoutSummaryProps){
                             {visibleItems.map((item)=>(
                                 <div key={item.productId} className="flex items-center gap-[16px] max-sm:gap-[12px] bg-[var(--bg-soft)] py-[12px] px-[16px] max-sm:px-[12px] rounded-[16px]">
                                     <img src={item.image} alt={item.title} className="block max-w-[40px] shrink-0"></img>
-                                    <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
-                                        <p className="label">{item.title}</p>
-                                        <p className="text-muted-sm">{item.quantity} × ₹ {wholeRupees(item.price)}</p>
+                                    <div className="flex-1 overflow-hidden flex flex-col gap-[2px]">
+                                        <p className="label truncate">{item.title}</p>
+                                        <p className="text-muted-sm truncate">{item.quantity} × ₹ {wholeRupees(item.price)}</p>
                                     </div>
                                     <p className="label shrink-0">₹ {wholeRupees(item.price * item.quantity)}</p>
                                 </div>
