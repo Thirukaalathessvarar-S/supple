@@ -1,21 +1,30 @@
 import {createSlice} from '@reduxjs/toolkit'
+import type {PayloadAction} from '@reduxjs/toolkit'
 import {fetchCart , addToCart , changeCartQuantity , reorderItems} from '../../asyncThunk/cartThunk.ts'
-import type {CartState} from '../../../interfaces/types.ts'
+import type {CartState , PendingAdd} from '../../../interfaces/types.ts'
 
 const initialState: CartState = {
     items:[],
     loading:false,
     error:'',
     savingId:'',
-    isReordering:false
+    isReordering:false,
+    pendingAdd:null
 }
 
 const cartSlice = createSlice({
     name:'cart',
     initialState,
     reducers:{
-        clearCart(){
-            return initialState;
+        // a signed out header empties the cart , the item waiting for login stays
+        clearCart(state){
+            return {...initialState , pendingAdd:state.pendingAdd};
+        },
+        setPendingAdd(state , action:PayloadAction<PendingAdd>){
+            state.pendingAdd = action.payload;
+        },
+        clearPendingAdd(state){
+            state.pendingAdd = null;
         }
     },
     extraReducers:(builder)=>{
@@ -65,5 +74,5 @@ const cartSlice = createSlice({
     },
 })
 
-export const {clearCart} = cartSlice.actions
+export const {clearCart , setPendingAdd , clearPendingAdd} = cartSlice.actions
 export default cartSlice.reducer

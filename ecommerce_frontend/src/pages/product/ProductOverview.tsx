@@ -3,7 +3,7 @@ import {useState , useEffect} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import toast from 'react-hot-toast'
 import type {RootState , AppDispatch} from '../../store/store.ts'
-import {addToCart} from '../../store/asyncThunk/cartThunk.ts'
+import useAddToCart from '../../hooks/UseAddToCart.ts'
 import {fetchSetting} from '../../store/asyncThunk/settingThunk.ts'
 import {DeliveryCheck} from '../../components/common/DeliveryCheck.tsx'
 import {Breadcrumb} from '../../components/common/Breadcrumb.tsx'
@@ -16,10 +16,12 @@ import {ShareModal} from '../../components/modal/ShareModal.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
 import {productPath} from '../../utils/productPath.ts'
+import {returnWindowDays} from '../../constants/returnOptions.ts'
 
 export function ProductOverview({item , productExtra , quantity , onQuantity , onShowReviews} : ProductOverviewProps){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
+    const addItem = useAddToCart();
     const auth = useSelector((state:RootState)=>state.auth);
     const cart = useSelector((state:RootState)=>state.cart.items);
     const freeFrom = useSelector((state:RootState)=>state.setting.freeDeliveryFrom);
@@ -89,12 +91,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
         if(!item || buttonState){
             return;
         }
-        if(!auth.accessToken){
-            toast(LOGIN_REQUIRED_MESSAGE);
-            navigate('/login');
-            return;
-        }
-        dispatch(addToCart({productId:item._id , quantity , token:auth.accessToken}));
+        addItem(item._id , quantity);
     }
 
     // buy now orders only this product , the cart is left as it is
@@ -143,7 +140,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                                         <i key={star} className={`fa-solid fa-star text-[length:var(--rating-size)] ${star <= Math.round(item.rating) ? 'text-[var(--tertiary)]' : 'text-[var(--line-strong)]'}`}></i>
                                     ))}
                                 </span>
-                                <span className="text-muted-sm font-[400]">{item.rating}/5 ({productExtra.reviews.length} Reviews)</span>
+                                <span className="text-muted-sm font-[400]">{productExtra.reviews.length===0 ? 'No reviews yet' : `${item.rating}/5 (${productExtra.reviews.length} ${productExtra.reviews.length===1 ? 'Review' : 'Reviews'})`}</span>
                             </Button>
                         </div>
 
@@ -223,8 +220,8 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                 <div className={`flex flex-col justify-between gap-[16px] ${hasImages ? 'delivery-panel' : 'w-[100%]'}`}>
                     <p className="text-[length:var(--h3-size)] leading-[calc(var(--h3-size)+4px)] font-semibold text-[color:var(--ink)]">Delivery Options</p>
                     <div className="flex flex-wrap justify-between gap-y-[20px] pl-[20px] max-sm:pl-[12px]">
-                        {[{icon:'fa-truck-fast' , label:'Delivery Time' , content:productExtra.shippingInformation || 'Ships in 3-5 days'} , {icon:'fa-money-bill-wave' , label:'Payment' , content:'Cash on Delivery Available'} , {icon:'fa-rotate-left' , label:'Returns' , content:productExtra.returnPolicy || 'No returns'} , {icon:'fa-shield-halved' , label:'Warranty' , content:productExtra.warrantyInformation || 'No warranty'}].map((fact)=>(
-                            <div key={fact.label} className={`flex items-center gap-[12px] ${hasImages ? 'w-[48%]' : 'w-[23%] max-md:w-[48%]'}`}>
+                        {[{icon:'fa-truck-fast' , label:'Delivery Time' , content:productExtra.shippingInformation || 'Ships in 3-5 days'} , {icon:'fa-money-bill-wave' , label:'Payment' , content:'Cash on Delivery Available'} , {icon:'fa-rotate-left' , label:'Returns' , content:productExtra.returnPolicy || `Within ${returnWindowDays} days of delivery`} , {icon:'fa-shield-halved' , label:'Warranty' , content:productExtra.warrantyInformation || 'No warranty'}].map((fact)=>(
+                            <div key={fact.label} className={`flex items-center gap-[12px] ${hasImages ? 'w-[48%]' : 'max-md:w-[48%]'}`}>
                                 <i className={`fa-solid ${fact.icon} text-[length:var(--h3-size)] leading-[calc(var(--h3-size)+4px)] text-[color:var(--ink)]`}></i>
                                 <div className="flex flex-col gap-[4px] overflow-hidden"><p className="text-[length:var(--label-size)] leading-[calc(var(--label-size)+4px)] font-semibold text-[color:var(--ink)]">{fact.label}</p><p className="text-[length:var(--text-muted-sm-size)] leading-[calc(var(--text-muted-sm-size)+4px)] font-[400] text-[color:var(--muted)] wrap-anywhere">{fact.content}</p></div>
                             </div>

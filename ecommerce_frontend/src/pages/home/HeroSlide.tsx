@@ -15,7 +15,7 @@ export function HeroSlide({banner , play} : HeroSlideProps){
 
     return(
         // a new play is a new key , so the slide gets fresh elements that aos has not played yet
-        <div key={play} className='container flex flex-col max-lg:gap-y-[30px] pt-[48px] max-lg:pt-[40px] max-md:pt-[32px] max-sm:pt-[24px]'>
+        <div key={play} className='container flex flex-col max-lg:gap-y-[30px] pt-[48px] max-lg:pt-[40px] max-md:pt-[32px] max-sm:pt-[24px] max-lg:pb-[40px] max-md:pb-[32px] max-sm:pb-[24px]'>
             <div id="hero-title" className="relative flex items-center justify-end items-center gap-x-[36px] max-lg:gap-x-[16px] gap-y-[30px] max-md:gap-[12px] max-sm:gap-x-[8px] max-sm:gap-y-[30px] max-lg:flex-wrap max-lg:justify-start">
                 <h1 className='h1-big max-lg:flex max-lg:flex-col'>
                     <SpawnText text={titleLines[0]} start={lineStart(0)}></SpawnText>

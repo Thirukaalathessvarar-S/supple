@@ -146,7 +146,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
 
             {isWaiting ?
                 (categoryLoading &&
-                    <div className="container flex flex-wrap gap-[20px]">
+                    <div className="container flex flex-wrap gap-[20px] max-sm:gap-x-[12px]">
                         {Array.from({length:4}).map((_ , i)=>(
                             <ProductCardSkeleton key={i}></ProductCardSkeleton>
                         ))}
@@ -154,7 +154,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
                 ) :
 
                 loading ?
-                <div className="container flex flex-wrap gap-[20px]">
+                <div className="container flex flex-wrap gap-[20px] max-sm:gap-x-[12px]">
                     {Array.from({length:4}).map((_ , i)=>(
                         <ProductCardSkeleton key={i}></ProductCardSkeleton>
                     ))}
@@ -188,7 +188,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
 
                 <>
                     {/* every loaded card shows , only the first 4 animate (aos misses cards added later) */}
-                    <div className="container flex flex-wrap gap-[20px]">
+                    <div className="container flex flex-wrap gap-[20px] max-sm:gap-x-[12px]">
                         {products.map((product , index)=>(
                             <ProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
                         ))}
@@ -196,7 +196,7 @@ export function ProductListing({exploreRef , onLoaded} : ProductListingProps){
 
                     {/* one row of skeletons : 4 on desktop , 3 on tablet , 2 on a large phone , 1 on a phone , it loads the next chunk */}
                     {isAutoLoading &&
-                        <div ref={sentinelRef} className="container flex flex-wrap gap-[20px] mt-[20px]">
+                        <div ref={sentinelRef} className="container flex flex-wrap gap-[20px] max-sm:gap-x-[12px] mt-[20px]">
                             {Array.from({length:4}).map((_ , i)=>(
                                 <div key={i} className={i===0 ? 'contents' : i===1 ? 'contents max-sm:hidden' : i===2 ? 'contents max-md:hidden' : 'contents max-lg:hidden'}><ProductCardSkeleton></ProductCardSkeleton></div>
                             ))}

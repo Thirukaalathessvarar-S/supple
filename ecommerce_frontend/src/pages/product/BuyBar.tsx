@@ -1,8 +1,8 @@
 import {Link , useNavigate} from 'react-router'
-import {useSelector , useDispatch} from 'react-redux'
+import {useSelector} from 'react-redux'
 import toast from 'react-hot-toast'
-import type {RootState , AppDispatch} from '../../store/store.ts'
-import {addToCart} from '../../store/asyncThunk/cartThunk.ts'
+import type {RootState} from '../../store/store.ts'
+import useAddToCart from '../../hooks/UseAddToCart.ts'
 import type {BuyBarProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {NotifyMeButton} from '../../components/button/NotifyMeButton.tsx'
@@ -12,8 +12,8 @@ import {productPath} from '../../utils/productPath.ts'
 
 // phones only , the price and add to cart stay at the bottom of the screen while the page scrolls
 export function BuyBar({item , productExtra , quantity} : BuyBarProps){
-    const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
+    const addItem = useAddToCart();
     const auth = useSelector((state:RootState)=>state.auth);
     const cart = useSelector((state:RootState)=>state.cart.items);
     const isInCart = cart.some((cartEntry)=>cartEntry.productId===item._id);
@@ -35,12 +35,7 @@ export function BuyBar({item , productExtra , quantity} : BuyBarProps){
 
     // the same amount as the quantity picker above
     function handleAdd(){
-        if(!auth.accessToken){
-            toast(LOGIN_REQUIRED_MESSAGE);
-            navigate('/login');
-            return;
-        }
-        dispatch(addToCart({productId:item._id , quantity , token:auth.accessToken}));
+        addItem(item._id , quantity);
     }
 
     return(

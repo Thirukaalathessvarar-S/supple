@@ -2,7 +2,11 @@ import {createAsyncThunk} from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
 import {postLogin , postRegister , postAdminLogin , postLogout , postForgotPassword , postAdminForgotPassword , postResetPassword , putMyName , putMyPassword , postDeleteMe} from '../../helpers/backend_helper.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordQuery , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError , DeleteMeQuery , DeleteMeResponse} from '../../interfaces/types.ts'
+import {addToCart} from './cartThunk.ts'
+import {clearPendingAdd} from '../slice/cart/cartSlice.ts'
+import {addToWishlist} from './wishlistThunk.ts'
+import {clearPendingWishlist} from '../slice/wishlist/wishlistSlice.ts'
+import type {CartState , WishlistState , Auth , AuthResponse , LoginBody , RegisterBody , ForgotPasswordQuery , ForgotPasswordResponse , ResetPasswordBody , MyNameResponse , MyPasswordResponse , UsernameQuery , PasswordQuery , PasswordSaveError , DeleteMeQuery , DeleteMeResponse} from '../../interfaces/types.ts'
 
 export const EXPIRED_LINK = 'This link is invalid or has expired';
 
@@ -20,11 +24,27 @@ function toAuth(response:AuthResponse , isAdmin:boolean): Auth{
     };
 }
 
+// add to cart or the heart was tapped before login , both are finished now and forgotten
+const finishPending = createAsyncThunk<void , string>('auth/finishPending' , async (token , {getState , dispatch})=>{
+    const state = getState() as {cart:CartState , wishlist:WishlistState};
+    const cartItem = state.cart.pendingAdd;
+    const wishlistId = state.wishlist.pendingId;
+    if(cartItem){
+        dispatch(clearPendingAdd());
+        await dispatch(addToCart({productId:cartItem.productId , quantity:cartItem.quantity , token}));
+    }
+    if(wishlistId!==''){
+        dispatch(clearPendingWishlist());
+        await dispatch(addToWishlist({productId:wishlistId , token}));
+    }
+})
+
 // a failure shows the backend's message in a toast , the form only moves on when it is 'saved'
-export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginUser' , async (body , {rejectWithValue})=>{
+export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginUser' , async (body , {getState , dispatch , rejectWithValue})=>{
     try{
         const auth = toAuth(await postLogin(body) , false);
         toast.success('Logged in successfully');
+        await dispatch(finishPending(auth.accessToken ?? ''));
         return auth;
     }
     catch(err){
@@ -34,10 +54,11 @@ export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string
     }
 })
 
-export const registerUser = createAsyncThunk<Auth , RegisterBody , {rejectValue:string}>('auth/registerUser' , async (body , {rejectWithValue})=>{
+export const registerUser = createAsyncThunk<Auth , RegisterBody , {rejectValue:string}>('auth/registerUser' , async (body , {getState , dispatch , rejectWithValue})=>{
     try{
         const auth = toAuth(await postRegister(body) , false);
         toast.success('Registered successfully');
+        await dispatch(finishPending(auth.accessToken ?? ''));
         return auth;
     }
     catch(err){

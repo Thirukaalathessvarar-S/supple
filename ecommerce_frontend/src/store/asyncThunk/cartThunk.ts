@@ -18,7 +18,7 @@ export const fetchCart = createAsyncThunk<Cart[] , string , {rejectValue:string}
 export const addToCart = createAsyncThunk<void , CartQuantityQuery , {rejectValue:string}>('cart/addToCart' , async (query , {dispatch , rejectWithValue})=>{
     try{
         await postCartItem({productId:query.productId , quantity:query.quantity} , query.token);
-        toast.success('added to cart');
+        toast.success('Added to cart');
         dispatch(fetchCart(query.token));
     }
     catch(err){

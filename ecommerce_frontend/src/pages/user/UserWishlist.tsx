@@ -39,7 +39,7 @@ export function UserWishlist(){
             </div>
 
             {wishlist.loading && wishlist.items.length===0 ?
-                <div className="flex flex-wrap gap-[20px] p-[24px]">
+                <div className="flex flex-wrap gap-[20px] max-sm:justify-between max-sm:gap-x-[0px] p-[24px]">
                     {Array.from({length:3}).map((_ , i)=>(<SpecialProductCardSkeleton key={i}></SpecialProductCardSkeleton>))}
                 </div> :
 
@@ -51,7 +51,7 @@ export function UserWishlist(){
                     <Link to="/" className="btn-outline mt-[8px]">Continue shopping</Link>
                 </div> :
 
-                <div className="flex flex-wrap gap-[20px] p-[24px]">
+                <div className="flex flex-wrap gap-[20px] max-sm:justify-between max-sm:gap-x-[0px] p-[24px]">
                     {wishlist.items.map((product)=>(
                         <SpecialProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} isRating={false} isWishlist={true}></SpecialProductCard>
                     ))}

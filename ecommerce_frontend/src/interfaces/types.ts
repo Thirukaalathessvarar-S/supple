@@ -46,6 +46,13 @@ export type CartState = {
     error:string;
     savingId:string;                     // the row being changed , '' when none
     isReordering:boolean;                // a past order is being put back in the cart
+    pendingAdd:PendingAdd | null;        // tapped add to cart while signed out , added right after login
+}
+
+// what a signed out shopper wanted in the cart
+export type PendingAdd = {
+    productId:string;
+    quantity:number;
 }
 
 export type CartItemBody = {
@@ -1087,6 +1094,7 @@ export type WishlistState = {
     items:Product[];
     loading:boolean;
     savingId:string;                     // the product being added or removed , '' when none
+    pendingId:string;                    // tapped the heart while signed out , saved right after login , '' when none
 }
 
 export type WishlistButtonProps = {

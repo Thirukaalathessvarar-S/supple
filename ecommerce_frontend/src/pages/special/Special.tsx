@@ -88,7 +88,7 @@ export function Special(){
                                 </div>
                             </div>
                         }
-                        <div className="flex flex-wrap gap-[20px]">
+                        <div className="flex flex-wrap gap-[20px] max-sm:justify-between max-sm:gap-x-[0px]">
                             {loading
                                 ? Array.from({length:8}).map((_ , i)=>(
                                     <SpecialProductCardSkeleton key={i}></SpecialProductCardSkeleton>

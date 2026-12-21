@@ -30,7 +30,7 @@ export function RelatedForItems({ids , className = ''} : RelatedForItemsProps){
         <section id="related-for-items" className={`pb-[90px] max-md:pb-[60px] ${className}`}>
             <div className="container">
                 <h2 data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} className="serif-title mb-[30px]">You may also like</h2>
-                <div className="flex flex-wrap gap-[20px]">
+                <div className="flex flex-wrap gap-[20px] max-sm:gap-x-[12px]">
                     {relatedFor.map((product , index)=>(
                         <ProductCard key={product._id} _id={product._id} slug={product.slug} title={product.title} price={product.price} category={product.category} rating={product.rating} reviews={product.reviews} discount={product.discount} images={product.images} stock={product.stock} aos={['fade-right' , 'zoom-in' , 'zoom-in' , 'fade-left'][index]}></ProductCard>
                     ))}

@@ -1,22 +1,17 @@
 import type {Product} from '../../interfaces/types.ts'
-import {Link , useNavigate} from 'react-router'
-import {useDispatch , useSelector} from 'react-redux'
-import type {AppDispatch , RootState} from '../../store/store'
-import {addToCart} from '../../store/asyncThunk/cartThunk.ts'
-import toast from 'react-hot-toast'
+import {Link} from 'react-router'
+import {useSelector} from 'react-redux'
+import type {RootState} from '../../store/store'
+import useAddToCart from '../../hooks/UseAddToCart.ts'
 import {cardImage} from '../../utils/cardImage.ts'
 import {WishlistButton} from '../button/WishlistButton.tsx'
 import {NotifyMeButton} from '../button/NotifyMeButton.tsx'
 import {Button} from '../common/Button.tsx'
 import {Stars} from '../common/Stars.tsx'
-import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
 import {productPath} from '../../utils/productPath.ts'
 
 export function ProductCard({_id , slug , title , price , rating , images , discount , stock , reviews , index , aos} : Product & {index?:number , aos?:string}){
-    const dispatch = useDispatch<AppDispatch>();
-    const navigate = useNavigate();
-    const auth = useSelector((state:RootState)=>state.auth);
     const cart = useSelector((state:RootState)=>state.cart.items);
     // a product saved without a discount has none , so it counts as 0
     const discountPercent = discount ?? 0;
@@ -28,16 +23,13 @@ export function ProductCard({_id , slug , title , price , rating , images , disc
     // only a list that sends stock can say it is sold out
     const isSoldOut = stock===0;
 
+    const addItem = useAddToCart();
+
     function handleLink(){
         if(buttonState){
             return;
         }
-        if(!auth.accessToken){
-            toast(LOGIN_REQUIRED_MESSAGE);
-            navigate('/login');
-            return;
-        }
-        dispatch(addToCart({productId:_id , quantity:1 , token:auth.accessToken}));
+        addItem(_id , 1);
     }
 
     // a link may not hold another link or a button , so only the image and the title open the product
@@ -67,9 +59,9 @@ export function ProductCard({_id , slug , title , price , rating , images , disc
                     <NotifyMeButton productId={_id} variant="btn-outline" className="product-card-btn whitespace-nowrap"></NotifyMeButton>
 
                     : buttonState ?
-                    <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap"><span className="max-lg:hidden max-sm:inline">Go to Cart</span><span className="hidden max-lg:inline max-sm:hidden">Cart</span></Link>
+                    <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap"><span className="max-lg:hidden">Go to Cart</span><span className="hidden max-lg:inline">Cart</span></Link>
 
-                    : <Button onClick={handleLink} icon="fa-solid fa-cart-shopping" title="Add to Cart" className="product-card-btn gap-[6px] whitespace-nowrap"><span className="max-lg:hidden max-sm:inline">Add to Cart</span><span className="hidden max-lg:inline max-sm:hidden">Add</span></Button>
+                    : <Button onClick={handleLink} icon="fa-solid fa-cart-shopping" title="Add to Cart" className="product-card-btn gap-[6px] whitespace-nowrap"><span className="max-lg:hidden">Add to Cart</span><span className="hidden max-lg:inline">Add</span></Button>
                 }
             </div>
         </div>
