@@ -1,4 +1,4 @@
-import {useParams , useNavigate} from 'react-router'
+import {useParams , useNavigate , useSearchParams} from 'react-router'
 import {useEffect , useRef , useState} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import type {RootState , AppDispatch} from '../../store/store.ts'
@@ -26,7 +26,10 @@ export function ProductPage(){
     const reconnects = useSelector((state:RootState)=>state.shopperNotification.reconnects);
     const openedReconnects = useRef<number>(reconnects);
     const detailsRef = useRef<HTMLElement | null>(null);
-    const [quantity , setQuantity] = useState<number>(1);
+    const [searchParams] = useSearchParams();
+    // a cart row opens this page with ?qty= , so the page starts from the cart quantity
+    const startQuantity = Math.max(1 , Number(searchParams.get('qty')) || 1);
+    const [quantity , setQuantity] = useState<number>(startQuantity);
     const [pickedTab , setPickedTab] = useState<DetailTab | null>(null);
     // the slug the page just moved to from an id link , that product is already loaded
     const redirectedTo = useRef<string>('');
@@ -38,7 +41,7 @@ export function ProductPage(){
             return;
         }
         window.scrollTo(0 , 0);
-        setQuantity(1);
+        setQuantity(startQuantity);
         setPickedTab(null);
         dispatch(fetchProductDetails(id ?? ''));
     }, [id])

@@ -6,7 +6,7 @@ export function TestimonialCard({testimonial} : TestimonialCardProps){
         <div className="testimonial-card">
             <p className="text-muted-sm line-clamp-3">"{testimonial.comment}"</p>
             <div className="flex justify-between items-center gap-[12px]">
-                <p className="label truncate" title={`${testimonial.name} , ${testimonial.location}`}>{testimonial.name}{testimonial.location ? ` , ${testimonial.location}` : ''}</p>
+                <p className="label capitalize truncate" title={`${testimonial.name} , ${testimonial.location}`}>{testimonial.name}{testimonial.location ? ` , ${testimonial.location}` : ''}</p>
                 <span className="testimonial-stars shrink-0" title={`${testimonial.rating} out of 5`}>
                     {[1, 2, 3, 4, 5].map((star)=>(
                         <i key={star} className={star <= testimonial.rating ? 'fa-solid fa-star' : 'fa-regular fa-star'}></i>

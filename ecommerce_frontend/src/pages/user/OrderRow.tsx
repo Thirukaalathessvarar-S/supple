@@ -63,7 +63,11 @@ export function OrderRow({order} : OrderRowProps){
                 <div className="w-[22%] max-sm:hidden shrink-0 flex justify-start"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
                 <p className="w-[12%] max-sm:w-[24%] shrink-0 label text-nowrap tabular-nums max-sm:text-right">₹{wholeRupees(order.total)}</p>
             </Link>
-            {isFinished && <Button onClick={handleBuyAgain} isDisabled={isReordering} title="Add these items to the cart again" icon="fa-solid fa-rotate-right" label="Buy again" variant="profile-edit" className="max-sm:hidden disabled:opacity-40"></Button>}
+            {/* one slot for both buttons , so the price column stays in line */}
+            <div className="w-[16%] shrink-0 max-sm:hidden flex">
+                {!isFinished && <Button onClick={()=>navigate(`/order?id=${order._id}`)} title="See where this order is" icon="fa-solid fa-location-dot" label="Track order" variant="profile-edit"></Button>}
+                {isFinished && <Button onClick={handleBuyAgain} isDisabled={isReordering} title="Add these items to the cart again" icon="fa-solid fa-rotate-right" label="Buy again" variant="profile-edit" className="disabled:opacity-40"></Button>}
+            </div>
         </div>
     )
 }
