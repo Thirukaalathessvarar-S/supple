@@ -1,5 +1,6 @@
 import * as yup from 'yup';
 import { hasDecimals, dimensionPattern } from '../../common/schema/fieldRules.js';
+import { defaultReturnPolicy, defaultWarranty, defaultShipping, policyText } from '../../common/schema/productDefaults.js';
 
 const httpsUrl = yup.string().url().matches(/^https:\/\//, 'images must be https links');
 const dimension = yup.string().trim().max(12).matches(dimensionPattern, { message: 'dimensions must be a number with mm, cm or m , e.g. 71.6mm', excludeEmptyString: false });
@@ -21,10 +22,11 @@ export const createProductSchema = yup.object({
         height:dimension,
         depth:dimension
     }).default(undefined),
-    returnPolicy:yup.string().trim().max(120),
+    // a new product with no text here gets the store default
+    returnPolicy:policyText(defaultReturnPolicy).default(defaultReturnPolicy),
     images:yup.array(httpsUrl.required()).required().min(1).max(10),
-    warrantyInformation:yup.string().trim().max(120),
-    shippingInformation:yup.string().trim().max(120)
+    warrantyInformation:policyText(defaultWarranty).default(defaultWarranty),
+    shippingInformation:policyText(defaultShipping).default(defaultShipping)
 }).noUnknown()
 
 export class createProductDto {

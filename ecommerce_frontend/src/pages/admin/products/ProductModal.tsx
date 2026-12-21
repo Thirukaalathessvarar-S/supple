@@ -17,6 +17,8 @@ import {collectErrors} from '../../../utils/collectErrors.ts'
 import {Input} from '../../../components/common/Input.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {Select} from '../../../components/common/Select.tsx'
+import {SearchSelect} from '../../../components/common/SearchSelect.tsx'
+import {defaultReturnPolicy , defaultWarranty , defaultShipping , returnPolicyOptions , warrantyOptions , shippingOptions} from '../../../constants/productPolicies.ts'
 
 // the server takes width , height and depth together , so one or two alone is not enough
 function missingSizeErrors(data:{[key:string]:FormDataEntryValue}){
@@ -274,15 +276,21 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
                             <p className="w-[100%] small-text muted-soft">Size is optional , fill all three with mm , cm or m</p>
 
                             <div className="w-[31%] max-sm:w-[100%]">
-                                <Input label="Return policy" name="returnPolicy" maxLength={120} defaultValue={detail?.returnPolicy} placeholder="30 days return policy" error={errors.returnPolicy} onChange={()=>clearError('returnPolicy')}></Input>
+                                <label htmlFor="returnPolicy" className="block eyebrow">Return policy</label>
+                                <div className="mt-[8px]"><SearchSelect name="returnPolicy" id="returnPolicy" options={returnPolicyOptions} defaultValue={detail?.returnPolicy || defaultReturnPolicy} allowCustom={true} placeholder="Pick or type a return policy" onChange={()=>clearError('returnPolicy')}></SearchSelect></div>
+                                {errors.returnPolicy && <p className="red-text">{errors.returnPolicy}</p>}
                             </div>
 
                             <div className="w-[31%] max-sm:w-[100%]">
-                                <Input label="Warranty" name="warrantyInformation" maxLength={120} defaultValue={detail?.warrantyInformation} placeholder="1 year warranty" error={errors.warrantyInformation} onChange={()=>clearError('warrantyInformation')}></Input>
+                                <label htmlFor="warrantyInformation" className="block eyebrow">Warranty</label>
+                                <div className="mt-[8px]"><SearchSelect name="warrantyInformation" id="warrantyInformation" options={warrantyOptions} defaultValue={detail?.warrantyInformation || defaultWarranty} allowCustom={true} placeholder="Pick or type a warranty" onChange={()=>clearError('warrantyInformation')}></SearchSelect></div>
+                                {errors.warrantyInformation && <p className="red-text">{errors.warrantyInformation}</p>}
                             </div>
 
                             <div className="w-[31%] max-sm:w-[100%]">
-                                <Input label="Shipping" name="shippingInformation" maxLength={120} defaultValue={detail?.shippingInformation} placeholder="ships in 2 days" error={errors.shippingInformation} onChange={()=>clearError('shippingInformation')}></Input>
+                                <label htmlFor="shippingInformation" className="block eyebrow">Shipping</label>
+                                <div className="mt-[8px]"><SearchSelect name="shippingInformation" id="shippingInformation" options={shippingOptions} defaultValue={detail?.shippingInformation || defaultShipping} allowCustom={true} placeholder="Pick or type a shipping time" onChange={()=>clearError('shippingInformation')}></SearchSelect></div>
+                                {errors.shippingInformation && <p className="red-text">{errors.shippingInformation}</p>}
                             </div>
                         </div>
 

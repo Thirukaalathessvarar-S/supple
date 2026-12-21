@@ -16,7 +16,7 @@ import {ShareModal} from '../../components/modal/ShareModal.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 import {exactRupees} from '../../utils/rupees.ts'
 import {productPath} from '../../utils/productPath.ts'
-import {returnWindowDays} from '../../constants/returnOptions.ts'
+import {defaultReturnPolicy , defaultWarranty , defaultShipping} from '../../constants/productPolicies.ts'
 
 export function ProductOverview({item , productExtra , quantity , onQuantity , onShowReviews} : ProductOverviewProps){
     const dispatch = useDispatch<AppDispatch>();
@@ -220,7 +220,7 @@ export function ProductOverview({item , productExtra , quantity , onQuantity , o
                 <div className={`flex flex-col justify-between gap-[16px] ${hasImages ? 'delivery-panel' : 'w-[100%]'}`}>
                     <p className="text-[length:var(--h3-size)] leading-[calc(var(--h3-size)+4px)] font-semibold text-[color:var(--ink)]">Delivery Options</p>
                     <div className="flex flex-wrap justify-between gap-y-[20px] pl-[20px] max-sm:pl-[12px]">
-                        {[{icon:'fa-truck-fast' , label:'Delivery Time' , content:productExtra.shippingInformation || 'Ships in 3-5 days'} , {icon:'fa-money-bill-wave' , label:'Payment' , content:'Cash on Delivery Available'} , {icon:'fa-rotate-left' , label:'Returns' , content:productExtra.returnPolicy || `Within ${returnWindowDays} days of delivery`} , {icon:'fa-shield-halved' , label:'Warranty' , content:productExtra.warrantyInformation || 'No warranty'}].map((fact)=>(
+                        {[{icon:'fa-truck-fast' , label:'Delivery Time' , content:productExtra.shippingInformation || defaultShipping} , {icon:'fa-money-bill-wave' , label:'Payment' , content:'Cash on Delivery Available'} , {icon:'fa-rotate-left' , label:'Returns' , content:productExtra.returnPolicy || defaultReturnPolicy} , {icon:'fa-shield-halved' , label:'Warranty' , content:productExtra.warrantyInformation || defaultWarranty}].map((fact)=>(
                             <div key={fact.label} className={`flex items-center gap-[12px] ${hasImages ? 'w-[48%]' : 'max-md:w-[48%]'}`}>
                                 <i className={`fa-solid ${fact.icon} text-[length:var(--h3-size)] leading-[calc(var(--h3-size)+4px)] text-[color:var(--ink)]`}></i>
                                 <div className="flex flex-col gap-[4px] overflow-hidden"><p className="text-[length:var(--label-size)] leading-[calc(var(--label-size)+4px)] font-semibold text-[color:var(--ink)]">{fact.label}</p><p className="text-[length:var(--text-muted-sm-size)] leading-[calc(var(--text-muted-sm-size)+4px)] font-[400] text-[color:var(--muted)] wrap-anywhere">{fact.content}</p></div>

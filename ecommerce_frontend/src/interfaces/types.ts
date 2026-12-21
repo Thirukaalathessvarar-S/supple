@@ -159,6 +159,7 @@ export type SearchSelectProps = {
     placeholder?:string;
     onChange?:(value:string)=>void;     // runs when a value is picked or cleared
     sendValues?:{[label:string]:string}; // label to the value sent , when the two differ , like a product name to its page
+    allowCustom?:boolean;               // typed text that is not in the list is kept as the value
 }
 
 export type AddressFieldsProps = {

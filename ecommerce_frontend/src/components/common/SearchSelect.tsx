@@ -3,7 +3,7 @@ import type {SearchSelectProps} from '../../interfaces/types.ts'
 import {Button} from './Button.tsx'
 
 // a long list the user types to narrow , the hidden input carries the picked value to FormData
-export function SearchSelect({options , name , id , defaultValue , placeholder , onChange , sendValues} : SearchSelectProps){
+export function SearchSelect({options , name , id , defaultValue , placeholder , onChange , sendValues , allowCustom} : SearchSelectProps){
     // with sendValues the box shows a label and sends its value , so a saved value starts as its label
     const startLabel = sendValues ? (Object.keys(sendValues).find((label)=>sendValues[label]===defaultValue) ?? defaultValue ?? '') : (defaultValue ?? '');
     const [value , setValue] = useState<string>(startLabel);
@@ -77,11 +77,15 @@ export function SearchSelect({options , name , id , defaultValue , placeholder ,
         onChange?.(option);
     }
 
-    // text that is not a picked option is never kept , an exact name still counts
+    // text that is not a picked option is never kept , an exact name still counts , a box that allows custom text keeps it
     function handleClose(){
         const exact = options.find((option)=>option.toLowerCase()===query.trim().toLowerCase());
         if(exact && exact!==value){
             handlePick(exact);
+            return;
+        }
+        if(allowCustom && query.trim()!=='' && query.trim()!==value){
+            handlePick(query.trim());
             return;
         }
         setQuery(value);
@@ -121,6 +125,9 @@ export function SearchSelect({options , name , id , defaultValue , placeholder ,
             if(matches[activeIndex]){
                 handlePick(matches[activeIndex]);
             }
+            else if(allowCustom && query.trim()!==''){
+                handlePick(query.trim());
+            }
             return true;
         }
         else if(key==='Escape' && isOpen){
@@ -147,7 +154,7 @@ export function SearchSelect({options , name , id , defaultValue , placeholder ,
 
                 {isOpen &&
                     <div ref={listRef} className={`search-select-panel ${isUp ? 'search-select-panel-up' : ''}`}>
-                        {matches.length===0 ? <p className="text-muted-sm py-[10px] px-[12px]">no match for '{query.trim()}'</p>
+                        {matches.length===0 ? <p className="text-muted-sm py-[10px] px-[12px]">{allowCustom ? `no match , press enter to use '${query.trim()}'` : `no match for '${query.trim()}'`}</p>
                         : matches.map((option , index)=>(
                             <Button key={option} tabIndex={-1} onMouseDown={(event)=>event.preventDefault()} onMouseMove={()=>setActiveIndex(index)} onClick={()=>handlePick(option)} label={option} variant="search-select-option" className={`${index===activeIndex ? 'search-select-option-active' : ''} ${option===value ? 'search-select-option-chosen' : ''}`}></Button>
                         ))}
