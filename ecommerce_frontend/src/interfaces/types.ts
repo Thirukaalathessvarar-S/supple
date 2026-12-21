@@ -2261,6 +2261,12 @@ export type TrendingCardProps = {
     onOpen:()=>void;
 }
 
+export type ProductThumbProps = {
+    src:string | undefined;
+    alt:string;
+    className:string;                    // the size and shape , the plain tile takes the same
+}
+
 export type OrderItemCardProps = {
     item:OrderItem;
 }

@@ -1,7 +1,7 @@
 import { Prop, Schema, SchemaFactory } from '@nestjs/mongoose';
 
-// how long the same shopper can't place the same items again , a lock clears itself after this
-export const orderLockSeconds = 5 * 60;
+// a lock is freed when its order is done , this only clears one left behind by a crash
+export const orderLockSeconds = 60;
 
 // one lock per shopper and the items they order , the unique key lets only one of two taps through
 // mongo removes a lock on its own once it is older than orderLockSeconds

@@ -60,7 +60,8 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     useEffect(()=>{
         if(placeStatus==='saved'){
             dispatch(resetPlaceStatus());
-            navigate('/order');
+            // replace , so the checkout leaves the history and back does not open the shipping step again
+            navigate('/order' , {replace:true});
         }
     },[placeStatus])
 
@@ -237,9 +238,10 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
     )
 }
 
+// fixed to the screen , so it covers the whole page and the header whatever the page scroll or the parent is
 function LoadingModal(){
     return(
-        <div className="absolute top-1/2 left-1/2 -translate-1/2 w-[100vw] h-[100vh] flex items-center justify-center bg-[#ffffff]">
+        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#ffffff]">
             <div className=" container bg-[#ffffff]">
                 <p className="text-[var(--muted)] text-center"><i className="fa-solid fa-spinner"></i> loading...</p>
             </div>
