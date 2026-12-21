@@ -53,11 +53,12 @@ export function HeroSlide({banner , play} : HeroSlideProps){
                     </div>
                 }
 
-                <div data-aos="fade-right" data-aos-anchor={heroAnchor} data-aos-once={true} data-aos-duration={1600} data-aos-delay={restDelay} className='flex flex-col justify-between gap-[16px] max-md:gap-[12px] max-sm:gap-[20px] max-lg:items-start'>
-                    <p className='w-[75%] max-lg:w-auto max-sm:w-[100%] red-text text-nowrap'>{banner.tagline}</p>
+                {/* below lg the price belongs to the chair , so it sits next to it */}
+                <div data-aos="fade-right" data-aos-anchor={heroAnchor} data-aos-once={true} data-aos-duration={1600} data-aos-delay={restDelay} className={`flex flex-col justify-between gap-[16px] max-md:gap-[12px] max-sm:gap-[8px] ${banner.boxImage ? 'max-lg:ml-auto max-lg:items-end' : 'max-lg:mr-auto max-lg:items-start'}`}>
+                    <p className={`w-[75%] max-lg:w-auto max-sm:w-[100%] red-text text-nowrap ${banner.boxImage ? 'max-lg:text-right' : ''}`}>{banner.tagline}</p>
                     {/* a slide that opens one product shows what it costs today and its offer */}
                     {banner.price &&
-                        <p className='hero-price'>₹{exactRupees(Math.round(banner.price.price * (100 - banner.price.discount) / 100))}{banner.price.discount > 0 && <><span className='hero-price-was'>₹{exactRupees(banner.price.price)}</span><span className='hero-price-off'>{banner.price.discount}% off</span></>}</p>
+                        <p className={`hero-price ${banner.boxImage ? 'max-lg:justify-end' : ''}`}>₹{exactRupees(Math.round(banner.price.price * (100 - banner.price.discount) / 100))}{banner.price.discount > 0 && <><span className='hero-price-was'>₹{exactRupees(banner.price.price)}</span><span className='hero-price-off'>{banner.price.discount}% off</span></>}</p>
                     }
                     <Link to={banner.link || '/#product-listing'} className='btn-outline btn-pill text-nowrap'>Shop now</Link>
                 </div>

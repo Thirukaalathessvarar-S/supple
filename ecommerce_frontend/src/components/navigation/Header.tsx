@@ -125,7 +125,7 @@ export function Header(){
                     {/* the cart stays in the bar on phones , the rest of the icons are in the menu */}
                     <Link to='/cart' onClick={()=>{setOpen(false);setSearchOpen(false)}} title="Cart" className="header-cart-link">
                         <i className="fa-solid fa-cart-shopping text-[length:18px]"></i>{cartCount > 0 &&
-                        <span className="absolute top-[0px] right-[0px] py-[1px] px-[5px] rounded-full bg-[var(--primary)] text-[color:var(--ink)] text-[length:12px] font-bold">{cartCount}</span>}
+                        <span className="absolute top-[-2px] right-[-6px] h-[18px] min-w-[18px] px-[4px] rounded-full bg-[var(--primary)] text-[color:var(--ink)] text-[length:11px] leading-none font-bold flex items-center justify-center">{cartCount}</span>}
                     </Link>
 
                     <Button aos="fade-left" onClick={handleBar} title="Menu" icon={`fa-solid ${isOpen ? 'fa-xmark' : 'fa-bars'} text-[length:20px] text-[var(--primary)]`} variant="menu-toggle"></Button>

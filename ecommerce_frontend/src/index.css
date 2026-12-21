@@ -693,6 +693,7 @@ h3 {
     flex-wrap
     items-baseline
     gap-[8px]
+    max-sm:gap-y-[0px]
     font-bold
     text-[length:var(--price-size)]
     leading-[calc(var(--price-size)+4px)]
