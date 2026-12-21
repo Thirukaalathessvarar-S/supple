@@ -45,10 +45,11 @@ export const minOrdersTogether = 2;
 
 // the rating shown is the average of the approved reviews , so the stars match the reviews tab
 // a product with no approved review keeps its stored rating
+// rounded half up to one decimal like the reviews tab , $round would turn 4.25 into 4.2
 export const reviewRating = {
     $set: {
         rating: {
-            $cond: [{ $gt: [{ $size: '$reviews' }, 0] }, { $round: [{ $avg: '$reviews.rating' }, 1] }, '$rating'],
+            $cond: [{ $gt: [{ $size: '$reviews' }, 0] }, { $divide: [{ $floor: { $add: [{ $multiply: [{ $avg: '$reviews.rating' }, 10] }, 0.5] } }, 10] }, '$rating'],
         },
     },
 };

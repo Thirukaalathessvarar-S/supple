@@ -11,7 +11,7 @@ export function Breadcrumb({crumbs , variant = '' , isPlain} : BreadcrumbProps){
             {crumbs.map((crumb , index)=>(
                 <Fragment key={index}>
                     <p className={isPlain ? 'crumb-plain-separator' : 'crumb-separator'}>/</p>
-                    <Link to={crumb.to} className={isPlain ? (index===crumbs.length - 1 ? 'crumb-plain-current' : 'crumb-plain') : (index===crumbs.length - 1 ? 'crumb-current' : 'crumb capitalize')}>{crumb.label}</Link>
+                    <Link to={crumb.to} className={isPlain ? (index===crumbs.length - 1 ? 'crumb-plain-current truncate' : 'crumb-plain') : (index===crumbs.length - 1 ? 'crumb-current truncate' : 'crumb capitalize')}>{crumb.label}</Link>
                 </Fragment>
             ))}
         </div>

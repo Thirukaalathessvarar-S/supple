@@ -165,17 +165,42 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
 
     return(
         <div className="container flex flex-wrap gap-[30px] items-start">
-            {/* payment */}
-            <form data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} id="payment-form" onSubmit={(event)=>{event.preventDefault();handlePlaceOrder(event.currentTarget)}} className="flex-1 max-md:flex-none max-md:w-[100%]">
-                <h3 className="mb-[20px]">Payment</h3>
+            {/* payment , promo and points sit here beside the choice they change , not under the summary */}
+            <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="flex-1 max-md:flex-none max-md:w-[100%]">
+                <form id="payment-form" onSubmit={(event)=>{event.preventDefault();handlePlaceOrder(event.currentTarget)}}>
+                    <h3 className="mb-[20px]">Payment</h3>
 
-                <PaymentMethods useMethod={useMethod} onMethod={handleMethod} cardErrors={cardErrors} onCardChange={(field)=>setCardErrors(prev => ({ ...prev, [field]: '' }))} upiError={upiError} onUpiChange={()=>setUpiError('')} total={total} codLimit={codLimit}></PaymentMethods>
+                    <PaymentMethods useMethod={useMethod} onMethod={handleMethod} cardErrors={cardErrors} onCardChange={(field)=>setCardErrors(prev => ({ ...prev, [field]: '' }))} upiError={upiError} onUpiChange={()=>setUpiError('')} total={total} codLimit={codLimit}></PaymentMethods>
+                </form>
+
+                {/* promo code and points share a row on a wide column */}
+                <div className="promo-points-row">
+                    <PromoCode items={visibleItems} isBuyNow={isBuyNow} variant="promo-box-line"></PromoCode>
+
+                    {/* points , the server takes them when the order is placed */}
+                    {points.credited > 0 &&
+                        <div className="promo-box-line flex justify-between items-center gap-[12px] max-sm:gap-[8px] py-[12px] px-[16px] max-sm:px-[12px]">
+                            <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
+                                <p className="label">You have {points.credited} {points.credited===1 ? 'point' : 'points'}</p>
+                                <p className="text-muted-sm">{maxPoints > 0 ? `₹ ${RUPEES_PER_POINT} each` : 'Nothing left to pay with points'}</p>
+                                {pointsOff < maxPoints && <Button onClick={()=>setPointsChosen(maxPoints)} label="Use max" variant="label-link" className="self-start"></Button>}
+                            </div>
+                            {maxPoints > 0 &&
+                                <div className="shrink-0 flex items-center rounded-[10px] border-solid border-[1px] border-(color:--line) bg-(color:--surface)">
+                                    <Button onClick={()=>setPointsChosen(Math.max(0 , pointsOff - 1))} isDisabled={pointsOff <= 0} title="Use one less" label="-" variant="qty-btn-sm"></Button>
+                                    <span className="label min-w-[24px] text-center">{pointsOff}</span>
+                                    <Button onClick={()=>setPointsChosen(Math.min(maxPoints , pointsOff + 1))} isDisabled={pointsOff >= maxPoints} title="Use one more" label="+" variant="qty-btn-sm"></Button>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
 
                 <CheckoutBar total={total}>
                     <Button onClick={()=>setPage('shipping')} label="Back" variant="btn-outline"></Button>
                     <Button type="submit" form="payment-form" isDisabled={isLoading} label={useMethod==='cod' ? 'Place order' : `Pay ₹ ${wholeRupees(total)}`} className="disabled:opacity-40"></Button>
                 </CheckoutBar>
-            </form>
+            </div>
 
             {/* summary */}
             <div data-aos="fade-left" data-aos-once={true} data-aos-duration={1300} className="card w-[48%] max-md:w-[100%] p-[30px] max-sm:p-[20px]">
@@ -185,9 +210,9 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
                     {visibleItems.map((item)=>(
                         <div key={item.productId} className="flex items-center gap-[16px] max-sm:gap-[12px] bg-[var(--bg-soft)] py-[12px] px-[16px] max-sm:px-[12px] rounded-[16px]">
                             <img src={item.image} alt={item.title} className="block max-w-[40px] shrink-0"></img>
-                            <div className="flex-1 min-w-0 flex flex-col gap-[2px]">
-                                <p className="label">{item.title}</p>
-                                <p className="text-muted-sm">₹ {wholeRupees(item.price)} each</p>
+                            <div className="flex-1 overflow-hidden flex flex-col gap-[2px]">
+                                <p className="label truncate">{item.title}</p>
+                                <p className="text-muted-sm truncate">₹ {wholeRupees(item.price)} each</p>
                             </div>
                             {/* minus at 1 takes the product out of this order , it stays in the cart */}
                             <div className="shrink-0 flex items-center rounded-[10px] border-solid border-[1px] border-(color:--line) bg-(color:--surface)">
@@ -198,27 +223,6 @@ export function PaymentStep({setPage , address , delivery , isBuyNow , orderItem
                         </div>
                     ))}
                 </div>
-
-                {/* promo code */}
-                <PromoCode items={visibleItems} isBuyNow={isBuyNow} variant="promo-box-line mb-[24px]"></PromoCode>
-
-                {/* points , the server takes them when the order is placed */}
-                {points.credited > 0 &&
-                    <div className="promo-box-line flex justify-between items-center gap-[12px] max-sm:gap-[8px] mb-[24px] py-[12px] px-[16px] max-sm:px-[12px]">
-                        <div className="flex-1 flex flex-col gap-[2px] overflow-hidden">
-                            <p className="label">You have {points.credited} {points.credited===1 ? 'point' : 'points'}</p>
-                            <p className="text-muted-sm">{maxPoints > 0 ? `₹ ${RUPEES_PER_POINT} each , up to ${maxPoints}` : 'Nothing left to pay with points'}</p>
-                            {pointsOff < maxPoints && <Button onClick={()=>setPointsChosen(maxPoints)} label="Use max" variant="label-link" className="self-start"></Button>}
-                        </div>
-                        {maxPoints > 0 &&
-                            <div className="shrink-0 flex items-center rounded-[10px] border-solid border-[1px] border-(color:--line) bg-(color:--surface)">
-                                <Button onClick={()=>setPointsChosen(Math.max(0 , pointsOff - 1))} isDisabled={pointsOff <= 0} title="Use one less" label="-" variant="qty-btn-sm"></Button>
-                                <span className="label min-w-[24px] text-center">{pointsOff}</span>
-                                <Button onClick={()=>setPointsChosen(Math.min(maxPoints , pointsOff + 1))} isDisabled={pointsOff >= maxPoints} title="Use one more" label="+" variant="qty-btn-sm"></Button>
-                            </div>
-                        }
-                    </div>
-                }
 
                 <p className="text-muted-sm">Shipment method</p>
                 <p className="label mb-[16px]">{deliveryChoice.label}</p>

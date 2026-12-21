@@ -158,7 +158,7 @@ export function AdminProducts(){
                                             <p className="text-muted-sm truncate hidden max-sm:block">{product.stock} in stock</p>
                                         </div>
                                     </div>
-                                    <span className="w-[16%] max-md:hidden overflow-hidden"><span className="tag capitalize">{product.category?.name ?? '-'}</span></span>
+                                    <span className="w-[16%] max-md:hidden overflow-hidden"><span className="tag capitalize max-w-[100%]"><span className="truncate">{product.category?.name ?? '-'}</span></span></span>
                                     <span className="label w-[12%] max-md:w-[18%] max-sm:w-[22%]">₹{exactRupees(product.price)}</span>
                                     <span className="w-[14%] max-sm:hidden"><span className={`${stockBadge(product.stock)} whitespace-nowrap`}>{product.stock} , {stockLabel(product.stock).toLowerCase()}</span></span>
                                     {/* edit and delete stay on this row , so their clicks do not open the details */}

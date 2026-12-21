@@ -2504,6 +2504,30 @@ h3 {
     border-(color:--line);
 }
 
+/* promo code and points share a row where the column is wide , one above the other on tablets and narrow phones */
+.promo-points-row{
+    @apply
+    flex
+    gap-[16px]
+    mb-[24px];
+}
+
+.promo-points-row > *{
+    @apply
+    flex-1
+    overflow-hidden;
+}
+
+@media (min-width:768px) and (max-width:1119px) , (max-width:599px){
+    .promo-points-row{
+        flex-direction:column;
+    }
+
+    .promo-points-row > *{
+        flex:none;
+    }
+}
+
 .cart-coupon-title {
     @apply
     flex
