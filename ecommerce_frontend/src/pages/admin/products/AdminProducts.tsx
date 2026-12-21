@@ -11,6 +11,7 @@ import {AdminPageHeader} from '../../../components/admin/AdminPageHeader.tsx'
 import {Pagination} from '../../../components/common/Pagination.tsx'
 import {ProductModal} from './ProductModal.tsx'
 import {DeleteProductModal} from './DeleteProductModal.tsx'
+import {ImportProductsModal} from './ImportProductsModal.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {Input} from '../../../components/common/Input.tsx'
 import {wholeRupees , exactRupees} from '../../../utils/rupees.ts'
@@ -57,6 +58,7 @@ export function AdminProducts(){
     const [isOpen , setOpen] = useState<boolean>(false);
     const [useEdit , setEdit] = useState<AdminProduct | null>(null);
     const [useDelete , setDelete] = useState<AdminProduct | null>(null);
+    const [isImport , setImport] = useState<boolean>(false);
     const [useProduct , setProduct] = useState<string>('');
     const start = (currentPage - 1) * ADMIN_PRODUCT_PAGE_SIZE;
 
@@ -113,7 +115,7 @@ export function AdminProducts(){
 
     return(
         <>
-            <AdminPageHeader crumb="Products" title="Products" subtitle="Add, edit and remove products from your catalogue." action={<Button aos="fade-left" aosDuration={1300} onClick={handleAdd} icon="fa-solid fa-plus" label="Add product" className="gap-[8px]"></Button>}></AdminPageHeader>
+            <AdminPageHeader crumb="Products" title="Products" subtitle="Add, edit and remove products from your catalogue." action={<div data-aos="fade-left" data-aos-once={true} data-aos-duration={1300} className="flex flex-wrap gap-[12px]"><Button onClick={()=>setImport(true)} icon="fa-solid fa-file-csv" label="Import CSV" variant="btn-outline" className="gap-[8px]"></Button><Button onClick={handleAdd} icon="fa-solid fa-plus" label="Add product" className="gap-[8px]"></Button></div>}></AdminPageHeader>
 
             {error!=='' && <p className="red-text mb-[16px]">products could not load , try again later</p>}
 
@@ -224,6 +226,7 @@ export function AdminProducts(){
             </section>
 
             {isOpen && <ProductModal product={useEdit} onClose={handleClose} onSaved={loadProducts}></ProductModal>}
+            {isImport && <ImportProductsModal onClose={()=>setImport(false)} onImported={loadProducts}></ImportProductsModal>}
             {useDelete && <DeleteProductModal product={useDelete} onClose={()=>setDelete(null)} onDeleted={loadProducts}></DeleteProductModal>}
         </>
     )

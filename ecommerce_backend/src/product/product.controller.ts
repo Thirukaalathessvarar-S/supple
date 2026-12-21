@@ -16,6 +16,7 @@ import { skipSchema, pageLimitSchema } from '../common/schema/CheckPageQuery.js'
 import { AdminGuard } from '../common/guards/admin.guard.js';
 import { listAdminProductDto, listAdminProductSchema } from './dto/listAdminProduct.dto.js';
 import { slugSchema } from '../common/schema/checkSlug.js';
+import { importProductsDto, importProductsSchema } from './dto/importProducts.dto.js';
 
 @Controller('product')
 export class ProductController {
@@ -73,6 +74,13 @@ export class ProductController {
     @Get('/:id')
     getById(@Param('id' , {schema:idSchema}) id:string){
         return this.productService.findOne(id);
+    }
+
+    // POST /product/import { csv , dryRun } , dryRun true only checks the rows
+    @UseGuards(AdminGuard)
+    @Post('/import')
+    importProducts(@Body({schema:importProductsSchema}) dto: importProductsDto){
+        return this.productService.importProducts(dto);
     }
 
     @UseGuards(AdminGuard)

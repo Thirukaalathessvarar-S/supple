@@ -18,6 +18,10 @@ import { closestWord } from '../common/utils/closestWord.js';
 import { slugify, uniqueSlug } from '../common/utils/makeSlug.js';
 import { OnModuleInit } from '@nestjs/common';
 import { finalPrice } from '../common/utils/finalPrice.js';
+import { parseCsv } from '../common/utils/parseCsv.js';
+import { importProductsDto, ImportRowResult, maxImportRows, requiredImportColumns } from './dto/importProducts.dto.js';
+import { createProductSchema } from './dto/createProduct.dto.js';
+import { ValidationError } from 'yup';
 import { ShopperNotificationService } from '../shopper-notification/shopper-notification.service.js';
 
 // the shop only sees approved reviews , old reviews with no status count as approved
@@ -238,6 +242,162 @@ export class ProductService implements OnModuleInit {
             }
         }
         throw new ConflictException('Could not make a unique sku , try again');
+    }
+
+    // a csv file of new products : every row is checked like the add form , then the good rows go in with one insertMany
+    async importProducts(dto: importProductsDto){
+        const rows = parseCsv(dto.csv);
+        if(rows.length < 2){
+            throw new BadRequestException('The file has no product rows under the header');
+        }
+        const header = rows[0].map((name) => name.trim());
+        const missing = requiredImportColumns.filter((name) => !header.includes(name));
+        if(missing.length > 0){
+            throw new BadRequestException(`The header is missing ${missing.join(' , ')} , download the template to see the columns`);
+        }
+        const lines = rows.slice(1);
+        if(lines.length > maxImportRows){
+            throw new BadRequestException(`One file can add up to ${maxImportRows} products , split it into smaller files`);
+        }
+
+        const categories: { _id: mongoose.Types.ObjectId, name: string }[] = await this.categoryModel.find().select('name').lean();
+        const categoryByName = new Map(categories.map((category) => [category.name.toLowerCase(), category]));
+        const cellOf = (line: string[], name: string) => (line[header.indexOf(name)] ?? '').trim();
+        // a title already in the store is skipped , so a file imported twice adds nothing twice
+        const fileTitles = lines.map((line) => cellOf(line, 'title')).filter((title) => title !== '');
+        const existing: { title?: string }[] = await this.productModel.find({ title: { $in: fileTitles } }).collation(categoryNameCollation).select('title').lean();
+        const takenTitles = new Set(existing.map((product) => (product.title ?? '').toLowerCase()));
+        const seenTitles = new Set<string>();
+
+        const results: (ImportRowResult & { product?: createProductDto })[] = [];
+        for(const [index, line] of lines.entries()){
+            const cell = (name: string) => cellOf(line, name);
+            const list = (name: string) => cell(name).split('|').map((value) => value.trim()).filter((value) => value !== '');
+            const errors: string[] = [];
+            const badFields = new Set<string>();
+            // 1,999 and ₹1999 are read as 1999 , words are an error
+            const number = (name: string) => {
+                const raw = cell(name).replace(/[₹,\s]/g, '');
+                if(raw === ''){
+                    return undefined;
+                }
+                const value = Number(raw);
+                if(Number.isNaN(value)){
+                    errors.push(`${name} must be a number`);
+                    badFields.add(name);
+                    return undefined;
+                }
+                return value;
+            };
+
+            const title = cell('title');
+            const categoryName = cell('category');
+            const category = categoryByName.get(categoryName.toLowerCase());
+            if(!category){
+                errors.push(categoryName === '' ? 'category is required' : `category "${categoryName}" is not in the store`);
+                badFields.add('category');
+            }
+            if(title !== '' && takenTitles.has(title.toLowerCase())){
+                errors.push('a product with this title is already in the store');
+            }
+            else if(title !== '' && seenTitles.has(title.toLowerCase())){
+                errors.push('this title is on an earlier row');
+            }
+            seenTitles.add(title.toLowerCase());
+
+            const tags = list('tags');
+            const draft = {
+                category: category ? String(category._id) : '',
+                title,
+                brand: cell('brand') || undefined,
+                price: number('price'),
+                discount: number('discount'),
+                stock: number('stock'),
+                description: cell('description'),
+                images: list('images'),
+                tags: tags.length > 0 ? tags : undefined,
+                returnPolicy: cell('returnPolicy') || undefined,
+                warrantyInformation: cell('warrantyInformation') || undefined,
+                shippingInformation: cell('shippingInformation') || undefined
+            };
+            let product: createProductDto | undefined;
+            try{
+                product = await createProductSchema.validate(draft, { abortEarly: false }) as createProductDto;
+            }
+            catch(err){
+                if(!(err instanceof ValidationError)){
+                    throw err;
+                }
+                // one message per field , a field already named above is not named again
+                const fieldErrors = err.inner.length > 0 ? err.inner : [err];
+                fieldErrors.forEach((fieldError) => {
+                    const field = (fieldError.path ?? '').split(/[.[]/)[0];
+                    if(!badFields.has(field)){
+                        badFields.add(field);
+                        errors.push(fieldError.message);
+                    }
+                });
+            }
+            results.push({ row: index + 2, title, category: category?.name ?? categoryName, price: draft.price, discount: draft.discount, stock: draft.stock, image: draft.images[0] ?? '', errors, product: errors.length === 0 ? product : undefined });
+        }
+
+        const ready = results.filter((result) => result.product);
+        const rowsOut = () => results.map(({ product: _product, ...result }) => result);
+        if(dto.dryRun){
+            return{
+                success:true,
+                statusCode:200,
+                data:{ rows: rowsOut(), ready: ready.length, added: 0 },
+                message:`${ready.length} of ${results.length} rows are ready to add`
+            }
+        }
+        if(ready.length === 0){
+            throw new BadRequestException('No row is ready to add , fix the rows with errors and try again');
+        }
+
+        // skus and addresses are picked here for the whole file , so two rows never get the same one
+        const usedSkus = new Map<string, string[]>();
+        const usedSlugs = new Map<string, string[]>();
+        const docs = [];
+        for(const result of ready){
+            const product = result.product as createProductDto;
+            const prefix = skuPrefix(result.category, product.brand, product.title);
+            if(!usedSkus.has(prefix)){
+                usedSkus.set(prefix, await this.productModel.find({ sku: { $regex: `^${prefix}-[0-9]+$` } }).distinct('sku'));
+            }
+            const skus = usedSkus.get(prefix) as string[];
+            const sku = nextSku(prefix, skus);
+            skus.push(sku);
+            const base = slugify(product.title);
+            if(!usedSlugs.has(base)){
+                usedSlugs.set(base, await this.productModel.find({ slug: { $regex: `^${escapeRegex(base)}(-[0-9]+)?$` } }).distinct('slug'));
+            }
+            const slugs = usedSlugs.get(base) as string[];
+            const slug = uniqueSlug(base, slugs);
+            slugs.push(slug);
+            docs.push({ ...product, sku, slug });
+        }
+
+        let failed = new Set<number>();
+        try{
+            await this.productModel.insertMany(docs, { ordered: false });
+        }
+        catch(err){
+            // ordered false keeps adding after a clash , only the clashing rows are left out
+            const writeErrors = (err as { writeErrors?: { index: number }[] }).writeErrors;
+            if(!Array.isArray(writeErrors)){
+                throw err;
+            }
+            failed = new Set(writeErrors.map((writeError) => writeError.index));
+            failed.forEach((docIndex) => ready[docIndex].errors.push('not added , its sku or address was taken at the same moment , import it again'));
+        }
+        const added = ready.length - failed.size;
+        return{
+            success:true,
+            statusCode:201,
+            data:{ rows: rowsOut(), ready: ready.length, added },
+            message:`${added} products added`
+        }
     }
 
     async updateProduct(id: string, dto:updateProductDto){

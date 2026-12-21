@@ -1,5 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
-import {fetchAdminProductPage , saveProduct , removeProduct} from '../../asyncThunk/adminProductThunk.ts'
+import {fetchAdminProductPage , saveProduct , removeProduct , runProductImport} from '../../asyncThunk/adminProductThunk.ts'
 import type {AdminProductPageState} from '../../../interfaces/types.ts'
 
 // loading starts true , the page fetches on mount
@@ -15,7 +15,10 @@ const initialState: AdminProductPageState = {
     savingId:'',
     saveStatus:'idle',
     saveError:'',
-    removeStatus:'idle'
+    removeStatus:'idle',
+    importStatus:'idle',
+    importResult:null,
+    importError:''
 }
 
 const adminProductPageSlice = createSlice({
@@ -29,6 +32,12 @@ const adminProductPageSlice = createSlice({
         },
         resetRemoveStatus(state){
             state.removeStatus = 'idle';
+        },
+        // the import window starts empty each time it opens
+        resetImport(state){
+            state.importStatus = 'idle';
+            state.importResult = null;
+            state.importError = '';
         }
     },
     extraReducers:(builder)=>{
@@ -92,8 +101,20 @@ const adminProductPageSlice = createSlice({
                     state.removeStatus = 'failed';
                 }
             })
+            .addCase(runProductImport.pending , (state , action)=>{
+                state.importStatus = action.meta.arg.body.dryRun ? 'checking' : 'adding';
+                state.importError = '';
+            })
+            .addCase(runProductImport.fulfilled , (state , action)=>{
+                state.importStatus = action.meta.arg.body.dryRun ? 'checked' : 'added';
+                state.importResult = action.payload;
+            })
+            .addCase(runProductImport.rejected , (state , action)=>{
+                state.importStatus = 'failed';
+                state.importError = action.payload ?? 'please try again';
+            })
     },
 })
 
-export const {resetSaveStatus , resetRemoveStatus} = adminProductPageSlice.actions
+export const {resetSaveStatus , resetRemoveStatus , resetImport} = adminProductPageSlice.actions
 export default adminProductPageSlice.reducer
