@@ -11,8 +11,9 @@ import type {RootState , AppDispatch} from '../../store/store.ts'
 import {bannerSchema} from '../../validation/bannerSchema.ts'
 import {bannerImageProps} from '../../constants/heroBanner.ts'
 import {collectErrors} from '../../utils/collectErrors.ts'
-import type {BannerDraft , BannerModalProps , BannerErrors , BannerField , BannerImageSlot , BannerFiles , BannerPreviews , BannerImageKeys} from '../../interfaces/types.ts'
+import type {BannerDraft , BannerModalProps , BannerErrors , BannerField , BannerImageSlot , BannerFiles , BannerPreviews , BannerImageKeys , SaveBannerQuery} from '../../interfaces/types.ts'
 import {Button} from '../common/Button.tsx'
+import {ConfirmModal} from './ConfirmModal.tsx'
 import {Input} from '../common/Input.tsx'
 import {ImageField} from '../common/ImageField.tsx'
 import {DateInput} from '../common/DateInput.tsx'
@@ -59,6 +60,7 @@ export function BannerModal({banner , onClose} : BannerModalProps){
 
     const [useDraft , setDraft] = useState<BannerDraft>({line1:banner?.line1 ?? '' , line2:banner?.line2 ?? '' , line3:banner?.line3 ?? '' , line4:banner?.line4 ?? '' , eyebrow:banner?.eyebrow ?? '' , description:banner?.description ?? '' , tagline:banner?.tagline ?? ''});
     const [errors , setErrors] = useState<BannerErrors>({});
+    const [useSave , setSave] = useState<SaveBannerQuery | null>(null);
     const [files , setFiles] = useState<BannerFiles>({topImage:null , midImage:null , boxImage:null});
     const [previews , setPreviews] = useState<BannerPreviews>({topImage:banner?.topImage ?? '' , midImage:banner?.midImage ?? '' , boxImage:banner?.boxImage ?? ''});
     const [imageKeys , setImageKeys] = useState<BannerImageKeys>({topImage:0 , midImage:0 , boxImage:0});
@@ -168,7 +170,8 @@ export function BannerModal({banner , onClose} : BannerModalProps){
             // the body keeps the saved urls , the thunk uploads a newly picked file and uses its url instead
             // an empty box image clears it on the server
             const body = {line1:values.line1 , line2:values.line2 , line3:values.line3 , line4:values.line4 , eyebrow:values.eyebrow , description:values.description , tagline:values.tagline , topImage:banner?.topImage ?? '' , topImageAlt:values.topImageAlt , midImage:banner?.midImage ?? '' , midImageAlt:values.midImageAlt , boxImage:hasBox ? (banner?.boxImage ?? '') : '' , boxImageAlt:hasBox ? (values.boxImageAlt ?? '') : '' , link:values.link , isActive:isShown , startsAt:useStart , endsAt:useEnd};
-            dispatch(saveBanner({id:banner?._id ?? '' , body , files:{topImage:files.topImage , midImage:files.midImage , boxImage:hasBox ? files.boxImage : null} , token:auth.accessToken ?? ''}));
+            // the home page changes , so the admin confirms first
+            setSave({id:banner?._id ?? '' , body , files:{topImage:files.topImage , midImage:files.midImage , boxImage:hasBox ? files.boxImage : null} , token:auth.accessToken ?? ''});
         }
         catch(err){
             if(err instanceof yup.ValidationError){
@@ -258,6 +261,8 @@ export function BannerModal({banner , onClose} : BannerModalProps){
                     </div>
                 </form>
             </div>
+            {/* outside the form , a submit inside the modal would reach the form's submit too */}
+            {useSave && <ConfirmModal icon="fa-image" title={banner ? 'Save banner changes?' : 'Add banner?'} text={banner ? 'The banner will change to these details on the home page.' : 'The new banner will be added to the home page banners.'} label={banner ? 'Save' : 'Add'} action={()=>dispatch(saveBanner(useSave))} onClose={()=>setSave(null)}></ConfirmModal>}
         </>
     )
 }

@@ -11,7 +11,7 @@ import {Stars} from '../common/Stars.tsx'
 import {exactRupees} from '../../utils/rupees.ts'
 import {productPath} from '../../utils/productPath.ts'
 
-export function SpecialProductCard({_id , slug , title , price , category , rating , images , discount , stock , reviews , aos , isRating = true , isWishlist = false} : SpecialProductCardProps){
+export function SpecialProductCard({_id , slug , title , price , rating , images , discount , stock , reviews , aos , isRating = true , isWishlist = false} : SpecialProductCardProps){
     const cart = useSelector((state:RootState)=>state.cart.items);
     // a product saved without a discount has none , so it counts as 0
     const discountPercent = discount ?? 0;
@@ -48,24 +48,23 @@ export function SpecialProductCard({_id , slug , title , price , category , rati
                     {/* a saved product that is gone shows its price greyed , with no discount to tempt */}
                     <p className={isWishlist && isSoldOut ? 'card-price card-price-sold-out' : 'card-price'}>₹{exactRupees(actualPrice)}</p>
                     {discountPercent > 0 && !(isWishlist && isSoldOut) &&
-                        <p className="price-was">₹{exactRupees(price)} <span className="ms-[5px] inline-block text-[var(--tertiary)] text-[length:var(--price-off-size)] leading-[calc(var(--price-off-size)+4px)] font-bold font-satoshi">({Math.round(discountPercent)}% off)</span></p>
+                        <p className="card-price-was">₹{exactRupees(price)} <span className="ms-[5px] inline-block text-[var(--tertiary)] text-[length:var(--card-price-off-size)] leading-[calc(var(--card-price-off-size)+4px)] font-bold font-satoshi">({Math.round(discountPercent)}% off)</span></p>
                     }
-                    {isWishlist && isSoldOut && category && <Link to={`/special/${encodeURIComponent(category.name.toLowerCase())}`} className="panel-link ml-auto">See similar</Link>}
                 </div>
                 {isRating && <div className="flex items-center gap-[6px]"><Stars rating={rating}></Stars><span className="text-muted-sm" title="Reviews">({reviews?.length ?? 0})</span></div>}
             </div>
 
             {/* the heart on the left , the cart action on the right , narrow cards show the short label */}
-            <div className="product-card-foot">
+            <div className={isWishlist ? 'product-card-foot product-card-foot-stack' : 'product-card-foot'}>
                 <WishlistButton productId={_id} label={isWishlist ? 'Remove' : undefined} variant={isWishlist ? 'wishlist-btn wishlist-btn-label' : 'wishlist-btn'}></WishlistButton>
                 {isWishlist && isSoldOut ?
-                    <NotifyMeButton productId={_id} variant="btn-outline" className="product-card-btn whitespace-nowrap"></NotifyMeButton>
+                    <NotifyMeButton productId={_id} variant="btn-outline" isCard={true} className="product-card-btn whitespace-nowrap"></NotifyMeButton>
 
                     : isWishlist ?
-                    (buttonState ? <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap">Go to Cart</Link> : <Button onClick={handleLink} icon="fa-solid fa-cart-shopping" title="Add to Cart" label="Add to Cart" className="product-card-btn gap-[6px] whitespace-nowrap"></Button>)
+                    (buttonState ? <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap">Go to Cart</Link> : <Button onClick={handleLink} icon="fa-solid fa-cart-shopping" title="Add to Cart" className="product-card-btn gap-[6px] whitespace-nowrap"><span className="max-[460px]:hidden">Add to Cart</span><span className="hidden max-[460px]:inline">Add</span></Button>)
 
                     : isSoldOut ?
-                    <NotifyMeButton productId={_id} variant="btn-outline" className="product-card-btn whitespace-nowrap"></NotifyMeButton>
+                    <NotifyMeButton productId={_id} variant="btn-outline" isCard={true} className="product-card-btn whitespace-nowrap"></NotifyMeButton>
 
                     : buttonState ?
                     <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap"><span className="max-lg:hidden">Go to Cart</span><span className="hidden max-lg:inline">Cart</span></Link>

@@ -26,9 +26,9 @@ export function Showcase(){
                         {/* each tile opens the page the admin picked */}
                         <Link data-aos="fade-right" data-aos-once={true} data-aos-offset={200} data-aos-duration={1300} to={showcase.link1 || '/#product-listing'} className="flex items-end justify-start bg-[var(--bg-soft)] cursor-pointer transition-opacity hover:opacity-90">
                             <div className="shrink-0">
-                                <img src={showcase.image1} alt={showcase.imageAlt1} className="w-[240px] max-md:w-[180px]"></img>
+                                <img src={showcase.image1} alt={showcase.imageAlt1} className="w-[240px] max-md:w-[180px] showcase-main-img"></img>
                             </div>
-                            <div className="pt-[10px] pr-[10px] pb-[10px] pl-[0px] self-center">
+                            <div className="pt-[10px] pr-[10px] pb-[10px] pl-[0px] self-center wrap-anywhere">
                                 <p className="showcase-title">{showcase.title1}</p>
                                 <p className="showcase-text">{showcase.description1}</p>
                                 <ShowcasePrice tile={showcase.prices?.link1}></ShowcasePrice>

@@ -2,6 +2,7 @@ import {Link , useLocation} from 'react-router'
 import {useState , useEffect} from 'react'
 import {useSelector , useDispatch} from 'react-redux'
 import type {RootState , AppDispatch} from '../../store/store'
+import lock from '../../assets/vector/lock.svg'
 import {Logo} from '../common/Logo.tsx'
 import {SearchBar} from '../common/SearchBar.tsx'
 import {fetchCart} from '../../store/asyncThunk/cartThunk.ts'
@@ -85,7 +86,7 @@ export function Header(){
                 {isCheckout &&
                     <div className="container flex gap-[20px] justify-between items-center">
                         <Logo isAdmin={false}></Logo>
-                        <p className="checkout-secure"><i className="fa-solid fa-lock"></i>Secure checkout</p>
+                        <p className="checkout-secure"><img src={lock} alt="Lock" className="block w-[18px]"></img>Secure checkout</p>
                     </div>
                 }
 

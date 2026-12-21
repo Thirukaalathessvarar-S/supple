@@ -20,6 +20,8 @@
   --h3-size: 18px;
   --eyebrow-size: 12px;
   --product-card-price-size: var(--price-size);
+  --card-price-was-size: var(--price-was-size);
+  --card-price-off-size: var(--price-off-size);
   --product-card-btn-px: var(--btn-px);
   --text-muted-sm-size: 14px;
   --card-title-size: 16px;
@@ -943,6 +945,16 @@ h3 {
     text-[length:var(--price-was-size)] 
     leading-[calc(var(--price-was-size)+4px)] 
     text-[color:var(--muted)] 
+    line-through;
+}
+
+/* the old price and its offer on a wishlist or special card , one row whatever the card width */
+.card-price-was {
+    @apply
+    whitespace-nowrap
+    text-[length:var(--card-price-was-size)]
+    leading-[calc(var(--card-price-was-size)+4px)]
+    text-[color:var(--muted)]
     line-through;
 }
 
@@ -3227,6 +3239,14 @@ h3 {
     max-sm:px-[10px];
 }
 
+/* very narrow phones: the points link needs the whole card width , so the icon sits above the text */
+@media (max-width:374px){
+    .stat-card{
+        flex-direction:column;
+        align-items:flex-start;
+    }
+}
+
 /* the round icon above a dashboard count */
 .stat-icon{
     @apply
@@ -3661,6 +3681,7 @@ h3 {
     flex
     flex-col
     gap-[14px]
+    max-sm:gap-[8px]
     w-[31%]
     max-lg:w-[47%]
     max-md:w-[47%]
@@ -4034,12 +4055,20 @@ h3 {
     max-xl:gap-[6px]
     mt-auto
     pt-[12px]
+    max-sm:pt-[6px]
     mx-[8px]
     max-sm:mx-[4px]
     border-solid
     border-0
     border-t-[1px]
     border-(color:--line);
+}
+
+/* a wishlist card , the heart above and the button below on every card , so a short and a long button never lay out differently */
+.product-card-foot-stack{
+    @apply
+    flex-col
+    items-start;
 }
 
 .trending-card{
@@ -4385,6 +4414,8 @@ h3 {
         --trending-title-open-size: 24px;
         --trending-btn-mt: 16px;
         --detail-tab-size: 13px;
+        --card-price-was-size: 12px;
+        --card-price-off-size: 11px;
     }
 }
 
@@ -4394,6 +4425,10 @@ h3 {
         --category-label-size: 11px;
         /* two cards a row , the heart and the cart button stay on one line */
         --product-card-btn-px: 8px;
+    }
+    /* the first showcase tile , the picture leaves room for a title such as Playstation */
+    .showcase-main-img{
+        width:140px;
     }
     /* the admin orders row , the status select needs 131px to show In Progress on one line */
     .admin-order-total{

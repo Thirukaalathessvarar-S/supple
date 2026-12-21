@@ -46,10 +46,7 @@ export function Footer(){
     const groups: FooterGroup[] = [{title:'Shop' , links:shopLinks} , ...footerGroups].filter((group)=>group.links.length > 0);
     const hasContact = contactPhone!=='' || contactEmail!=='' || contactAddress!=='';
 
-    // checkout keeps the shopper on the way to paying , so no footer links there
-    if(pathname==='/checkout'){
-        return null;
-    }
+    const isCheckout = pathname==='/checkout';
 
     return(
         <>
@@ -100,6 +97,9 @@ export function Footer(){
                     ))}
                 </div>
             </div>
+
+            {/* the checkout bar is pinned to the bottom on tablets and phones , this keeps the strip clear of it */}
+            {isCheckout && <div className="hidden max-lg:block pb-[72px]"></div>}
         </section>
         </>
 

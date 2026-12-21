@@ -105,13 +105,8 @@ export function PromoForm({promo , onCancel} : PromoFormProps){
                 isActive:form.has('isActive'),
                 description:values.description ?? ''
             };
-            // a new code asks first , an edit saves right away
-            if(promo){
-                dispatch(savePromo({id:promo._id , body , token:auth.accessToken ?? ''}));
-            }
-            else{
-                setNewBody(body);
-            }
+            // a new code and an edit both ask first
+            setNewBody(body);
         }
         catch(err){
             if (err instanceof yup.ValidationError) {
@@ -202,7 +197,7 @@ export function PromoForm({promo , onCancel} : PromoFormProps){
             </form>
 
             {/* outside the form , a submit inside the modal would reach the form's submit too */}
-            {useNewBody && <ConfirmModal icon="fa-ticket" title="Create promo code?" text={`${useNewBody.code} (${useNewBody.type==='percent' ? `${useNewBody.value}%` : `₹${useNewBody.value}`} off) will be added to your promo codes.`} label="Create" action={()=>dispatch(savePromo({id:'' , body:useNewBody , token:auth.accessToken ?? ''}))} onClose={()=>setNewBody(null)}></ConfirmModal>}
+            {useNewBody && <ConfirmModal icon="fa-ticket" title={promo ? 'Save promo code changes?' : 'Create promo code?'} text={promo ? `${useNewBody.code} will change to these details.` : `${useNewBody.code} (${useNewBody.type==='percent' ? `${useNewBody.value}%` : `₹${useNewBody.value}`} off) will be added to your promo codes.`} label={promo ? 'Save' : 'Create'} action={()=>dispatch(savePromo({id:promo?._id ?? '' , body:useNewBody , token:auth.accessToken ?? ''}))} onClose={()=>setNewBody(null)}></ConfirmModal>}
         </>
     )
 }

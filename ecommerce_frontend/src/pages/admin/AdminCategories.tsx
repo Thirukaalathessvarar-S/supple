@@ -9,7 +9,7 @@ import {ConfirmModal} from '../../components/modal/ConfirmModal.tsx'
 import {categorySchema} from '../../validation/categorySchema.ts'
 import {collectErrors} from '../../utils/collectErrors.ts'
 import type {RootState , AppDispatch} from '../../store/store.ts'
-import type {Category , CategoryErrors} from '../../interfaces/types.ts'
+import type {Category , CategoryBody , CategoryErrors} from '../../interfaces/types.ts'
 import {isPngOrJpeg , isSmallImage , imageTypes} from '../../utils/imageFile.ts'
 import {AdminPageHeader} from '../../components/admin/AdminPageHeader.tsx'
 import useFilePreview from '../../hooks/UseFilePreview.ts'
@@ -35,6 +35,7 @@ export function AdminCategories(){
     const formRef = useRef<HTMLFormElement | null>(null);
     const [useEdit , setEdit] = useState<Category | null>(null);
     const [useDelete , setDelete] = useState<Category | null>(null);
+    const [useNewBody , setNewBody] = useState<CategoryBody | null>(null);
     // a picked file shows from its blob url , otherwise the saved image of the category being edited
     const image = useFilePreview();
     const cover = useFilePreview();
@@ -159,7 +160,8 @@ export function AdminCategories(){
 
             // only newly picked files are uploaded , an edit without one keeps the current image
             const body = {name:values.name , image:useEdit?.image ?? '' , coverImage:useEdit?.coverImage ?? '' , description:values.description ?? ''};
-            dispatch(saveCategory({id:useEdit?._id ?? '' , body , imageFile:useFile , coverFile:useCoverFile , token:auth.accessToken ?? ''}));
+            // a new category and an edit both ask first
+            setNewBody(body);
         }
         catch(err){
             if (err instanceof yup.ValidationError) {
@@ -250,6 +252,8 @@ export function AdminCategories(){
             {useView &&
                 <CategoryView category={useView} products={products.filter((product)=>product.category?._id===useView._id)} loading={productsLoading && products.length===0} error={productsError} onClose={()=>setView(null)} onEdit={handleViewEdit}></CategoryView>
             }
+            {/* outside the form , a submit inside the modal would reach the form's submit too */}
+            {useNewBody && <ConfirmModal icon="fa-layer-group" title={useEdit ? 'Save category changes?' : 'Create category?'} text={useEdit ? `${useNewBody.name} will change to these details.` : `${useNewBody.name} will be added to the shop categories.`} label={useEdit ? 'Save' : 'Create'} action={()=>dispatch(saveCategory({id:useEdit?._id ?? '' , body:useNewBody , imageFile:useFile , coverFile:useCoverFile , token:auth.accessToken ?? ''}))} onClose={()=>setNewBody(null)}></ConfirmModal>}
             {useDelete && <ConfirmModal icon="fa-trash" title="Delete category?" text={`${useDelete.name} will be removed. This cannot be undone.`} label="Delete" variant="btn-danger" action={()=>handleRemove(useDelete)} onClose={()=>setDelete(null)}></ConfirmModal>}
         </>
     )

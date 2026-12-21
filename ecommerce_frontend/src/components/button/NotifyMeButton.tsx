@@ -8,7 +8,7 @@ import {Button} from '../common/Button.tsx'
 import {LOGIN_REQUIRED_MESSAGE} from '../../constants/messages.ts'
 
 // shown instead of add to cart on an out of stock product , a second tap cancels the alert
-export function NotifyMeButton({productId , variant = 'btn' , className = ''} : NotifyMeButtonProps){
+export function NotifyMeButton({productId , variant = 'btn' , className = '' , isCard = false} : NotifyMeButtonProps){
     const dispatch = useDispatch<AppDispatch>();
     const navigate = useNavigate();
     const {pathname , search} = useLocation();
@@ -28,7 +28,7 @@ export function NotifyMeButton({productId , variant = 'btn' , className = ''} : 
 
     return(
         <>
-            <Button onClick={handleNotify} isDisabled={savingId===productId} title={isWaiting ? 'Tap to stop the alert' : 'Tell me when it is back'} icon={`${isWaiting ? 'fa-solid fa-bell' : 'fa-regular fa-bell'}`} label={isWaiting ? "We'll notify you" : 'Notify me'} variant={variant} className={`gap-[6px] ${className}`}></Button>
+            <Button onClick={handleNotify} isDisabled={savingId===productId} title={isWaiting ? 'Tap to stop the alert' : 'Tell me when it is back'} icon={`${isWaiting ? 'fa-solid fa-bell' : 'fa-regular fa-bell'}`} label={isCard ? undefined : isWaiting ? "We'll notify you" : 'Notify me'} variant={variant} className={`gap-[6px] ${className}`}>{isCard && <><span className="max-[460px]:hidden">{isWaiting ? "We'll notify you" : 'Notify me'}</span><span className="hidden max-[460px]:inline">{isWaiting ? 'Notified' : 'Notify'}</span></>}</Button>
         </>
     )
 }

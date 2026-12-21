@@ -9,7 +9,7 @@ import {resetSaveStatus} from '../../../store/slice/adminProductPage/adminProduc
 import {fetchProductDetails} from '../../../store/asyncThunk/productThunk.ts'
 import {fetchCategories} from '../../../store/asyncThunk/categoryThunk.ts'
 import type {RootState , AppDispatch} from '../../../store/store.ts'
-import type {ProductBody , ProductModalProps , ProductErrors , ProductField} from '../../../interfaces/types.ts'
+import type {ProductBody , ProductModalProps , ProductErrors , ProductField , SaveProductQuery} from '../../../interfaces/types.ts'
 import {imageError , imageTypes} from '../../../utils/imageFile.ts'
 import {productSchema} from '../../../validation/productSchema.ts'
 import {splitTags} from '../../../utils/splitTags.ts'
@@ -18,6 +18,7 @@ import {Input} from '../../../components/common/Input.tsx'
 import {Button} from '../../../components/common/Button.tsx'
 import {Select} from '../../../components/common/Select.tsx'
 import {SearchSelect} from '../../../components/common/SearchSelect.tsx'
+import {ConfirmModal} from '../../../components/modal/ConfirmModal.tsx'
 import {defaultReturnPolicy , defaultWarranty , defaultShipping , returnPolicyOptions , warrantyOptions , shippingOptions} from '../../../constants/productPolicies.ts'
 
 // the server takes width , height and depth together , so one or two alone is not enough
@@ -48,6 +49,7 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
     const {saving:isSaving , saveStatus} = useSelector((state:RootState)=>state.adminProductPage);
     const productDetail = useSelector((state:RootState)=>state.productDetail);
     const [errors , setErrors] = useState<ProductErrors>({});
+    const [useSave , setSave] = useState<SaveProductQuery | null>(null);
     const [keptImages , setKeptImages] = useState<string[]>([]);
     const {files:newImages , addFiles , removeFile} = useFilePreview();
     // the edit form waits for its own request , the slice may still hold another product
@@ -167,7 +169,8 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
             }
             // only the new images are uploaded , saved images keep their urls
             const files = newImages.map((image)=>image.file);
-            dispatch(saveProduct({id:product?._id ?? '' , body , files , token:auth.accessToken ?? ''}));
+            // the shop changes , so the admin confirms first
+            setSave({id:product?._id ?? '' , body , files , token:auth.accessToken ?? ''});
         }
         catch(err){
             if (err instanceof yup.ValidationError) {
@@ -301,6 +304,8 @@ export function ProductModal({product , onClose , onSaved} : ProductModalProps){
                     </form>
                 }
             </div>
+            {/* outside the form , a submit inside the modal would reach the form's submit too */}
+            {useSave && <ConfirmModal icon="fa-box" title={product ? 'Save product changes?' : 'Add product?'} text={product ? `${useSave.body.title} will change to these details in the shop.` : `${useSave.body.title} will be added to the shop.`} label={product ? 'Save' : 'Add'} action={()=>dispatch(saveProduct(useSave))} onClose={()=>setSave(null)}></ConfirmModal>}
         </>
     )
 }

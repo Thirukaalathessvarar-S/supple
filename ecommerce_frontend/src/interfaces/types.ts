@@ -1125,6 +1125,7 @@ export type NotifyMeButtonProps = {
     productId:string;
     variant?:string;
     className?:string;
+    isCard?:boolean;                     // a product card is narrow on phones , so the label turns short there
 }
 
 export type ProductBody = {

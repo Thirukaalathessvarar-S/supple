@@ -56,7 +56,7 @@ export function ProductCard({_id , slug , title , price , rating , images , disc
             <div className="product-card-foot">
                 <WishlistButton productId={_id}></WishlistButton>
                 {isSoldOut ?
-                    <NotifyMeButton productId={_id} variant="btn-outline" className="product-card-btn whitespace-nowrap"></NotifyMeButton>
+                    <NotifyMeButton productId={_id} variant="btn-outline" isCard={true} className="product-card-btn whitespace-nowrap"></NotifyMeButton>
 
                     : buttonState ?
                     <Link to="/cart" className="btn-outline product-card-btn whitespace-nowrap"><span className="max-lg:hidden">Go to Cart</span><span className="hidden max-lg:inline">Cart</span></Link>
