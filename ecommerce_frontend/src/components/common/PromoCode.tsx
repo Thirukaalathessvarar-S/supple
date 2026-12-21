@@ -80,7 +80,7 @@ export function PromoCode({items , isBuyNow = false , variant = ''} : PromoCodeP
                         <div className="flex-1">
                             <Input id="promo-code" variant="input-coupon" value={promoInput} maxLength={20} placeholder="Enter promo code" autoComplete="off" onChange={(field)=>{setPromoInput(field.value.toUpperCase());setPromoRequired('');dispatch(clearPromoError())}}></Input>
                         </div>
-                        <Button onClick={handleApplyPromo} isDisabled={isChecking} title={isChecking ? 'Checking...' : 'Apply'} icon={isChecking ? 'fa-solid fa-spinner fa-spin' : 'bi bi-check-lg'} variant="coupon-btn" className="shrink-0"></Button>
+                        <Button onClick={handleApplyPromo} isDisabled={isChecking} label={isChecking ? 'Checking' : 'Check'} icon={isChecking ? 'fa-solid fa-spinner fa-spin' : undefined} variant="coupon-btn" className="shrink-0"></Button>
                     </div>
                     {promoError!=='' && <p className="red-text mt-[4px]">{promoError}</p>}
                 </div>
