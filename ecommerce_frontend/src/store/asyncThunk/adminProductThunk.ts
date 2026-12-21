@@ -1,9 +1,9 @@
 import {createAsyncThunk} from '@reduxjs/toolkit'
 import toast from 'react-hot-toast'
-import {getAdminProducts , getAdminProductPage , postProduct , updateProduct , deleteProduct , uploadImage} from '../../helpers/backend_helper.ts'
+import {getAdminProducts , getAdminProductPage , postProduct , updateProduct , deleteProduct , uploadImage , importProducts} from '../../helpers/backend_helper.ts'
 import {ADMIN_PRODUCT_PAGE_SIZE} from '../../constants/adminProducts.ts'
 import {errorMessage} from '../../utils/errorMessage.ts'
-import type {AdminProduct , AdminProductQuery , AdminProductPage , SaveProductQuery , ItemQuery} from '../../interfaces/types.ts'
+import type {AdminProduct , AdminProductQuery , AdminProductPage , SaveProductQuery , ItemQuery , ImportProductsQuery , ImportProductsResult} from '../../interfaces/types.ts'
 
 export const fetchAdminProducts = createAsyncThunk<AdminProduct[] , void , {rejectValue:string}>('adminProduct/fetchAdminProducts' , async (_ , {rejectWithValue})=>{
     try{
@@ -60,5 +60,19 @@ export const removeProduct = createAsyncThunk<void , ItemQuery , {rejectValue:st
     catch{
         toast.error('could not delete , your admin sign in may have expired');
         return rejectWithValue('could not delete , your admin sign in may have expired');
+    }
+})
+
+// a csv of new products , dryRun only checks the rows so the admin sees them before anything is added
+export const runProductImport = createAsyncThunk<ImportProductsResult , ImportProductsQuery , {rejectValue:string}>('adminProductPage/runProductImport' , async (query , {rejectWithValue})=>{
+    try{
+        const data = await importProducts(query.body , query.token);
+        if(!query.body.dryRun){
+            toast.success(data.message ?? 'products added');
+        }
+        return data.data;
+    }
+    catch(err){
+        return rejectWithValue(errorMessage(err , 'could not read the file , your admin sign in may have expired'));
     }
 })

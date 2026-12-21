@@ -998,6 +998,49 @@ export type AdminProductPageState = {
     saveStatus:SaveStatus;               // the form reacts when it turns 'saved'
     saveError:string;
     removeStatus:SaveStatus;             // the page reacts when a delete turns 'saved'
+    importStatus:ImportStatus;           // checking the file , adding its rows , or done
+    importResult:ImportProductsResult | null;      // the server's answer for the chosen file
+    importError:string;
+}
+
+export type ImportStatus = 'idle' | 'checking' | 'checked' | 'adding' | 'added' | 'failed'
+
+// one row of an imported csv , as the server checked it , row 2 is the first product under the header
+export type ImportRowResult = {
+    row:number;
+    title:string;
+    category:string;
+    price?:number;
+    discount?:number;
+    stock?:number;
+    image:string;                        // the first image link , shown as a small preview
+    errors:string[];                     // empty when the row is ready to add
+}
+
+export type ImportProductsResult = {
+    rows:ImportRowResult[];
+    ready:number;                        // rows with no errors
+    added:number;                        // 0 on a check , the new products after an import
+}
+
+export type ImportProductsResponse = {
+    data:ImportProductsResult;
+    message?:string;
+}
+
+export type ImportProductsBody = {
+    csv:string;
+    dryRun:boolean;                      // true only checks the rows , nothing is added
+}
+
+export type ImportProductsQuery = {
+    body:ImportProductsBody;
+    token:string;
+}
+
+export type ImportProductsModalProps = {
+    onClose:()=>void;
+    onImported:()=>void;                 // the page loads its list again
 }
 
 export type StatCardProps = {

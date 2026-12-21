@@ -2100,6 +2100,43 @@ h3 {
     last:border-[0px];
 }
 
+.modal-foot{
+    @apply
+    flex
+    flex-wrap
+    justify-end
+    gap-[12px]
+    py-[20px]
+    px-[24px]
+    max-sm:px-[16px]
+    border-solid
+    border-[1px_0px_0px_0px]
+    border-[var(--line)];
+}
+
+.import-row{
+    @apply
+    flex
+    items-start
+    gap-[12px]
+    py-[12px]
+    px-[16px]
+    border-solid
+    border-[0px_0px_1px_0px]
+    border-[var(--line)]
+    last:border-[0px];
+}
+
+.import-thumb{
+    @apply
+    w-[48px]
+    h-[48px]
+    shrink-0
+    object-cover
+    rounded-[10px]
+    bg-[var(--tint)];
+}
+
 .primary-color{
     @apply
     text-[var(--primary)];
