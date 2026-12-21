@@ -133,8 +133,8 @@ export function AdminOrders(){
                         <span className="flex-1 min-w-0">Order</span>
                         <span className="w-[24%] max-md:hidden">Customer</span>
                         <span className="w-[14%] max-sm:hidden">Date</span>
-                        <span className="w-[14%] max-sm:w-[24%]">Total</span>
-                        <span className="w-[20%] max-md:w-[26%] max-sm:w-[34%] text-right">Status</span>
+                        <span className="w-[14%] max-sm:w-[20%] admin-order-total">Total</span>
+                        <span className="w-[20%] max-md:w-[26%] max-sm:w-[42%] admin-order-status text-right">Status</span>
                     </div>
 
                     {loading && orders.length===0 && <p className="text-muted-sm py-[20px] px-[24px]">Loading orders</p>}
@@ -160,10 +160,10 @@ export function AdminOrders(){
                                         <p className="text-muted-sm truncate">{order.user?.email ?? '-'}</p>
                                     </div>
                                     <span className="text-muted-sm w-[14%] max-sm:hidden">{new Date(order.createdAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</span>
-                                    <span className="label w-[14%] max-sm:w-[24%]">₹ {wholeRupees(order.total)}</span>
+                                    <span className="label w-[14%] max-sm:w-[20%] admin-order-total">₹ {wholeRupees(order.total)}</span>
                                     {/* the status select stays on this row , so its clicks do not open the details */}
-                                    <div onClick={(event)=>event.stopPropagation()} className="w-[20%] max-md:w-[26%] max-sm:w-[34%]">
-                                        <Select name="status" id={`status-${order._id}`} value={order.status} onChange={(value)=>handleStatus(order , value as OrderStatus)} isDisabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="disabled:opacity-40" options={statusChoices.filter((option)=>canMove(order.status , option.value as OrderStatus))}></Select>
+                                    <div onClick={(event)=>event.stopPropagation()} className="w-[20%] max-md:w-[26%] max-sm:w-[42%] admin-order-status">
+                                        <Select name="status" id={`status-${order._id}`} value={order.status} onChange={(value)=>handleStatus(order , value as OrderStatus)} isDisabled={savingId===order._id || order.status==='cancelled' || order.status==='delivered'} title="Order status" className="whitespace-nowrap disabled:opacity-40" options={statusChoices.filter((option)=>canMove(order.status , option.value as OrderStatus))}></Select>
                                     </div>
                                 </div>
 

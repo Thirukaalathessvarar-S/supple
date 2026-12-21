@@ -4349,5 +4349,12 @@ h3 {
         /* two cards a row , the heart and the cart button stay on one line */
         --product-card-btn-px: 8px;
     }
+    /* the admin orders row , the status select needs 131px to show In Progress on one line */
+    .admin-order-total{
+        width:18%;
+    }
+    .admin-order-status{
+        width:48%;
+    }
 }
 

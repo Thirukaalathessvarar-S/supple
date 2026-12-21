@@ -23,7 +23,7 @@ import { Mailer } from '@nestjs/mail';
 import { orderEmail, OrderEmailKind } from '../mail/OrderEmail.js';
 import { orderNumber, orderUpdateText, openOrderStatuses, firstOrderNumber } from '../common/utils/orderNumber.js';
 import { Counter } from './schema/counter.schema.js';
-import { OrderLock, orderLockSeconds } from './schema/orderLock.schema.js';
+import { OrderLock } from './schema/orderLock.schema.js';
 import { cancelReasonText } from '../common/utils/cancelReasons.js';
 import { updateOrderStatusDto } from './dto/updateOrderStatus.dto.js';
 
@@ -140,7 +140,7 @@ export class OrderService implements OnModuleInit {
         await this.pincodeService.check(dto.address.pincode, dto.address.state);
         const built = await this.buildLines(dto, currentUser.userId);
 
-        // the same items from the same shopper a few minutes ago is a double tap , not a second order
+        // a double tap sends the same order twice at once , so the lock holds only while one is being placed
         // the lock is one insert with a unique key , so of two taps at once only one gets through
         const key = lockKey(currentUser.userId, built.items);
         try {
@@ -150,18 +150,15 @@ export class OrderService implements OnModuleInit {
             if (err?.code !== 11000) {
                 throw err;
             }
-            const recent = await this.orderModel.find({ user: currentUser.userId, status: { $ne: 'cancelled' }, createdAt: { $gte: new Date(Date.now() - orderLockSeconds * 1000) } }).sort({ createdAt: -1 }).select('items orderNumber').lean();
-            const twin = recent.find((order: any) => lockKey(currentUser.userId, order.items) === key);
-            throw new ConflictException(twin ? `You placed this same order a few minutes ago (#${orderNumber(twin._id, twin.orderNumber)}). Check your orders before ordering again.` : 'This order is already being placed. Check your orders in a moment.');
+            throw new ConflictException('This order is already being placed. Check your orders in a moment.');
         }
 
-        // any failure frees the lock , so the shopper can try again straight away
+        // the lock is freed when the order is done or failed , so the shopper can order the same items again straight away
         try {
             return await this.placeLocked(dto, currentUser, built);
         }
-        catch (err) {
+        finally {
             await this.orderLockModel.deleteOne({ key }).catch(() => {});
-            throw err;
         }
     }
 

@@ -16,6 +16,7 @@ import {Button} from '../../../components/common/Button.tsx'
 import {Input} from '../../../components/common/Input.tsx'
 import {wholeRupees , exactRupees} from '../../../utils/rupees.ts'
 import {Select} from '../../../components/common/Select.tsx'
+import {ProductThumb} from '../../../components/common/ProductThumb.tsx'
 
 function stockBadge(stock:number){
     if(stock===0){
@@ -151,7 +152,7 @@ export function AdminProducts(){
                             <div key={product._id} className="flex flex-col">
                                 <div onClick={()=>handleRow(product)} title="Show details" className={`product-row cursor-pointer ${isOpen ? 'bg-[var(--tint)]' : ''}`}>
                                     <div className="flex-1 min-w-0 flex items-center gap-[12px]">
-                                        <img src={product.images[0]} alt={product.title} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></img>
+                                        <ProductThumb src={product.images[0]} alt={product.title} className="max-w-[40px] w-[100%] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></ProductThumb>
                                         <div className="flex flex-col gap-[4px] min-w-0">
                                             <p className="card-title truncate">{product.title}</p>
                                             <p className="text-muted-sm truncate hidden max-sm:block">{product.stock} in stock</p>
@@ -172,7 +173,7 @@ export function AdminProducts(){
                                         <div className="flex-1 min-w-0 flex flex-col gap-[12px] max-md:flex-none max-md:w-[100%]">
                                             <div className="flex flex-wrap gap-[8px]">
                                                 {product.images.map((image , index)=>(
-                                                    <img key={`${image}-${index}`} src={image} alt={`${product.title} image ${index + 1}`} className="max-w-[64px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></img>
+                                                    <ProductThumb key={`${image}-${index}`} src={image} alt={`${product.title} image ${index + 1}`} className="max-w-[64px] w-[100%] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></ProductThumb>
                                                 ))}
                                             </div>
                                             <p className="eyebrow muted-color">Description</p>

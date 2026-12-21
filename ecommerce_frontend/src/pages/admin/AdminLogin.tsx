@@ -1,4 +1,5 @@
 import { Logo } from "../../components/common/Logo"
+import banner from '../../assets/images/new-banner.png'
 import {useState , useEffect , useRef} from 'react'
 import * as yup from 'yup'
 import type {AdminLoginErrors} from '../../interfaces/types.ts'
@@ -63,13 +64,16 @@ export function AdminLogin(){
         <>
             <section id="admin-login" className="w-full flex max-lg:flex-col">
                 {/* image */}
-                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} id="image-block" className="w-[50%] bg-black px-[48px] pt-[48px] flex flex-col justify-between gap-[50px] overflow-hidden max-lg:w-[100%] max-lg:gap-[10px] max-sm:gap-[30px] max-sm:pt-[28px] max-sm:px-[28px]">
+                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} id="image-block" className="w-[50%] bg-black px-[48px] pt-[48px] flex flex-col gap-[50px] overflow-hidden max-lg:w-[100%] max-lg:gap-[10px] max-sm:gap-[30px] max-sm:pt-[28px] max-sm:px-[28px]">
                     <Logo color="white-text" isAdmin={true}></Logo>       
 
-                    {/* plain brand colours , no product photo , so the form comes first on a phone */}
-                    <div className="w-[75%] max-lg:w-[100%] pb-[48px] max-lg:pb-[28px]">
-                        <h1 className="mb-[16px] white-text">Run your store from one place.</h1>
-                        <p className="text-muted-sm muted-soft">Manage your products, categories, orders and stock.</p>
+                    <div className="flex flex-col max-lg:flex-row max-lg:gap-[30px] max-lg:items-center max-sm:flex-col max-sm:gap-[0px]">
+                        <div className="w-[75%] max-lg:w-[48%] max-sm:w-[100%]">
+                            <h1 className="mb-[16px] white-text">Run your store from one place.</h1>
+                            <p className="text-muted-sm muted-soft max-sm:w-[80%]">Manage your products, categories, orders and stock.</p>
+                        </div>
+
+                        <img src={banner} alt="banner" className="w-[100%] max-lg:w-[48%]"></img>
                     </div>
                 </div>
 

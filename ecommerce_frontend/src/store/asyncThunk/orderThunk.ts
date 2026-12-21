@@ -38,7 +38,7 @@ export const placeOrder = createAsyncThunk<void , PlaceOrderQuery , {rejectValue
     catch(err){
         const message = errorMessage(err , '');
         const isPromoRefused = Boolean(query.body.promoCode) && /code/i.test(message);
-        // a 409 is the same order placed a few minutes ago , its message names that order
+        // a 409 is the same order still being placed (a double tap) , its message says so
         const isDuplicate = (err as ApiError).response?.status===409 && message!=='';
         toast.error(isPromoRefused || isDuplicate ? message : 'could not place the order , check your cart and try again');
         return rejectWithValue({message , isPromoRefused});
