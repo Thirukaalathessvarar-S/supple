@@ -1,4 +1,5 @@
 import {createSlice} from '@reduxjs/toolkit'
+import type {PayloadAction} from '@reduxjs/toolkit'
 import {fetchWishlist , addToWishlist , removeFromWishlist} from '../../asyncThunk/wishlistThunk.ts'
 import {addShopperNotification} from '../shopperNotification/shopperNotificationSlice.ts'
 import {applyProductChange} from '../../../utils/productChange.ts'
@@ -8,15 +9,23 @@ import type {WishlistState} from '../../../interfaces/types.ts'
 const initialState: WishlistState = {
     items:[],
     loading:true,
-    savingId:''
+    savingId:'',
+    pendingId:''
 }
 
 const wishlistSlice = createSlice({
     name:'wishlist',
     initialState,
     reducers:{
-        clearWishlist(){
-            return initialState;
+        // a signed out header empties the list , the product waiting for login stays
+        clearWishlist(state){
+            return {...initialState , pendingId:state.pendingId};
+        },
+        setPendingWishlist(state , action:PayloadAction<string>){
+            state.pendingId = action.payload;
+        },
+        clearPendingWishlist(state){
+            state.pendingId = '';
         }
     },
     extraReducers:(builder)=>{
@@ -65,5 +74,5 @@ const wishlistSlice = createSlice({
     },
 })
 
-export const {clearWishlist} = wishlistSlice.actions
+export const {clearWishlist , setPendingWishlist , clearPendingWishlist} = wishlistSlice.actions
 export default wishlistSlice.reducer

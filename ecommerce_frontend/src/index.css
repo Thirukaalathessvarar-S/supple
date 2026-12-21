@@ -3617,7 +3617,7 @@ h3 {
     w-[31%]
     max-lg:w-[47%]
     max-md:w-[47%]
-    max-sm:w-[100%]
+    max-sm:w-[48%]
     p-[12px]
     max-sm:p-[10px]
     rounded-[24px]
@@ -3957,15 +3957,13 @@ h3 {
     px-[var(--product-card-btn-px)];
 }
 
-/* the card's width in a row , 4 across on desktop , 3 on tablet , 2 below that , one on a phone , the skeleton uses it too */
+/* the card's width in a row , 4 across on desktop , 3 on tablet , 2 on a phone , the skeleton uses it too */
 .product-card-size{
     @apply
     w-[calc((100%-60px)/4)]
     max-lg:w-[calc((100%-40px)/3)]
     max-md:w-[calc((100%-20px)/2)]
-    max-sm:mx-auto
-    max-sm:w-[70%]
-    max-[31.25rem]:w-[100%];
+    max-sm:w-[calc((100%-12px)/2)];
 }
 
 /* the product card image , a soft square inside the card's padding */
@@ -4347,6 +4345,8 @@ h3 {
 @media (max-width:360px){
     :root{
         --category-label-size: 11px;
+        /* two cards a row , the heart and the cart button stay on one line */
+        --product-card-btn-px: 8px;
     }
 }
 
