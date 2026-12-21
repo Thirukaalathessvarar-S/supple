@@ -5,7 +5,6 @@ import type {UserDashboardProps} from '../../interfaces/types.ts'
 import {Button} from '../../components/common/Button.tsx'
 import {OrderRow} from './OrderRow.tsx'
 import {RUPEES_PER_POINT , MAX_POINTS_PER_ORDER} from '../../constants/rewardPoints.ts'
-import {wholeRupees} from '../../utils/rupees.ts'
 
 export function UserDashboard({onSelect} : UserDashboardProps){
     const orders = useSelector((state:RootState)=>state.order);

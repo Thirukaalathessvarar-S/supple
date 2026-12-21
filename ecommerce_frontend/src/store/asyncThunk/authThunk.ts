@@ -40,7 +40,7 @@ const finishPending = createAsyncThunk<void , string>('auth/finishPending' , asy
 })
 
 // a failure shows the backend's message in a toast , the form only moves on when it is 'saved'
-export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginUser' , async (body , {getState , dispatch , rejectWithValue})=>{
+export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string}>('auth/loginUser' , async (body , {dispatch , rejectWithValue})=>{
     try{
         const auth = toAuth(await postLogin(body) , false);
         toast.success('Logged in successfully');
@@ -54,7 +54,7 @@ export const loginUser = createAsyncThunk<Auth , LoginBody , {rejectValue:string
     }
 })
 
-export const registerUser = createAsyncThunk<Auth , RegisterBody , {rejectValue:string}>('auth/registerUser' , async (body , {getState , dispatch , rejectWithValue})=>{
+export const registerUser = createAsyncThunk<Auth , RegisterBody , {rejectValue:string}>('auth/registerUser' , async (body , {dispatch , rejectWithValue})=>{
     try{
         const auth = toAuth(await postRegister(body) , false);
         toast.success('Registered successfully');

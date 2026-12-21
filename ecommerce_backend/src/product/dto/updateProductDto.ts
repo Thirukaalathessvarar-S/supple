@@ -1,5 +1,6 @@
 import * as yup from 'yup'
 import { hasDecimals, dimensionPattern } from '../../common/schema/fieldRules.js'
+import { defaultReturnPolicy, defaultWarranty, defaultShipping, policyText } from '../../common/schema/productDefaults.js'
 export class updateProductDto {
     category?:string ;
     tags?:string[];
@@ -39,8 +40,9 @@ export const updateProductSchema = yup.object({
         height:dimension,
         depth:dimension
     }).default(undefined),
-    returnPolicy:yup.string().trim().max(120),
+    // a field that is not sent stays as it is , one sent empty gets the store default
+    returnPolicy:policyText(defaultReturnPolicy),
     images:yup.array(httpsUrl.required()).min(1).max(10),
-    warrantyInformation:yup.string().trim().max(120),
-    shippingInformation:yup.string().trim().max(120)
+    warrantyInformation:policyText(defaultWarranty),
+    shippingInformation:policyText(defaultShipping)
 }).noUnknown()
