@@ -202,7 +202,7 @@ export function AdminCategories(){
                                         {category.productCount > 0 && <p className="text-muted-sm truncate">Move its products to delete it</p>}
                                     </div>
                                 </div>
-                                <span className="label w-[16%] max-sm:w-[20%]">{category.productCount}</span>
+                                <span className="label w-[16%] max-sm:w-[20%] flex items-center gap-[6px]"><i className="fa-solid fa-box text-[length:12px] text-[color:var(--muted)]"></i>{String(category.productCount).padStart(2,'0')}</span>
                                 {/* edit and delete stay on this row , so their clicks do not open the view panel */}
                                 <div onClick={(event)=>event.stopPropagation()} className="w-[24%] max-sm:w-[32%] flex justify-start gap-[4px]">
                                     <Button onClick={()=>handleEdit(category)} title="Edit" icon="fa-solid fa-pen" variant="btn-icon btn-icon-slim"></Button>

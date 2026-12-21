@@ -2722,8 +2722,7 @@ h3 {
 }
 
 /* the banner slider arrows , left or right is added where it is used */
-/* a payment logo in the footer */
-/* a payment logo in the footer , a picture only , no pointer */
+/* the footer payment logos , a pointer and a slight fade on hover so they never feel dead */
 .payment-logo{
     @apply
     flex
@@ -2734,7 +2733,11 @@ h3 {
     border-[0.22px]
     border-solid
     border-[#D6DCE5]
-    bg-[#FFFFFF];
+    bg-[#FFFFFF]
+    cursor-pointer
+    transition-opacity
+    duration-200
+    hover:opacity-80;
 }
 
 .payment-badge{
@@ -2821,8 +2824,12 @@ h3 {
 
 /* account page side menu , one row per panel */
 /* a side menu on desktop , one scrolling row of tabs on tablets and phones so the content starts right under it */
+/* the account menu stays in view under the header while the page scrolls , like the admin sidebar , on phones it is the tab row again */
 .account-menu{
     @apply
+    sticky
+    top-[108px]
+    max-md:static
     w-[20%]
     max-lg:w-[26%]
     max-md:w-[100%]
