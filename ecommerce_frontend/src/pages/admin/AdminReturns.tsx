@@ -132,14 +132,15 @@ export function AdminReturns(){
                                 <div onClick={()=>handleRow(request)} title="Show details" className={`product-row cursor-pointer ${isOpen ? 'bg-[var(--tint)]' : ''}`}>
                                     <div className="flex-1 flex items-center gap-[12px] overflow-hidden">
                                         <img src={cardImage(request.items[0]?.image)} alt={request.items[0]?.title ?? 'returned item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
-                                        <div className="flex flex-col gap-[4px] overflow-hidden">
+                                        <div className="flex-1 flex flex-col gap-[4px] overflow-hidden">
                                             <p className="card-title truncate">#{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
-                                            <p className="text-muted-sm truncate">{count} {count===1 ? 'item' : 'items'} · {reason}</p>
+                                            <p className="text-muted-sm wrap-anywhere">{count} {count===1 ? 'item' : 'items'} · {reason}</p>
                                         </div>
+                                        <i className={`fa-solid fa-chevron-down fa-fw small-text text-[var(--muted)] shrink-0 transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}></i>
                                     </div>
                                     <div className="w-[24%] max-md:hidden flex flex-col gap-[4px] overflow-hidden">
-                                        <p className="label truncate">{request.user?.name ?? 'deleted user'}</p>
-                                        <p className="text-muted-sm truncate">{request.user?.email ?? '-'}</p>
+                                        <p className="label wrap-anywhere">{request.user?.name ?? 'deleted user'}</p>
+                                        <p className="text-muted-sm wrap-anywhere">{request.user?.email ?? '-'}</p>
                                     </div>
                                     <span className="text-muted-sm w-[14%] max-sm:hidden">{new Date(request.createdAt).toLocaleDateString('en-in' , {year:'numeric' , month:'short' , day:'numeric'})}</span>
                                     <span className="label w-[12%] max-sm:w-[22%]">₹ {wholeRupees(request.refundAmount)}</span>
@@ -155,7 +156,7 @@ export function AdminReturns(){
                                             {request.items.map((item)=>(
                                                 <div key={item.product} className="flex items-center gap-[12px]">
                                                     <img src={cardImage(item.image)} alt={item.title} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)]"></img>
-                                                    <p className="label flex-1 truncate">{item.title}</p>
+                                                    <p className="label flex-1 wrap-anywhere">{item.title}</p>
                                                     <p className="text-muted-sm whitespace-nowrap">{item.quantity} × ₹ {wholeRupees(item.price)}</p>
                                                 </div>
                                             ))}
@@ -165,6 +166,9 @@ export function AdminReturns(){
                                             <p className="eyebrow muted-color">Return details</p>
                                             <p className="label">{reason}</p>
                                             <p className="text-muted-sm">Order : #{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
+                                            {/* the shopper column is hidden on small screens , so the details carry it */}
+                                            <p className="text-muted-sm hidden max-md:block wrap-anywhere">Shopper : {request.user?.name ?? 'deleted user'}</p>
+                                            <p className="text-muted-sm hidden max-md:block wrap-anywhere">{request.user?.email ?? '-'}</p>
                                             <p className="text-muted-sm">Requested : {orderDate(request.createdAt)}</p>
                                             <p className="text-muted-sm">{request.fullOrder ? 'Whole order returned' : 'Part of the order returned'}</p>
                                             {(request.status==='received' || request.status==='refunded') && <p className="text-muted-sm">{request.restock ? 'Items put back in stock' : 'Items kept out of stock'}</p>}
