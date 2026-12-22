@@ -61,7 +61,8 @@ export function OrderRow({order} : OrderRowProps){
                     <div className="hidden max-lg:flex mt-[6px]"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
                 </div>
                 <div className="w-[22%] max-lg:hidden shrink-0 flex justify-start"><span className={statusPill(order.status)}>{orderStatusOptions[order.status].label}</span></div>
-                <p className="shrink-0 label text-nowrap tabular-nums text-right">₹{wholeRupees(order.total)}</p>
+                {/* the total has its own share of the row , so a long price never pushes the status badge */}
+                <p className="w-[14%] max-sm:w-[22%] shrink-0 label text-nowrap tabular-nums text-right">₹{wholeRupees(order.total)}</p>
             </Link>
             {/* one slot for both buttons , so the price column stays in line */}
             <div className="w-[16%] min-w-[116px] shrink-0 max-sm:hidden flex">
