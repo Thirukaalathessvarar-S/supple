@@ -131,7 +131,7 @@ export function AdminReturns(){
                             <div key={request._id} className="flex flex-col">
                                 <div onClick={()=>handleRow(request)} title="Show details" className={`product-row cursor-pointer ${isOpen ? 'bg-[var(--tint)]' : ''}`}>
                                     <div className="flex-1 flex items-center gap-[12px] overflow-hidden">
-                                        <img src={cardImage(request.items[0]?.image)} alt={request.items[0]?.title ?? 'returned item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-sm:hidden"></img>
+                                        <img src={cardImage(request.items[0]?.image)} alt={request.items[0]?.title ?? 'returned item'} className="max-w-[40px] shrink-0 aspect-square object-contain rounded-[10px] bg-[var(--tint)] max-lg:hidden"></img>
                                         <div className="flex-1 flex flex-col gap-[4px] overflow-hidden">
                                             <p className="card-title truncate">#{orderLabel({_id:request.order , orderNumber:request.orderNumber})}</p>
                                             <p className="text-muted-sm wrap-anywhere">{count} {count===1 ? 'item' : 'items'} · {reason}</p>
