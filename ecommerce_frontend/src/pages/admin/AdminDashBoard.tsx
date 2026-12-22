@@ -41,7 +41,7 @@ function rupees(amount:number){
 function StatCard({icon , label , value , variant , aos , note} : StatCardProps){
     return(
         <>
-            <div data-aos={aos} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="card flex-1 max-xl:flex-none max-xl:w-[calc((100%-40px)/3)] p-[24px] max-sm:p-[16px] flex flex-col gap-[16px] max-sm:max-lg:w-[calc((100%-20px)/2)] max-sm:first:w-[100%] mx-auto">
+            <div data-aos={aos} data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="card dash-tile p-[24px] max-sm:p-[16px] flex flex-col gap-[16px]">
                 <div className="flex justify-between items-center gap-[12px]">
                     <span className="text-muted-sm">{label}</span>
                     <span className={`icon-box ${variant}`}><i className={`fa-solid ${icon} fa-fw`}></i></span>
@@ -59,7 +59,7 @@ function StatCard({icon , label , value , variant , aos , note} : StatCardProps)
 function TodoCard({icon , label , count , to , variant} : TodoCardProps){
     return(
         <>
-            <Link to={to} className="card w-[18%] max-xl:w-[31%] max-md:w-[48%] max-sm:w-[100%] p-[20px] max-sm:p-[16px] flex flex-col gap-[12px] cursor-pointer transition-colors hover:bg-(color:--bg-soft)">
+            <Link to={to} data-aos="fade-up" data-aos-offset={200} data-aos-duration={1000} data-aos-once={true} className="card dash-tile p-[24px] max-sm:p-[16px] flex flex-col gap-[16px] cursor-pointer transition-colors hover:bg-(color:--bg-soft)">
                 <div className="flex justify-between items-center gap-[12px]">
                     <span className="text-muted-sm">{label}</span>
                     <span className={`icon-box ${variant}`}><i className={`fa-solid ${icon} fa-fw`}></i></span>
@@ -130,23 +130,17 @@ export function AdminDashBoard(){
 
             {(isFailed || categoryError!=='') && <p className="red-text">some data could not load , try signing in again</p>}
 
-            <section id="admin-todo" className="mb-[40px] max-lg:mb-[24px]">
-                <h2 className="panel-title mb-[16px]">To do today</h2>
-                <div data-aos="fade-right" data-aos-once={true} data-aos-duration={1300} className="flex flex-wrap gap-[20px]">
-                    <TodoCard icon="fa-box-open" label="Orders to ship" count={toShipCount} to="/admin/orders?status=to_ship" variant="tint-green"></TodoCard>
-                    <TodoCard icon="fa-rotate-left" label="Returns to review" count={returnCount} to="/admin/returns" variant="tint-gold"></TodoCard>
-                    <TodoCard icon="fa-star" label="Reviews waiting" count={pendingReviewCount} to="/admin/reviews" variant="tint-sky"></TodoCard>
-                    <TodoCard icon="fa-triangle-exclamation" label="Low stock" count={lowStockCount - outOfStockCount} to="/admin/products?status=low" variant="tint-violet"></TodoCard>
-                    <TodoCard icon="fa-ban" label="Out of stock" count={outOfStockCount} to="/admin/products?status=out" variant="tint-gold"></TodoCard>
-                </div>
-            </section>
-
-            <section id="admin-stats" className="flex flex-wrap gap-[20px] mb-[40px] max-lg:mb-[24px]">
-                <StatCard icon="fa-indian-rupee-sign" label="Today's revenue" value={isStatsFailed ? '-' : todayStats ? rupees(todayStats.revenue) : '…'} note={todayStats ? `${todayStats.orders} ${todayStats.orders===1 ? 'order' : 'orders'} · ${rupees(todayStats.yesterdayRevenue)} yesterday` : undefined} variant="tint-green" aos="fade-right"></StatCard>
-                <StatCard icon="fa-box" label="Total products" value={`${products.length}`} note={lowStockCount===0 ? 'All in stock' : `${lowStockCount} low or out of stock`} variant="tint-green" aos="zoom-in"></StatCard>
-                <StatCard icon="fa-shapes" label="Categories" value={`${categories.length}`} note={emptyCategoryCount===0 ? 'All have products' : `${emptyCategoryCount} without products`} variant="tint-gold" aos="zoom-in"></StatCard>
-                <StatCard icon="fa-star" label="Reviews" value={`${reviewCount}`} note={pendingReviewCount===0 ? 'None waiting' : `${pendingReviewCount} waiting for approval`} variant="tint-sky" aos="zoom-in"></StatCard>
-                <StatCard icon="fa-users" label="Users" value={`${userCount}`} note={`${newUserCount} joined this week`} variant="tint-violet" aos="fade-left"></StatCard>
+            <section id="admin-cards" className="flex flex-wrap gap-[20px] mb-[40px] max-lg:mb-[24px]">
+                <TodoCard icon="fa-box-open" label="Orders to ship" count={toShipCount} to="/admin/orders?status=to_ship" variant="tint-green"></TodoCard>
+                <TodoCard icon="fa-rotate-left" label="Returns to review" count={returnCount} to="/admin/returns" variant="tint-gold"></TodoCard>
+                <TodoCard icon="fa-star" label="Reviews waiting" count={pendingReviewCount} to="/admin/reviews" variant="tint-sky"></TodoCard>
+                <TodoCard icon="fa-triangle-exclamation" label="Low stock" count={lowStockCount - outOfStockCount} to="/admin/products?status=low" variant="tint-violet"></TodoCard>
+                <TodoCard icon="fa-ban" label="Out of stock" count={outOfStockCount} to="/admin/products?status=out" variant="tint-gold"></TodoCard>
+                <StatCard icon="fa-indian-rupee-sign" label="Today's revenue" value={isStatsFailed ? '-' : todayStats ? rupees(todayStats.revenue) : '…'} note={todayStats ? `${todayStats.orders} ${todayStats.orders===1 ? 'order' : 'orders'} · ${rupees(todayStats.yesterdayRevenue)} yesterday` : undefined} variant="tint-green" aos="fade-up"></StatCard>
+                <StatCard icon="fa-box" label="Total products" value={`${products.length}`} note={lowStockCount===0 ? 'All in stock' : `${lowStockCount} low or out of stock`} variant="tint-green" aos="fade-up"></StatCard>
+                <StatCard icon="fa-shapes" label="Categories" value={`${categories.length}`} note={emptyCategoryCount===0 ? 'All have products' : `${emptyCategoryCount} without products`} variant="tint-gold" aos="fade-up"></StatCard>
+                <StatCard icon="fa-star" label="Reviews" value={`${reviewCount}`} note={pendingReviewCount===0 ? 'None waiting' : `${pendingReviewCount} waiting for approval`} variant="tint-sky" aos="fade-up"></StatCard>
+                <StatCard icon="fa-users" label="Users" value={`${userCount}`} note={`${newUserCount} joined this week`} variant="tint-violet" aos="fade-up"></StatCard>
             </section>
 
             <section id="admin-lists" className="flex items-start gap-[32px] max-lg:flex-col max-lg:gap-[0px] mb-[120px] max-lg:mb-[90px] max-sm:mb-[60px]">

@@ -3239,6 +3239,29 @@ h3 {
     max-sm:px-[10px];
 }
 
+/* all ten dashboard cards share one wrapping row , five a row from 1280 , two a row below , one a row only on the narrowest phones */
+.dash-tile{
+    @apply
+    flex-auto
+    w-[18%]
+    max-xl:w-[calc((100%-20px)/2)];
+}
+
+@media (max-width:429px){
+    .dash-tile{ width:100%; }
+}
+
+/* the count shrinks only as far as the narrower cards need , so the rupee figure never spills */
+@media (min-width:1280px) and (max-width:1439px){
+    .dash-tile{ --price-lg-size:24px; }
+}
+@media (min-width:1440px) and (max-width:1599px){
+    .dash-tile{ --price-lg-size:28px; }
+}
+@media (min-width:430px) and (max-width:639px){
+    .dash-tile{ --price-lg-size:24px; }
+}
+
 /* very narrow phones: the points link needs the whole card width , so the icon sits above the text */
 @media (max-width:374px){
     .stat-card{
